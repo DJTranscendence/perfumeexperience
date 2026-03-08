@@ -1,6 +1,5 @@
-
 import { Header } from "@/components/layout/Header";
-import { HeroCarousel } from "@/components/home/HeroCarousel";
+import { ScentExperienceHero } from "@/components/home/ScentExperienceHero";
 import { perfumes } from "@/data/perfumes";
 import { PerfumeCard } from "@/components/perfumes/PerfumeCard";
 import Link from "next/link";
@@ -12,7 +11,7 @@ export default function Home() {
     <div className="min-h-screen">
       <Header />
       <main>
-        <HeroCarousel />
+        <ScentExperienceHero />
 
         <section className="py-24 container mx-auto px-4">
           <div className="text-center max-w-3xl mx-auto mb-20">
