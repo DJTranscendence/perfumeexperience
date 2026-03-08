@@ -42,6 +42,12 @@
       "description": "Fresh bergamot slice",
       "imageUrl": "https://picsum.photos/seed/citrus/400/400",
       "imageHint": "citrus fruit"
+    },
+    {
+      "id": "maroma-you-bottle",
+      "description": "Maroma You Eau de Toilette signature bottle",
+      "imageUrl": "https://picsum.photos/seed/maroma-you/600/800",
+      "imageHint": "perfume bottle"
     }
   ]
 }

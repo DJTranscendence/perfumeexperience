@@ -1,8 +1,10 @@
+
 "use client";
 
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import placeholderData from "@/app/lib/placeholder-images.json";
 
 const scentNotes = [
   { id: 1, name: "Rose", url: "https://picsum.photos/seed/rose/300/600", hint: "rose floral" },
@@ -16,6 +18,8 @@ const scentNotes = [
 ];
 
 export function ScentExperienceHero() {
+  const bottleImage = placeholderData.placeholderImages.find(img => img.id === "maroma-you-bottle");
+
   return (
     <section className="relative w-full min-h-[90vh] flex flex-col items-center justify-center overflow-hidden bg-[#F2EFE9] pt-20 pb-12">
       <div className="container mx-auto px-4 z-20 text-center mb-12">
@@ -52,12 +56,12 @@ export function ScentExperienceHero() {
           <div className="absolute inset-0 bg-primary/20 blur-3xl -z-10 rounded-full scale-75"></div>
           <div className="relative w-[280px] h-[400px] md:w-[350px] md:h-[500px]">
             <Image
-              src="https://picsum.photos/seed/maroma-bottle-hero/600/800"
-              alt="Luxury Perfume Bottle"
+              src={bottleImage?.imageUrl || "https://picsum.photos/seed/maroma-you/600/800"}
+              alt="Maroma You Perfume Bottle"
               fill
-              className="object-contain drop-shadow-[0_35px_35px_rgba(0,0,0,0.4)]"
+              className="object-contain drop-shadow-[0_35px_35px_rgba(0,0,0,0.3)]"
               priority
-              data-ai-hint="perfume product"
+              data-ai-hint={bottleImage?.imageHint || "perfume bottle"}
             />
           </div>
         </div>
