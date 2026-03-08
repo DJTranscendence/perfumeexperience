@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -12,25 +11,54 @@ import { Loader2, Sparkles, ShoppingBag } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { useUser, useFirestore } from "@/firebase";
+import { doc, getDoc } from "firebase/firestore";
 
 export default function Recommendations() {
+  const { user, isUserLoading: isAuthLoading } = useUser();
+  const db = useFirestore();
+
   const [recommendations, setRecommendations] = useState<GeneratePerfumeRecommendationsOutput | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     async function getRecs() {
-      const storedProfile = localStorage.getItem("maroma_user_profile");
-      if (!storedProfile) {
+      // Prioritize Firestore, fallback to LocalStorage
+      let profileData = null;
+
+      if (user && db) {
+        const docRef = doc(db, "users", user.uid, "userProfile");
+        const docSnap = await getDoc(docRef);
+        if (docSnap.exists()) {
+          const data = docSnap.data();
+          profileData = {
+            warmth: data.warmthPreference,
+            freshness: data.freshnessPreference,
+            sweetness: data.sweetnessPreference,
+            earthiness: data.earthinessPreference,
+          };
+        }
+      }
+
+      if (!profileData) {
+        const storedProfile = localStorage.getItem("maroma_user_profile");
+        if (storedProfile) {
+          profileData = JSON.parse(storedProfile);
+        }
+      }
+
+      if (!profileData) {
         setIsLoading(false);
-        setError("No profile found. Please build your Maroma YOU profile first.");
+        if (!isAuthLoading) {
+          setError("No profile found. Please build your Maroma YOU profile first.");
+        }
         return;
       }
 
       try {
-        const profile = JSON.parse(storedProfile);
         const results = await generatePerfumeRecommendations({
-          userProfile: profile,
+          userProfile: profileData,
           perfumeCatalog: perfumes,
         });
         setRecommendations(results);
@@ -42,10 +70,12 @@ export default function Recommendations() {
       }
     }
 
-    getRecs();
-  }, []);
+    if (!isAuthLoading) {
+      getRecs();
+    }
+  }, [user, db, isAuthLoading]);
 
-  if (isLoading) {
+  if (isLoading || isAuthLoading) {
     return (
       <div className="min-h-screen bg-background">
         <Header />

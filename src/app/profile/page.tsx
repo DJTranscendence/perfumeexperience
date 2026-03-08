@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Header } from "@/components/layout/Header";
 import { Slider } from "@/components/ui/slider";
 import { Button } from "@/components/ui/button";
@@ -9,8 +8,18 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Loader2, Sparkles, Send } from "lucide-react";
 import { generateScentProfileSummary, type MaromaYouProfileInput, type ScentProfileSummaryOutput } from "@/ai/flows/generate-scent-profile-summary";
 import Link from "next/link";
+import { useUser, useFirestore, useAuth } from "@/firebase";
+import { doc, getDoc, serverTimestamp } from "firebase/firestore";
+import { setDocumentNonBlocking } from "@/firebase/non-blocking-updates";
+import { initiateAnonymousSignIn } from "@/firebase/non-blocking-login";
+import { useToast } from "@/hooks/use-toast";
 
 export default function ProfileBuilder() {
+  const { user, isUserLoading } = useUser();
+  const db = useFirestore();
+  const auth = useAuth();
+  const { toast } = useToast();
+
   const [profile, setProfile] = useState<MaromaYouProfileInput>({
     warmth: 50,
     freshness: 50,
@@ -20,6 +29,24 @@ export default function ProfileBuilder() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [result, setResult] = useState<ScentProfileSummaryOutput | null>(null);
 
+  // Load existing profile if available
+  useEffect(() => {
+    if (user && db) {
+      const docRef = doc(db, "users", user.uid, "userProfile");
+      getDoc(docRef).then((docSnap) => {
+        if (docSnap.exists()) {
+          const data = docSnap.data();
+          setProfile({
+            warmth: data.warmthPreference || 50,
+            freshness: data.freshnessPreference || 50,
+            sweetness: data.sweetnessPreference || 50,
+            earthiness: data.earthinessPreference || 50,
+          });
+        }
+      });
+    }
+  }, [user, db]);
+
   const handleSliderChange = (key: keyof MaromaYouProfileInput, value: number[]) => {
     setProfile(prev => ({ ...prev, [key]: value[0] }));
   };
@@ -27,12 +54,48 @@ export default function ProfileBuilder() {
   const handleGenerate = async () => {
     setIsGenerating(true);
     try {
+      // 1. Ensure user is signed in
+      if (!user) {
+        initiateAnonymousSignIn(auth);
+        // We'll wait for the next render where user is available or just proceed with AI first
+      }
+
+      // 2. Generate AI summary
       const summary = await generateScentProfileSummary(profile);
       setResult(summary);
-      // Save profile to localStorage for recommendations page
-      localStorage.setItem("maroma_user_profile", JSON.stringify(profile));
+
+      // 3. Save to Firestore if user is available now
+      if (user && db) {
+        const userProfileRef = doc(db, "users", user.uid, "userProfile");
+        setDocumentNonBlocking(userProfileRef, {
+          id: user.uid,
+          email: user.email || "anonymous",
+          firstName: "Maroma",
+          lastName: "User",
+          warmthPreference: profile.warmth,
+          freshnessPreference: profile.freshness,
+          sweetnessPreference: profile.sweetness,
+          earthinessPreference: profile.earthiness,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+        }, { merge: true });
+      } else {
+        // Fallback for immediate UI feedback if auth hasn't settled
+        localStorage.setItem("maroma_user_profile", JSON.stringify(profile));
+      }
+      
+      toast({
+        title: "DNA Synced",
+        description: "Your olfactory preferences have been saved to your profile.",
+      });
+
     } catch (error) {
       console.error("Failed to generate profile summary", error);
+      toast({
+        variant: "destructive",
+        title: "Connection Error",
+        description: "We couldn't reach the sensory lab. Please try again.",
+      });
     } finally {
       setIsGenerating(false);
     }
@@ -128,7 +191,7 @@ export default function ProfileBuilder() {
 
               <Button 
                 onClick={handleGenerate} 
-                disabled={isGenerating}
+                disabled={isGenerating || isUserLoading}
                 className="w-full h-14 bg-primary hover:bg-primary/90 text-white rounded-none uppercase tracking-widest text-xs font-bold"
               >
                 {isGenerating ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Sparkles className="w-4 h-4 mr-2" />}
@@ -157,7 +220,7 @@ export default function ProfileBuilder() {
                   </Link>
                 </div>
                 <p className="mt-8 text-center text-sm text-muted-foreground italic">
-                  Refine your sliders if this doesn't feel like you.
+                  Your profile is securely saved in the Maroma Cloud.
                 </p>
               </div>
             ) : (

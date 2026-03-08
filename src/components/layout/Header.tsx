@@ -2,12 +2,20 @@
 "use client";
 
 import Link from "next/link";
-import { Search, User, ShoppingBag, Menu } from "lucide-react";
+import { Search, User, ShoppingBag, Menu, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
+import { useUser, useAuth } from "@/firebase";
+import { signOut } from "firebase/auth";
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { user } = useUser();
+  const auth = useAuth();
+
+  const handleLogout = () => {
+    signOut(auth);
+  };
 
   return (
     <header className="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-md border-b">
@@ -28,10 +36,15 @@ export function Header() {
             <Search className="w-5 h-5" />
           </Button>
           <Link href="/profile">
-            <Button variant="ghost" size="icon" className="hidden sm:inline-flex">
+            <Button variant="ghost" size="icon" className={`hidden sm:inline-flex ${user ? 'text-primary' : ''}`}>
               <User className="w-5 h-5" />
             </Button>
           </Link>
+          {user && (
+             <Button variant="ghost" size="icon" onClick={handleLogout} className="hidden sm:inline-flex text-muted-foreground hover:text-destructive">
+               <LogOut className="w-5 h-5" />
+             </Button>
+          )}
           <Button variant="ghost" size="icon">
             <ShoppingBag className="w-5 h-5" />
           </Button>
@@ -46,6 +59,7 @@ export function Header() {
           <Link href="/perfumes" onClick={() => setIsMenuOpen(false)}>Discovery</Link>
           <Link href="/profile" onClick={() => setIsMenuOpen(false)}>Your DNA</Link>
           <Link href="/recommendations" onClick={() => setIsMenuOpen(false)}>Recommendations</Link>
+          {user && <button onClick={handleLogout} className="text-secondary">Logout</button>}
         </div>
       )}
     </header>
