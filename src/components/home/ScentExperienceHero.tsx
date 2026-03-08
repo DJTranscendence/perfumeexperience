@@ -52,12 +52,12 @@ export function ScentExperienceHero() {
           <div className="absolute inset-0 bg-primary/20 blur-3xl -z-10 rounded-full scale-75"></div>
           <div className="relative w-[280px] h-[400px] md:w-[350px] md:h-[500px]">
             <Image
-              src="https://picsum.photos/seed/bottle-main/600/800"
+              src="https://picsum.photos/seed/maroma-bottle-hero/600/800"
               alt="Luxury Perfume Bottle"
               fill
               className="object-contain drop-shadow-[0_35px_35px_rgba(0,0,0,0.4)]"
               priority
-              data-ai-hint="perfume bottle"
+              data-ai-hint="perfume product"
             />
           </div>
         </div>
