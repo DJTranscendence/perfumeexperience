@@ -1,0 +1,47 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hero-1",
+      "description": "Luxurious perfume bottle on a cream background",
+      "imageUrl": "https://picsum.photos/seed/maroma1/1200/600",
+      "imageHint": "perfume luxury"
+    },
+    {
+      "id": "hero-2",
+      "description": "Aromatic ingredients like sandalwood and rose petals",
+      "imageUrl": "https://picsum.photos/seed/maroma2/1200/600",
+      "imageHint": "fragrance ingredients"
+    },
+    {
+      "id": "perfume-gold",
+      "description": "Golden amber perfume bottle",
+      "imageUrl": "https://picsum.photos/seed/maroma3/600/800",
+      "imageHint": "perfume bottle"
+    },
+    {
+      "id": "perfume-earth",
+      "description": "Terracotta styled fragrance bottle",
+      "imageUrl": "https://picsum.photos/seed/maroma4/600/800",
+      "imageHint": "fragrance bottle"
+    },
+    {
+      "id": "ingredient-rose",
+      "description": "Close up of a red rose",
+      "imageUrl": "https://picsum.photos/seed/rose/400/400",
+      "imageHint": "rose flower"
+    },
+    {
+      "id": "ingredient-sandalwood",
+      "description": "Sandalwood sticks",
+      "imageUrl": "https://picsum.photos/seed/wood/400/400",
+      "imageHint": "sandalwood"
+    },
+    {
+      "id": "ingredient-citrus",
+      "description": "Fresh bergamot slice",
+      "imageUrl": "https://picsum.photos/seed/citrus/400/400",
+      "imageHint": "citrus fruit"
+    }
+  ]
+}
