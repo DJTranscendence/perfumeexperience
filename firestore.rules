@@ -1,0 +1,159 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * THE MAROMA PERFUME EXPERIENCE - SECURITY ARCHITECTURE
+     *
+     * CORE PHILOSOPHY:
+     * This ruleset implements a hybrid security model designed for a high-quality product catalog combined with 
+     * personalized user experiences. It distinguishes clearly between public "Catalog Data" (read-only for users) 
+     * and private "User Data" (strictly owner-access only).
+     *
+     * DATA STRUCTURE:
+     * - Catalog Entities: Perfumes, Moods, Seasons, Occasions, NoteFamilies, Ingredients, and ScentNotes are stored 
+     *   in top-level collections. They are publicly accessible to allow discovery without requiring complex auth.
+     * - User Entities: UserProfiles are stored at /users/{userId}/userProfile. This path-based ownership ensures
+     *   that data is naturally siloed by the user's unique identifier (UID).
+     *
+     * KEY SECURITY DECISIONS:
+     * 1. Public Read/Restricted Write: All perfume catalog data is publicly readable (get/list). However, because 
+     *    the current schema does not define "admin" or "author" fields for these entities, writes are currently 
+     *    denied to prevent unauthorized modification of the product catalog.
+     * 2. Strict Path-Based Ownership: Access to UserProfiles is strictly tied to the {userId} in the path matching 
+     *    the authenticated request.auth.uid.
+     * 3. Relational Integrity: On creation of a UserProfile, the internal 'id' field must match the 'userId' in 
+     *    the document path. This ensures that the document's internal metadata remains consistent with its location.
+     * 4. Prototyping Flexibility: While authorization is strictly enforced, validation of non-relational fields 
+     *    (like scent profiles or names) is omitted to allow for rapid UI/UX iteration.
+     */
+
+    // --- Helper Functions ---
+
+    /** @description Checks if the user is authenticated with Firebase Auth. */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /** @description Checks if the authenticated user's UID matches the provided userId. */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /** @description Checks if the user owns the existing document for state-changing operations (update/delete). */
+    function isExistingOwner(userId) {
+      return resource != null && isOwner(userId);
+    }
+
+    // --- Collection Rules ---
+
+    /**
+     * @description Publicly readable collection of Maroma perfumes.
+     * @path /perfumes/{perfumeId}
+     * @allow (get) Any user (including guest) can view a perfume detail.
+     * @deny (create) Unauthenticated or regular users cannot add perfumes.
+     * @principle Public read-only catalog access.
+     */
+    match /perfumes/{perfumeId} {
+      allow get, list: if true;
+      // CRITICAL: Cannot implement owner-only writes. The 'Perfume' entity is missing an 'ownerId' or 'authorId' field.
+      allow create, update, delete: if false; // TODO: Add admin/owner validation once the schema is updated.
+    }
+
+    /**
+     * @description Collection of predefined moods for perfume classification.
+     * @path /moods/{moodId}
+     * @allow (list) Users can list all moods for filtering.
+     * @deny (update) Users cannot modify mood descriptions.
+     * @principle Static reference data access.
+     */
+    match /moods/{moodId} {
+      allow get, list: if true;
+      // CRITICAL: Cannot implement owner-only writes. The 'Mood' entity is missing an 'ownerId' or 'authorId' field.
+      allow create, update, delete: if false; // TODO: Add admin/owner validation once the schema is updated.
+    }
+
+    /**
+     * @description Collection of predefined seasons for perfume classification.
+     * @path /seasons/{seasonId}
+     * @allow (get) Users can see details of a specific season.
+     * @deny (delete) Users cannot delete season entries.
+     * @principle Static reference data access.
+     */
+    match /seasons/{seasonId} {
+      allow get, list: if true;
+      // CRITICAL: Cannot implement owner-only writes. The 'Season' entity is missing an 'ownerId' or 'authorId' field.
+      allow create, update, delete: if false; // TODO: Add admin/owner validation once the schema is updated.
+    }
+
+    /**
+     * @description Collection of predefined occasions for perfume classification.
+     * @path /occasions/{occasionId}
+     * @allow (list) Users can query for perfumes by occasion.
+     * @deny (create) Users cannot define new occasions in the app.
+     * @principle Static reference data access.
+     */
+    match /occasions/{occasionId} {
+      allow get, list: if true;
+      // CRITICAL: Cannot implement owner-only writes. The 'Occasion' entity is missing an 'ownerId' or 'authorId' field.
+      allow create, update, delete: if false; // TODO: Add admin/owner validation once the schema is updated.
+    }
+
+    /**
+     * @description Collection of predefined scent note families (e.g., Woody).
+     * @path /noteFamilies/{noteFamilyId}
+     * @allow (get) Users can view note family characteristics.
+     * @deny (update) Users cannot edit note family names.
+     * @principle Static reference data access.
+     */
+    match /noteFamilies/{noteFamilyId} {
+      allow get, list: if true;
+      // CRITICAL: Cannot implement owner-only writes. The 'NoteFamily' entity is missing an 'ownerId' or 'authorId' field.
+      allow create, update, delete: if false; // TODO: Add admin/owner validation once the schema is updated.
+    }
+
+    /**
+     * @description Collection of aromatic ingredients for visual panels.
+     * @path /ingredients/{ingredientId}
+     * @allow (get) All users can see ingredient details and images.
+     * @deny (delete) Ingredients are essential catalog items and cannot be deleted by users.
+     * @principle Static reference data access.
+     */
+    match /ingredients/{ingredientId} {
+      allow get, list: if true;
+      // CRITICAL: Cannot implement owner-only writes. The 'Ingredient' entity is missing an 'ownerId' or 'authorId' field.
+      allow create, update, delete: if false; // TODO: Add admin/owner validation once the schema is updated.
+    }
+
+    /**
+     * @description Collection of specific scent notes mapped to perfumes.
+     * @path /scentNotes/{scentNoteId}
+     * @allow (list) Users can query notes associated with a specific perfume ID.
+     * @deny (create) Users cannot create new perfume-ingredient associations.
+     * @principle Relational catalog data access.
+     */
+    match /scentNotes/{scentNoteId} {
+      allow get, list: if true;
+      // CRITICAL: Cannot implement owner-only writes. The 'ScentNote' entity is missing an 'ownerId' or 'authorId' field.
+      allow create, update, delete: if false; // TODO: Add admin/owner validation once the schema is updated.
+    }
+
+    /**
+     * @description Private user profile and scent preference storage.
+     * @path /users/{userId}/userProfile
+     * @allow (create) User 'abc' creates a profile at /users/abc/userProfile with data.id == 'abc'.
+     * @deny (get) User 'abc' attempts to read /users/xyz/userProfile.
+     * @principle Strict path-based ownership and relational integrity.
+     */
+    match /users/{userId}/userProfile {
+      allow get, list: if isOwner(userId);
+      
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      
+      allow update: if isExistingOwner(userId) 
+                    && request.resource.data.id == resource.data.id; // Enforce id immutability
+      
+      allow delete: if isExistingOwner(userId);
+    }
+  }
+}
