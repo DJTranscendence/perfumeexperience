@@ -5,6 +5,7 @@ import { perfumes } from "@/data/perfumes";
 import { PerfumeCard } from "@/components/perfumes/PerfumeCard";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import Image from "next/image";
 
 export default function Home() {
   return (
@@ -43,10 +44,12 @@ export default function Home() {
           <div className="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div className="relative aspect-square max-w-lg mx-auto w-full">
               <div className="absolute inset-0 translate-x-4 translate-y-4 border-2 border-primary/20 -z-10"></div>
-              <img 
+              <Image 
                 src="https://picsum.photos/seed/profile-cta/800/800" 
                 alt="Maroma YOU Experience" 
-                className="w-full h-full object-cover shadow-2xl"
+                fill
+                className="object-cover shadow-2xl"
+                data-ai-hint="perfume profile"
               />
             </div>
             <div>
