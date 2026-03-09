@@ -16,6 +16,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import AutoScroll from "embla-carousel-auto-scroll";
 
 const scentNotes = [
   { id: 1, name: "Rose", url: "", description: "A classic floral heart, symbolizing grace and deep affection." },
@@ -44,7 +45,7 @@ export function ScentExperienceHero() {
       {/* 2. Main Sensory Visual Area */}
       <div className="relative w-full max-w-7xl mx-auto flex items-center justify-center flex-1 min-h-[500px]">
         
-        {/* Interactive Carousel Layer */}
+        {/* Interactive Auto-Scrolling Carousel Layer */}
         <div className="absolute inset-0 flex items-center z-10">
           <Carousel 
             className="w-full" 
@@ -53,6 +54,13 @@ export function ScentExperienceHero() {
               loop: true,
               dragFree: true
             }}
+            plugins={[
+              AutoScroll({
+                speed: 1,
+                stopOnInteraction: false,
+                stopOnMouseEnter: true,
+              })
+            ]}
           >
             <CarouselContent className="-ml-8">
               {scentNotes.map((note) => (
@@ -100,11 +108,11 @@ export function ScentExperienceHero() {
           </Carousel>
         </div>
 
-        {/* Central Perfume Bottle Overlay */}
-        <div className="relative z-30 transform translate-y-24 transition-all duration-1000 animate-in zoom-in-95 fade-in duration-1000 delay-500 pointer-events-none">
+        {/* Central Perfume Bottle Overlay - 70% opacity, lowered by 10mm (translate-y-28 approx), increased size */}
+        <div className="relative z-30 transform translate-y-28 transition-all duration-1000 animate-in zoom-in-95 fade-in duration-1000 delay-500 pointer-events-none">
           <div className="absolute inset-0 bg-primary/5 blur-[100px] -z-10 rounded-full"></div>
           
-          <div className="relative w-[173px] h-[267px] md:w-[255px] md:h-[330px] opacity-70">
+          <div className="relative w-[190px] h-[293px] md:w-[280px] md:h-[363px] opacity-70">
             <Image 
               src={BOTTLE_IMAGE_URL} 
               alt="Maroma Essence" 
