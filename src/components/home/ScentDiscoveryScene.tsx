@@ -58,19 +58,19 @@ export function ScentDiscoveryScene() {
   const targetScrollOffset = useRef(0);
   const isDragging = useRef(false);
   const lastPointerX = useRef(0);
-  const autoScrollSpeed = useRef(1.2); 
+  const autoScrollSpeed = useRef(2.25); // Increased by 50% from 1.5
 
   useEffect(() => {
     if (!containerRef.current) return;
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(0xf9f5ed, 1500, 5000);
+    scene.fog = new THREE.Fog(0xf9f5ed, 2000, 6000);
 
     const camera = new THREE.PerspectiveCamera(
       50,
       containerRef.current.clientWidth / containerRef.current.clientHeight,
       0.1,
-      6000
+      7000
     );
     camera.position.z = 1100;
 
@@ -90,21 +90,25 @@ export function ScentDiscoveryScene() {
     const spacing = 500;
     const totalWidth = spacing * SCENT_NOTES.length;
     const tileWidth = 300;
-    const tileHeight = 900;
+    const tileHeight = 900; // 3:1 ratio
 
     const createTextTexture = (text: string) => {
       const canvas = document.createElement('canvas');
       const ctx = canvas.getContext('2d');
       if (!ctx) return null;
-      canvas.width = 512;
-      canvas.height = 1536;
+      // High resolution canvas for sharp text
+      canvas.width = 1024;
+      canvas.height = 1024;
 
       ctx.save();
+      // Add subtle drop shadow to text for better contrast against image backgrounds
+      ctx.shadowColor = 'rgba(0,0,0,0.3)';
+      ctx.shadowBlur = 10;
       ctx.fillStyle = '#111111';
-      ctx.font = 'bold 42px "League Spartan", sans-serif';
+      ctx.font = 'bold 48px "League Spartan", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.letterSpacing = '6px';
+      ctx.letterSpacing = '8px';
       ctx.fillText(text.toUpperCase(), canvas.width / 2, canvas.height / 2);
       ctx.restore();
 
@@ -117,26 +121,30 @@ export function ScentDiscoveryScene() {
       const group = new THREE.Group();
       group.userData = { note: note.label, initialIndex: i };
 
-      // 1. Background Graphic Plane
+      // 1. Background Image Plane
       const bgGeometry = new THREE.PlaneGeometry(tileWidth, tileHeight);
       const bgMaterial = new THREE.MeshBasicMaterial({
         map: textureLoader.load(note.url),
         transparent: true,
-        opacity: 0.95,
+        opacity: 0, // Will be lerped in
         side: THREE.DoubleSide,
       });
       const bgMesh = new THREE.Mesh(bgGeometry, bgMaterial);
       group.add(bgMesh);
 
-      // 2. Text Overlay Plane (Slightly forward)
+      // 2. Text Overlay Plane (Increased Z-offset to prevent flickering/Z-fighting)
       const textTexture = createTextTexture(note.label);
       const textMaterial = new THREE.MeshBasicMaterial({
         map: textTexture,
         transparent: true,
+        opacity: 0,
         side: THREE.DoubleSide,
+        depthWrite: false, // Prevent text plane from writing to depth buffer to avoid flickering
       });
-      const textMesh = new THREE.Mesh(bgGeometry, textMaterial);
-      textMesh.position.z = 1; // Sit just in front
+      // Text plane is square, we position it in the center of the vertical tile
+      const textGeometry = new THREE.PlaneGeometry(tileWidth, tileWidth);
+      const textMesh = new THREE.Mesh(textGeometry, textMaterial);
+      textMesh.position.z = 10; // Significant forward offset
       group.add(textMesh);
 
       scene.add(group);
@@ -150,7 +158,8 @@ export function ScentDiscoveryScene() {
     };
 
     const handlePointerMove = (event: PointerEvent) => {
-      const rect = containerRef.current!.getBoundingClientRect();
+      if (!containerRef.current) return;
+      const rect = containerRef.current.getBoundingClientRect();
       mouse.current.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
       mouse.current.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
 
@@ -212,8 +221,8 @@ export function ScentDiscoveryScene() {
         if (obj instanceof THREE.Group) hoveredGroup = obj;
       }
 
-      if (!isDragging.current) {
-        containerRef.current!.style.cursor = hoveredGroup ? 'pointer' : 'default';
+      if (containerRef.current && !isDragging.current) {
+        containerRef.current.style.cursor = hoveredGroup ? 'pointer' : 'default';
       }
 
       tileGroups.forEach((group) => {
@@ -230,16 +239,18 @@ export function ScentDiscoveryScene() {
         const limit = totalWidth / 2;
         const normalizedX = x / limit;
 
-        group.position.z = -Math.abs(x) * 1.2; 
-        group.rotation.y = normalizedX * -0.7; 
+        // Perspective recession curve
+        group.position.z = -Math.abs(x) * 1.5; 
+        group.rotation.y = normalizedX * -0.6; 
 
         const isHovered = !isDragging.current && hoveredGroup === group;
         const distanceFactor = Math.abs(normalizedX);
-        const targetOpacity = isHovered ? 1.0 : 0.95 * (1 - distanceFactor * 0.4);
+        const targetOpacity = isHovered ? 1.0 : 0.95 * (1 - distanceFactor * 0.5);
         
         group.children.forEach(child => {
-          if ((child as THREE.Mesh).material) {
-            const mat = (child as THREE.Mesh).material as THREE.MeshBasicMaterial;
+          const mesh = child as THREE.Mesh;
+          if (mesh.material) {
+            const mat = mesh.material as THREE.MeshBasicMaterial;
             mat.opacity = THREE.MathUtils.lerp(mat.opacity, targetOpacity, 0.1);
           }
         });
