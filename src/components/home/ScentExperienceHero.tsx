@@ -29,6 +29,9 @@ const scentNotes = [
   { id: 8, name: "Vanilla", url: "", description: "A sweet, comforting embrace that rounds out the composition with warmth." },
 ];
 
+// Duplicate tiles to ensure a seamless infinite loop on all screen sizes
+const repeatedScentNotes = [...scentNotes, ...scentNotes];
+
 const BOTTLE_IMAGE_URL = "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Perfume%20bottle%20%2B%20quantity.png?alt=media&token=a78e8217-29c3-4fcc-8003-a33b2e647d14";
 
 export function ScentExperienceHero() {
@@ -45,7 +48,7 @@ export function ScentExperienceHero() {
       {/* 2. Main Sensory Visual Area */}
       <div className="relative w-full max-w-7xl mx-auto flex items-center justify-center flex-1 min-h-[500px]">
         
-        {/* Interactive Auto-Scrolling Carousel Layer */}
+        {/* Interactive Auto-Scrolling Carousel Layer - Infinite Loop */}
         <div className="absolute inset-0 flex items-center z-10">
           <Carousel 
             className="w-full" 
@@ -63,8 +66,8 @@ export function ScentExperienceHero() {
             ]}
           >
             <CarouselContent className="-ml-8">
-              {scentNotes.map((note) => (
-                <CarouselItem key={note.id} className="pl-8 basis-auto">
+              {repeatedScentNotes.map((note, index) => (
+                <CarouselItem key={`${note.id}-${index}`} className="pl-8 basis-auto">
                   <Dialog>
                     <DialogTrigger asChild>
                       <div 
