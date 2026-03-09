@@ -28,7 +28,7 @@ const scentNotes = [
   { id: 7, name: "Sweet", url: "", description: "A gentle, gourmand touch that provides a comforting and soft embrace, adding layers of approachable elegance." },
   { id: 8, name: "Sweet & Warm", url: "", description: "The cozy intersection of honeyed sweetness and solar warmth, evoking the feeling of golden afternoon light." },
   { id: 9, name: "Warm", url: "", description: "Enveloping and solar notes that evoke the sun's gentle glow on bare skin, radiating comfort and depth." },
-  { id: 10, name: "Woody & Earthy", url: "https://picsum.photos/seed/woody-earthy/600/600", description: "Grounded, noble woods and rich forest floors that anchor the spirit with an enduring and powerful resonance." },
+  { id: 10, name: "Woody & Earthy", url: "", description: "Grounded, noble woods and rich forest floors that anchor the spirit with an enduring and powerful resonance." },
 ];
 
 // Duplicate tiles to ensure a seamless infinite loop
@@ -73,7 +73,7 @@ export function ScentExperienceHero() {
                   <Dialog>
                     <DialogTrigger asChild>
                       <div 
-                        className="relative w-[78px] md:w-[110px] h-[240px] md:h-[302px] flex-shrink-0 overflow-hidden rounded-2xl shadow-xl bg-muted/20 border border-primary/5 cursor-pointer transition-all hover:scale-105 active:scale-95"
+                        className="relative w-[90px] md:w-[127px] h-[240px] md:h-[302px] flex-shrink-0 overflow-hidden rounded-2xl shadow-xl bg-muted/20 border border-primary/5 cursor-pointer transition-all hover:scale-105 active:scale-95"
                       >
                         {note.url && (
                           <Image

@@ -39,13 +39,7 @@ export function ScentPanel({ topNotes, heartNotes, baseNotes }: ScentPanelProps)
                 </div>
               </div>
               <div className="relative aspect-square bg-muted">
-                <Image 
-                  src="https://picsum.photos/seed/citrus-top/600/600" 
-                  alt="Top Notes Visual" 
-                  fill 
-                  className="object-cover" 
-                  data-ai-hint="citrus ingredients"
-                />
+                {/* Placeholder image removed */}
               </div>
             </div>
           </TabsContent>
@@ -53,13 +47,7 @@ export function ScentPanel({ topNotes, heartNotes, baseNotes }: ScentPanelProps)
           <TabsContent value="heart" className="animate-in fade-in duration-500">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
               <div className="order-2 md:order-1 relative aspect-square bg-muted">
-                <Image 
-                  src="https://picsum.photos/seed/flower-heart/600/600" 
-                  alt="Heart Notes Visual" 
-                  fill 
-                  className="object-cover"
-                  data-ai-hint="floral ingredients"
-                />
+                {/* Placeholder image removed */}
               </div>
               <div className="order-1 md:order-2">
                 <h4 className="font-headline text-xl mb-4 italic">The Soul of the Fragrance</h4>
@@ -93,13 +81,7 @@ export function ScentPanel({ topNotes, heartNotes, baseNotes }: ScentPanelProps)
                 </div>
               </div>
               <div className="relative aspect-square bg-muted">
-                <Image 
-                  src="https://picsum.photos/seed/wood-base/600/600" 
-                  alt="Base Notes Visual" 
-                  fill 
-                  className="object-cover"
-                  data-ai-hint="woody ingredients"
-                />
+                {/* Placeholder image removed */}
               </div>
             </div>
           </TabsContent>
