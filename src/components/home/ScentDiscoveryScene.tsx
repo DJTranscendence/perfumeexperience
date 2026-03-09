@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 
 const NOTES_BASE_URL = "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2F";
 
+// Exact mapping from provided URLs
 const SCENT_NOTES = [
   { label: "100% Natural", file: "100%25%20Natural.png" },
   { label: "Citrus & Fresh", file: "Citrus%20%26%20Fresh.png" },
@@ -31,7 +32,7 @@ export function ScentDiscoveryScene() {
   const targetScrollOffset = useRef(0);
   const isDragging = useRef(false);
   const lastPointerX = useRef(0);
-  const autoScrollSpeed = useRef(0.6); // 50% increase from original 0.4
+  const autoScrollSpeed = useRef(0.6); // 50% increase from original
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -60,7 +61,7 @@ export function ScentDiscoveryScene() {
     // --- Tiles Construction ---
     const tiles: THREE.Mesh[] = [];
     const tileCount = SCENT_NOTES.length;
-    const spacing = 450; 
+    const spacing = 500; 
     const totalWidth = spacing * tileCount;
 
     const createTextTexture = (text: string, fileName: string) => {
@@ -68,7 +69,7 @@ export function ScentDiscoveryScene() {
       const ctx = canvas.getContext('2d');
       if (!ctx) return null;
 
-      // 3:1 Aspect Ratio Canvas (matches architectural 300x900 geometry)
+      // 3:1 Aspect Ratio Canvas (Height: 1536, Width: 512)
       canvas.width = 512;
       canvas.height = 1536;
 
@@ -76,13 +77,13 @@ export function ScentDiscoveryScene() {
       
       const imageUrl = `${NOTES_BASE_URL}${fileName}?alt=media`;
       const img = new Image();
-      img.crossOrigin = "Anonymous";
+      img.crossOrigin = "anonymous";
       img.src = imageUrl;
       
       const render = () => {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         
-        // Draw Background Graphic
+        // 1. Draw Background Graphic
         if (img.complete && img.naturalWidth !== 0) {
            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
         } else {
@@ -91,17 +92,19 @@ export function ScentDiscoveryScene() {
            ctx.fillRect(0, 0, canvas.width, canvas.height);
         }
         
-        // Semi-transparent sensory overlay for text legibility
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+        // 2. Semi-transparent sensory overlay for text legibility
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         
-        // Horizontal Typography - Centered
+        // 3. Horizontal Typography - Centered
         ctx.save();
         ctx.fillStyle = '#111111';
         ctx.font = 'bold 44px "League Spartan", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.letterSpacing = '10px';
+        
+        // Draw at center of the 3:1 tile
         ctx.fillText(text.toUpperCase(), canvas.width / 2, canvas.height / 2);
         ctx.restore();
         
@@ -109,13 +112,14 @@ export function ScentDiscoveryScene() {
       };
 
       img.onload = render;
-      render(); // Initial render for fallback state
+      // Also call render immediately for fallback state
+      render();
 
       texture.anisotropy = 16;
       return texture;
     };
 
-    // architectural 3:1 ratio geometry (Height 900 x Width 300)
+    // architectural 3:1 ratio geometry (Width 300 x Height 900)
     const geometry = new THREE.PlaneGeometry(300, 900);
 
     SCENT_NOTES.forEach((note, i) => {
@@ -147,7 +151,7 @@ export function ScentDiscoveryScene() {
 
       if (isDragging.current) {
         const deltaX = event.clientX - lastPointerX.current;
-        targetScrollOffset.current += deltaX * 1.5;
+        targetScrollOffset.current += deltaX * 2.0;
         lastPointerX.current = event.clientX;
       }
     };
@@ -208,18 +212,21 @@ export function ScentDiscoveryScene() {
 
         tile.position.x = x;
 
-        // Perspective Curvature Math
+        // Perspective Curvature Logic
         const limit = totalWidth / 2;
         const normalizedX = x / limit;
 
-        tile.position.z = -Math.abs(x) * 1.5; // Pronounced depth
-        tile.rotation.y = normalizedX * -0.8; // Pronounced slant
+        // Recede into distance based on X offset
+        tile.position.z = -Math.abs(x) * 1.2; 
+        
+        // Slant rotation for circular effect
+        tile.rotation.y = normalizedX * -0.7; 
 
         // Depth Fading & Hover Highlighting
         const isHovered = !isDragging.current && intersects.length > 0 && intersects[0].object === tile;
         const distanceFactor = Math.abs(normalizedX);
         
-        const targetOpacity = isHovered ? 1.0 : 0.85 * (1 - distanceFactor * 0.8);
+        const targetOpacity = isHovered ? 1.0 : 0.85 * (1 - distanceFactor * 0.75);
         
         (tile.material as THREE.MeshBasicMaterial).opacity = THREE.MathUtils.lerp(
           (tile.material as THREE.MeshBasicMaterial).opacity,
