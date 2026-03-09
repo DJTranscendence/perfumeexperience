@@ -57,11 +57,12 @@ export function ScentExperienceHero() {
           </div>
         </div>
 
-        {/* Central Perfume Bottle Overlay - Vertically offset slightly below center */}
+        {/* Central Perfume Bottle Overlay - Vertically offset slightly below center, resized to 65% */}
         <div className="relative z-30 transform translate-y-12 transition-all duration-1000 animate-in zoom-in-95 fade-in duration-1000 delay-500">
           <div className="absolute inset-0 bg-primary/10 blur-[120px] -z-10 rounded-full"></div>
           
-          <div className="relative w-[340px] h-[520px] md:w-[500px] md:h-[650px] opacity-70">
+          {/* Dimensions reduced to ~65% of previous (340x520 -> 220x340, 500x650 -> 325x420) */}
+          <div className="relative w-[220px] h-[340px] md:w-[325px] md:h-[420px] opacity-70">
             <Image 
               src={BOTTLE_IMAGE_URL} 
               alt="Maroma Essence" 
