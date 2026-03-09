@@ -18,8 +18,8 @@ const scentNotes = [
 ];
 
 export function ScentExperienceHero() {
-  // Switched to maroma-you-bottle to ensure the perfume bottle visual appears
-  const heroImage = placeholderData.placeholderImages.find(img => img.id === "maroma-you-bottle");
+  // Using perfume-gold for a clear bottle visual that works well with transparency
+  const heroImage = placeholderData.placeholderImages.find(img => img.id === "perfume-gold");
 
   return (
     <section className="relative w-full min-h-[90vh] flex flex-col items-center justify-center overflow-hidden bg-[#F9F5ED] pt-24 pb-16">
@@ -37,7 +37,7 @@ export function ScentExperienceHero() {
       </div>
 
       <div className="relative w-full max-w-6xl mx-auto flex items-center justify-center h-[550px]">
-        {/* Scrolling Background Layer */}
+        {/* Scrolling Background Layer - These images move behind the bottle */}
         <div className="absolute inset-0 flex items-center overflow-hidden opacity-80">
           <div className="flex animate-infinite-scroll gap-6 whitespace-nowrap py-10">
             {[...scentNotes, ...scentNotes].map((note, idx) => (
@@ -61,7 +61,7 @@ export function ScentExperienceHero() {
           </div>
         </div>
 
-        {/* Central Overlay Image with Transparency */}
+        {/* Central Bottle Image with transparency to see notes behind it */}
         <div className="relative z-30 transform transition-all duration-1000 hover:scale-105 animate-in zoom-in-95 fade-in duration-1000 delay-300">
           <div className="absolute inset-0 bg-primary/25 blur-[100px] -z-10 rounded-full scale-90"></div>
           <div className="relative w-[300px] h-[450px] md:w-[450px] md:h-[550px]">
@@ -69,7 +69,7 @@ export function ScentExperienceHero() {
               src={heroImage?.imageUrl || "https://picsum.photos/seed/maroma-you/600/800"}
               alt="Maroma Signature Bottle"
               fill
-              className="object-contain opacity-90 transition-opacity drop-shadow-2xl"
+              className="object-contain opacity-70 transition-opacity drop-shadow-2xl"
               priority
               data-ai-hint="perfume bottle"
             />
