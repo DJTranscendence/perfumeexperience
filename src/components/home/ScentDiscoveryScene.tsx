@@ -4,7 +4,6 @@ import React, { useRef, useEffect } from 'react';
 import * as THREE from 'three';
 import { useRouter } from 'next/navigation';
 
-// Exact mapping using full URLs with tokens to ensure visibility
 const SCENT_NOTES = [
   { 
     label: "100% Natural", 
@@ -55,20 +54,17 @@ export function ScentDiscoveryScene() {
   const raycaster = useRef(new THREE.Raycaster());
   const router = useRouter();
 
-  // Scroll and Interaction State
   const scrollOffset = useRef(0);
   const targetScrollOffset = useRef(0);
   const isDragging = useRef(false);
   const lastPointerX = useRef(0);
-  const autoScrollSpeed = useRef(0.6); // Increased drift speed
+  const autoScrollSpeed = useRef(1.2); 
 
   useEffect(() => {
     if (!containerRef.current) return;
 
-    // --- Scene Setup ---
     const scene = new THREE.Scene();
-    // Adjusted fog for better visibility of distant tiles
-    scene.fog = new THREE.Fog(0xf9f5ed, 1000, 4500);
+    scene.fog = new THREE.Fog(0xf9f5ed, 1500, 5000);
 
     const camera = new THREE.PerspectiveCamera(
       50,
@@ -87,83 +83,66 @@ export function ScentDiscoveryScene() {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     containerRef.current.appendChild(renderer.domElement);
 
-    // --- Tiles Construction ---
-    const tiles: THREE.Mesh[] = [];
-    const tileCount = SCENT_NOTES.length;
-    const spacing = 500; 
-    const totalWidth = spacing * tileCount;
+    const textureLoader = new THREE.TextureLoader();
+    textureLoader.setCrossOrigin('anonymous');
 
-    const createTextTexture = (text: string, imageUrl: string) => {
+    const tileGroups: THREE.Group[] = [];
+    const spacing = 500;
+    const totalWidth = spacing * SCENT_NOTES.length;
+    const tileWidth = 300;
+    const tileHeight = 900;
+
+    const createTextTexture = (text: string) => {
       const canvas = document.createElement('canvas');
       const ctx = canvas.getContext('2d');
       if (!ctx) return null;
-
-      // 3:1 Aspect Ratio Canvas
       canvas.width = 512;
       canvas.height = 1536;
 
+      ctx.save();
+      ctx.fillStyle = '#111111';
+      ctx.font = 'bold 42px "League Spartan", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.letterSpacing = '6px';
+      ctx.fillText(text.toUpperCase(), canvas.width / 2, canvas.height / 2);
+      ctx.restore();
+
       const texture = new THREE.CanvasTexture(canvas);
-      
-      const img = new Image();
-      img.crossOrigin = "anonymous";
-      img.src = imageUrl;
-      
-      const render = () => {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        
-        // 1. Draw Background Graphic
-        if (img.complete && img.naturalWidth !== 0) {
-           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        } else {
-           // Base panel color while loading
-           ctx.fillStyle = 'rgba(230, 220, 210, 0.5)';
-           ctx.fillRect(0, 0, canvas.width, canvas.height);
-        }
-        
-        // 2. Sensory Overlay
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        
-        // 3. Horizontal Typography
-        ctx.save();
-        ctx.fillStyle = '#111111';
-        ctx.font = 'bold 42px "League Spartan", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.letterSpacing = '6px';
-        
-        ctx.fillText(text.toUpperCase(), canvas.width / 2, canvas.height / 2);
-        ctx.restore();
-        
-        texture.needsUpdate = true;
-      };
-
-      img.onload = render;
-      render();
-
       texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
       return texture;
     };
 
-    // Architectural 3:1 geometry (Width 300 x Height 900)
-    const geometry = new THREE.PlaneGeometry(300, 900);
-
     SCENT_NOTES.forEach((note, i) => {
-      const texture = createTextTexture(note.label, note.url);
-      const material = new THREE.MeshBasicMaterial({
-        map: texture,
+      const group = new THREE.Group();
+      group.userData = { note: note.label, initialIndex: i };
+
+      // 1. Background Graphic Plane
+      const bgGeometry = new THREE.PlaneGeometry(tileWidth, tileHeight);
+      const bgMaterial = new THREE.MeshBasicMaterial({
+        map: textureLoader.load(note.url),
         transparent: true,
         opacity: 0.95,
         side: THREE.DoubleSide,
       });
+      const bgMesh = new THREE.Mesh(bgGeometry, bgMaterial);
+      group.add(bgMesh);
 
-      const tile = new THREE.Mesh(geometry, material);
-      tile.userData = { note: note.label, initialIndex: i };
-      scene.add(tile);
-      tiles.push(tile);
+      // 2. Text Overlay Plane (Slightly forward)
+      const textTexture = createTextTexture(note.label);
+      const textMaterial = new THREE.MeshBasicMaterial({
+        map: textTexture,
+        transparent: true,
+        side: THREE.DoubleSide,
+      });
+      const textMesh = new THREE.Mesh(bgGeometry, textMaterial);
+      textMesh.position.z = 1; // Sit just in front
+      group.add(textMesh);
+
+      scene.add(group);
+      tileGroups.push(group);
     });
 
-    // --- Interaction Handlers ---
     const handlePointerDown = (event: PointerEvent) => {
       isDragging.current = true;
       lastPointerX.current = event.clientX;
@@ -195,10 +174,15 @@ export function ScentDiscoveryScene() {
       if (isDragging.current) return;
       
       raycaster.current.setFromCamera(mouse.current, camera);
-      const intersects = raycaster.current.intersectObjects(tiles);
+      const intersects = raycaster.current.intersectObjects(scene.children, true);
       if (intersects.length > 0) {
-        const clickedTile = intersects[0].object as THREE.Mesh;
-        router.push(`/perfumes?search=${encodeURIComponent(clickedTile.userData.note)}`);
+        let obj = intersects[0].object;
+        while (obj.parent && !(obj instanceof THREE.Group)) {
+          obj = obj.parent;
+        }
+        if (obj instanceof THREE.Group && obj.userData.note) {
+          router.push(`/perfumes?search=${encodeURIComponent(obj.userData.note)}`);
+        }
       }
     };
 
@@ -208,27 +192,32 @@ export function ScentDiscoveryScene() {
     containerRef.current.addEventListener('wheel', handleWheel, { passive: true });
     containerRef.current.addEventListener('click', handleClick);
 
-    // --- Animation Loop ---
     const animate = () => {
       requestRef.current = requestAnimationFrame(animate);
 
-      // Smoothly Lerp Scroll Position
       if (!isDragging.current) {
         targetScrollOffset.current -= autoScrollSpeed.current; 
       }
       scrollOffset.current = THREE.MathUtils.lerp(scrollOffset.current, targetScrollOffset.current, 0.08);
 
-      // Raycast for Hover State
       raycaster.current.setFromCamera(mouse.current, camera);
-      const intersects = raycaster.current.intersectObjects(tiles);
+      const intersects = raycaster.current.intersectObjects(scene.children, true);
       
-      if (!isDragging.current) {
-        containerRef.current!.style.cursor = intersects.length > 0 ? 'pointer' : 'default';
+      let hoveredGroup: THREE.Group | null = null;
+      if (intersects.length > 0) {
+        let obj = intersects[0].object;
+        while (obj.parent && !(obj instanceof THREE.Group)) {
+          obj = obj.parent;
+        }
+        if (obj instanceof THREE.Group) hoveredGroup = obj;
       }
 
-      // Update Tile Positions
-      tiles.forEach((tile) => {
-        const i = tile.userData.initialIndex;
+      if (!isDragging.current) {
+        containerRef.current!.style.cursor = hoveredGroup ? 'pointer' : 'default';
+      }
+
+      tileGroups.forEach((group) => {
+        const i = group.userData.initialIndex;
         let x = (i * spacing + scrollOffset.current);
         
         const halfWidth = totalWidth / 2;
@@ -236,29 +225,24 @@ export function ScentDiscoveryScene() {
         if (x < 0) x += totalWidth;
         x -= halfWidth;
 
-        tile.position.x = x;
+        group.position.x = x;
 
-        // Perspective Curvature Logic
         const limit = totalWidth / 2;
         const normalizedX = x / limit;
 
-        // Slightly reduced depth recession to keep images bright
-        tile.position.z = -Math.abs(x) * 1.1; 
-        
-        // Circular slant
-        tile.rotation.y = normalizedX * -0.7; 
+        group.position.z = -Math.abs(x) * 1.2; 
+        group.rotation.y = normalizedX * -0.7; 
 
-        // Depth Fading
-        const isHovered = !isDragging.current && intersects.length > 0 && intersects[0].object === tile;
+        const isHovered = !isDragging.current && hoveredGroup === group;
         const distanceFactor = Math.abs(normalizedX);
+        const targetOpacity = isHovered ? 1.0 : 0.95 * (1 - distanceFactor * 0.4);
         
-        const targetOpacity = isHovered ? 1.0 : 0.95 * (1 - distanceFactor * 0.5);
-        
-        (tile.material as THREE.MeshBasicMaterial).opacity = THREE.MathUtils.lerp(
-          (tile.material as THREE.MeshBasicMaterial).opacity,
-          targetOpacity,
-          0.1
-        );
+        group.children.forEach(child => {
+          if ((child as THREE.Mesh).material) {
+            const mat = (child as THREE.Mesh).material as THREE.MeshBasicMaterial;
+            mat.opacity = THREE.MathUtils.lerp(mat.opacity, targetOpacity, 0.1);
+          }
+        });
       });
 
       renderer.render(scene, camera);
@@ -286,9 +270,11 @@ export function ScentDiscoveryScene() {
         containerRef.current.removeEventListener('wheel', handleWheel);
         containerRef.current.removeEventListener('click', handleClick);
       }
-      tiles.forEach(t => {
-        t.geometry.dispose();
-        (t.material as THREE.Material).dispose();
+      tileGroups.forEach(g => {
+        g.children.forEach(c => {
+          (c as THREE.Mesh).geometry.dispose();
+          ((c as THREE.Mesh).material as THREE.Material).dispose();
+        });
       });
     };
   }, [router]);
