@@ -4,17 +4,19 @@ import React, { useRef, useEffect } from 'react';
 import * as THREE from 'three';
 import { useRouter } from 'next/navigation';
 
+const NOTES_BASE_URL = "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2F";
+
 const SCENT_NOTES = [
-  "100% Natural",
-  "Citrus & Fresh",
-  "Floral",
-  "Fresh & Herbal",
-  "Fruity",
-  "Spicy & Resinous",
-  "Sweet",
-  "Sweet & Warm",
-  "Warm",
-  "Woody & Earthy",
+  { label: "100% Natural", file: "100%25%20Natural.png" },
+  { label: "Citrus & Fresh", file: "Citrus%20%26%20Fresh.png" },
+  { label: "Floral", file: "Floral.png" },
+  { label: "Fresh & Herbal", file: "Fresh%20%26%20Herbal.png" },
+  { label: "Fruity", file: "Fruity.png" },
+  { label: "Spicy & Resinous", file: "Spicy%20%26%20Resinous.png" },
+  { label: "Sweet", file: "Sweet.png" },
+  { label: "Sweet & Warm", file: "Sweet%20%26%20Warm.png" },
+  { label: "Warm", file: "Warm.png" },
+  { label: "Woody & Earthy", file: "Woody%20%26%20Earthy.png" },
 ];
 
 export function ScentDiscoveryScene() {
@@ -29,8 +31,7 @@ export function ScentDiscoveryScene() {
   const targetScrollOffset = useRef(0);
   const isDragging = useRef(false);
   const lastPointerX = useRef(0);
-  // Speed increased by 50% (from 0.4 to 0.6)
-  const autoScrollSpeed = useRef(0.6); 
+  const autoScrollSpeed = useRef(0.6); // Increased by 50% from original 0.4
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -62,46 +63,68 @@ export function ScentDiscoveryScene() {
     const spacing = 500; 
     const totalWidth = spacing * tileCount;
 
-    const createTextTexture = (text: string) => {
+    const createTextTexture = (text: string, fileName: string) => {
       const canvas = document.createElement('canvas');
       const ctx = canvas.getContext('2d');
       if (!ctx) return null;
 
-      // Vertical aspect ratio: 3:1 height to width
+      // 3:1 Aspect Ratio Canvas (matches 300x900 geometry)
       canvas.width = 512;
       canvas.height = 1536;
 
-      // Semi-transparent panel
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      
-      // Subtle border
-      ctx.strokeStyle = 'rgba(209, 140, 38, 0.2)';
-      ctx.lineWidth = 15;
-      ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
-
-      // Typography - Horizontal centered
-      ctx.save();
-      ctx.fillStyle = '#111111';
-      // Adjust font size to fit horizontally in the narrow width
-      ctx.font = 'bold 42px "League Spartan", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.letterSpacing = '8px';
-      // Positioned in the vertical center
-      ctx.fillText(text.toUpperCase(), canvas.width / 2, canvas.height / 2);
-      ctx.restore();
-
       const texture = new THREE.CanvasTexture(canvas);
+      
+      const imageUrl = `${NOTES_BASE_URL}${fileName}?alt=media`;
+      const img = new Image();
+      img.crossOrigin = "Anonymous";
+      img.src = imageUrl;
+      
+      const render = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        // Draw Background Graphic
+        if (img.complete && img.naturalWidth !== 0) {
+           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        } else {
+           // Subtle Fallback Panel
+           ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+           ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+        
+        // Semi-transparent panel for text legibility
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        // Subtle border
+        ctx.strokeStyle = 'rgba(209, 140, 38, 0.2)';
+        ctx.lineWidth = 15;
+        ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
+
+        // Typography - Horizontal centered
+        ctx.save();
+        ctx.fillStyle = '#111111';
+        ctx.font = 'bold 42px "League Spartan", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.letterSpacing = '8px';
+        ctx.fillText(text.toUpperCase(), canvas.width / 2, canvas.height / 2);
+        ctx.restore();
+        
+        texture.needsUpdate = true;
+      };
+
+      img.onload = render;
+      render(); // Initial render for fallback state
+
       texture.anisotropy = 16;
       return texture;
     };
 
-    // New 3:1 ratio geometry (Height 900 x Width 300)
+    // 3:1 ratio geometry (Height 900 x Width 300)
     const geometry = new THREE.PlaneGeometry(300, 900);
 
     SCENT_NOTES.forEach((note, i) => {
-      const texture = createTextTexture(note);
+      const texture = createTextTexture(note.label, note.file);
       const material = new THREE.MeshBasicMaterial({
         map: texture,
         transparent: true,
@@ -110,7 +133,7 @@ export function ScentDiscoveryScene() {
       });
 
       const tile = new THREE.Mesh(geometry, material);
-      tile.userData = { note, initialIndex: i };
+      tile.userData = { note: note.label, initialIndex: i };
       scene.add(tile);
       tiles.push(tile);
     });
