@@ -12,11 +12,11 @@ const SCENT_NOTES = [
   { label: "Floral", file: "Floral.png" },
   { label: "Fresh & Herbal", file: "Fresh%20%26%20Herbal.png" },
   { label: "Fruity", file: "Fruity.png" },
-  { label: "Spicy & Resinous", file: "Spicy%20%26%20Resinous.png" },
-  { label: "Sweet", file: "Sweet.png" },
+  { label: "Resinous", file: "Resinous.png" },
   { label: "Sweet & Warm", file: "Sweet%20%26%20Warm.png" },
+  { label: "Sweet", file: "Sweet.png" },
   { label: "Warm", file: "Warm.png" },
-  { label: "Woody & Earthy", file: "Woody%20%26%20Earthy.png" },
+  { label: "Woody & Earthy", file: "Wody%20%26%20Earthy.png" },
 ];
 
 export function ScentDiscoveryScene() {
@@ -31,7 +31,7 @@ export function ScentDiscoveryScene() {
   const targetScrollOffset = useRef(0);
   const isDragging = useRef(false);
   const lastPointerX = useRef(0);
-  const autoScrollSpeed = useRef(0.6); // Increased by 50% from original 0.4
+  const autoScrollSpeed = useRef(0.6); // 50% increase from original 0.4
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -60,7 +60,7 @@ export function ScentDiscoveryScene() {
     // --- Tiles Construction ---
     const tiles: THREE.Mesh[] = [];
     const tileCount = SCENT_NOTES.length;
-    const spacing = 500; 
+    const spacing = 450; 
     const totalWidth = spacing * tileCount;
 
     const createTextTexture = (text: string, fileName: string) => {
@@ -68,7 +68,7 @@ export function ScentDiscoveryScene() {
       const ctx = canvas.getContext('2d');
       if (!ctx) return null;
 
-      // 3:1 Aspect Ratio Canvas (matches 300x900 geometry)
+      // 3:1 Aspect Ratio Canvas (matches architectural 300x900 geometry)
       canvas.width = 512;
       canvas.height = 1536;
 
@@ -91,22 +91,17 @@ export function ScentDiscoveryScene() {
            ctx.fillRect(0, 0, canvas.width, canvas.height);
         }
         
-        // Semi-transparent panel for text legibility
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+        // Semi-transparent sensory overlay for text legibility
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         
-        // Subtle border
-        ctx.strokeStyle = 'rgba(209, 140, 38, 0.2)';
-        ctx.lineWidth = 15;
-        ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
-
-        // Typography - Horizontal centered
+        // Horizontal Typography - Centered
         ctx.save();
         ctx.fillStyle = '#111111';
-        ctx.font = 'bold 42px "League Spartan", sans-serif';
+        ctx.font = 'bold 44px "League Spartan", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.letterSpacing = '8px';
+        ctx.letterSpacing = '10px';
         ctx.fillText(text.toUpperCase(), canvas.width / 2, canvas.height / 2);
         ctx.restore();
         
@@ -120,7 +115,7 @@ export function ScentDiscoveryScene() {
       return texture;
     };
 
-    // 3:1 ratio geometry (Height 900 x Width 300)
+    // architectural 3:1 ratio geometry (Height 900 x Width 300)
     const geometry = new THREE.PlaneGeometry(300, 900);
 
     SCENT_NOTES.forEach((note, i) => {
@@ -217,14 +212,14 @@ export function ScentDiscoveryScene() {
         const limit = totalWidth / 2;
         const normalizedX = x / limit;
 
-        tile.position.z = -Math.abs(x) * 1.2; 
-        tile.rotation.y = normalizedX * -0.7; 
+        tile.position.z = -Math.abs(x) * 1.5; // Pronounced depth
+        tile.rotation.y = normalizedX * -0.8; // Pronounced slant
 
         // Depth Fading & Hover Highlighting
         const isHovered = !isDragging.current && intersects.length > 0 && intersects[0].object === tile;
         const distanceFactor = Math.abs(normalizedX);
         
-        const targetOpacity = isHovered ? 1.0 : 0.8 * (1 - distanceFactor * 0.9);
+        const targetOpacity = isHovered ? 1.0 : 0.85 * (1 - distanceFactor * 0.8);
         
         (tile.material as THREE.MeshBasicMaterial).opacity = THREE.MathUtils.lerp(
           (tile.material as THREE.MeshBasicMaterial).opacity,
