@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -46,11 +47,11 @@ export function ScentExperienceHero() {
         <div className="w-24 h-[1px] bg-primary/40 mx-auto"></div>
       </div>
 
-      {/* 2. Main Sensory Visual Area */}
-      <div className="relative w-full max-w-7xl mx-auto flex items-center justify-center flex-1 min-h-[600px] [perspective:2000px]">
+      {/* 2. Main Sensory Visual Area - Perspective Container */}
+      <div className="relative w-full max-w-7xl mx-auto flex items-center justify-center flex-1 min-h-[600px] [perspective:1200px]">
         
         {/* Interactive Auto-Scrolling Carousel Layer - Refined 3D Cylinder Effect */}
-        <div className="absolute inset-0 flex items-center z-10 [mask-image:linear-gradient(to_right,transparent,black_20%,black_80%,transparent)]">
+        <div className="absolute inset-0 flex items-center z-10 [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)] overflow-visible">
           <Carousel 
             className="w-full" 
             opts={{ 
@@ -66,13 +67,13 @@ export function ScentExperienceHero() {
               })
             ]}
           >
-            <CarouselContent className="-ml-16 [transform-style:preserve-3d]">
+            <CarouselContent className="flex gap-0 [transform-style:preserve-3d]">
               {repeatedScentNotes.map((note, index) => (
-                <CarouselItem key={`${note.id}-${index}`} className="pl-16 basis-auto flex-none [transform-style:preserve-3d]">
+                <CarouselItem key={`${note.id}-${index}`} className="basis-auto flex-none [transform-style:preserve-3d] px-8">
                   <Dialog>
                     <DialogTrigger asChild>
                       <div 
-                        className="relative w-[220px] md:w-[320px] h-[350px] md:h-[450px] flex-shrink-0 overflow-hidden rounded-2xl shadow-[0_30px_60px_-15px_rgba(0,0,0,0.3)] bg-white/40 border border-primary/10 cursor-pointer transition-all duration-700 hover:scale-105 active:scale-95 [transform:translateZ(-150px)_rotateY(10deg)]"
+                        className="relative w-[220px] md:w-[360px] h-[350px] md:h-[480px] flex-shrink-0 overflow-hidden rounded-2xl shadow-[0_30px_60px_-15px_rgba(0,0,0,0.3)] bg-white/40 border border-primary/10 cursor-pointer transition-all duration-700 hover:scale-105 active:scale-95 [transform:translateZ(-100px)_rotateY(15deg)]"
                       >
                         {note.url && (
                           <Image
@@ -116,8 +117,7 @@ export function ScentExperienceHero() {
         <div className="relative z-30 transform translate-y-36 transition-all duration-1000 animate-in zoom-in-95 fade-in duration-1000 delay-500 pointer-events-none">
           <div className="absolute inset-0 bg-primary/10 blur-[150px] -z-10 rounded-full"></div>
           
-          {/* Increased size: approx 10% larger than before */}
-          <div className="relative w-[260px] h-[400px] md:w-[380px] md:h-[500px] opacity-70">
+          <div className="relative w-[280px] h-[440px] md:w-[420px] md:h-[550px] opacity-70">
             <Image 
               src={BOTTLE_IMAGE_URL} 
               alt="Maroma Essence" 
