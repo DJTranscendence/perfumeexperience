@@ -6,14 +6,14 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
 const scentNotes = [
-  { id: 1, name: "Rose", url: "https://picsum.photos/seed/rose/300/600", hint: "rose floral" },
-  { id: 2, name: "Sandalwood", url: "https://picsum.photos/seed/sandalwood/300/600", hint: "sandalwood wood" },
-  { id: 3, name: "Bergamot", url: "https://picsum.photos/seed/citrus/300/600", hint: "citrus bergamot" },
-  { id: 4, name: "Jasmine", url: "https://picsum.photos/seed/jasmine/300/600", hint: "jasmine flower" },
-  { id: 5, name: "Amber", url: "https://picsum.photos/seed/amber/300/600", hint: "amber gold" },
-  { id: 6, name: "Oud", url: "https://picsum.photos/seed/oud/300/600", hint: "oud resin" },
-  { id: 7, name: "Musk", url: "https://picsum.photos/seed/musk/300/600", hint: "white musk" },
-  { id: 8, name: "Vanilla", url: "https://picsum.photos/seed/vanilla/300/600", hint: "vanilla bean" },
+  { id: 1, name: "Rose", url: "https://picsum.photos/seed/fragrance-rose/300/600", hint: "rose flower" },
+  { id: 2, name: "Sandalwood", url: "https://picsum.photos/seed/fragrance-sandalwood/300/600", hint: "sandalwood bark" },
+  { id: 3, name: "Bergamot", url: "https://picsum.photos/seed/fragrance-bergamot/300/600", hint: "citrus fruit" },
+  { id: 4, name: "Jasmine", url: "https://picsum.photos/seed/fragrance-jasmine/300/600", hint: "jasmine blossom" },
+  { id: 5, name: "Amber", url: "https://picsum.photos/seed/fragrance-amber/300/600", hint: "amber resin" },
+  { id: 6, name: "Oud", url: "https://picsum.photos/seed/fragrance-oud/300/600", hint: "agarwood" },
+  { id: 7, name: "Musk", url: "https://picsum.photos/seed/fragrance-musk/300/600", hint: "musk fragrance" },
+  { id: 8, name: "Vanilla", url: "https://picsum.photos/seed/fragrance-vanilla/300/600", hint: "vanilla bean" },
 ];
 
 export function ScentExperienceHero() {
@@ -26,7 +26,7 @@ export function ScentExperienceHero() {
       </div>
 
       {/* Top Header Text */}
-      <div className="container mx-auto px-4 z-20 text-center mb-12 animate-in fade-in slide-in-from-top-4 duration-1000">
+      <div className="container mx-auto px-4 z-30 text-center mb-12 animate-in fade-in slide-in-from-top-4 duration-1000">
         <h1 className="font-spartan text-lg md:text-xl uppercase tracking-[0.5em] text-foreground/70 mb-3 font-bold">
           Start Your Perfume Experience Here
         </h1>
@@ -48,12 +48,12 @@ export function ScentExperienceHero() {
                   src={note.url}
                   alt={note.name}
                   fill
-                  className="object-cover grayscale-[0.1] hover:grayscale-0 transition-all duration-700"
+                  className="object-cover grayscale-[0.2] hover:grayscale-0 transition-all duration-700"
                   data-ai-hint={note.hint}
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/40"></div>
+                <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/60"></div>
                 <div className="absolute bottom-6 left-0 w-full text-center">
-                  <span className="text-[10px] uppercase tracking-[0.3em] text-white/80 font-spartan font-bold">{note.name}</span>
+                  <span className="text-[10px] uppercase tracking-[0.3em] text-white/90 font-spartan font-bold">{note.name}</span>
                 </div>
               </div>
             ))}
@@ -65,12 +65,12 @@ export function ScentExperienceHero() {
           {/* Subtle Glow behind the bottle */}
           <div className="absolute inset-0 bg-primary/20 blur-[120px] -z-10 rounded-full scale-90"></div>
           
-          <div className="relative w-[300px] h-[450px] md:w-[450px] md:h-[550px]">
+          <div className="relative w-[320px] h-[480px] md:w-[480px] md:h-[600px]">
             <Image
-              src="https://picsum.photos/seed/maroma-perfume-luxury/600/800"
+              src="https://picsum.photos/seed/luxury-perfume-bottle-glass/800/1000"
               alt="Maroma Signature Bottle"
               fill
-              className="object-contain opacity-70 transition-opacity drop-shadow-[0_20px_50px_rgba(0,0,0,0.3)]"
+              className="object-contain opacity-70 transition-opacity drop-shadow-[0_20px_60px_rgba(0,0,0,0.5)]"
               priority
               data-ai-hint="perfume bottle"
             />
@@ -79,7 +79,7 @@ export function ScentExperienceHero() {
       </div>
 
       {/* Bottom Text Content */}
-      <div className="container mx-auto px-4 z-20 text-center mt-20 max-w-3xl animate-in fade-in slide-in-from-bottom-6 duration-1000 delay-500">
+      <div className="container mx-auto px-4 z-30 text-center mt-20 max-w-3xl animate-in fade-in slide-in-from-bottom-6 duration-1000 delay-500">
         <h2 className="text-4xl md:text-6xl font-headline mb-4 tracking-tight">I am Sensual</h2>
         <p className="text-xs md:text-sm uppercase tracking-[0.4em] text-secondary/80 mb-8 font-spartan font-bold italic">eau de parfum</p>
         
