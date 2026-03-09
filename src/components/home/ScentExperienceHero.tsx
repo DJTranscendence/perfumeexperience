@@ -4,16 +4,28 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+} from "@/components/ui/carousel";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 
 const scentNotes = [
-  { id: 1, name: "Rose", url: "", hint: "rose flower" },
-  { id: 2, name: "Sandalwood", url: "", hint: "sandalwood bark" },
-  { id: 3, name: "Bergamot", url: "", hint: "citrus fruit" },
-  { id: 4, name: "Jasmine", url: "", hint: "jasmine blossom" },
-  { id: 5, name: "Amber", url: "", hint: "amber resin" },
-  { id: 6, name: "Oud", url: "", hint: "agarwood" },
-  { id: 7, name: "Musk", url: "", hint: "musk fragrance" },
-  { id: 8, name: "Vanilla", url: "", hint: "vanilla bean" },
+  { id: 1, name: "Rose", url: "", description: "A classic floral heart, symbolizing grace and deep affection." },
+  { id: 2, name: "Sandalwood", url: "", description: "A creamy, woody base that provides a grounded and meditative anchor." },
+  { id: 3, name: "Bergamot", url: "", description: "The sparkling citrus top note that provides an immediate sense of clarity." },
+  { id: 4, name: "Jasmine", url: "", description: "An intoxicating white floral that blooms with sensual intensity." },
+  { id: 5, name: "Amber", url: "", description: "A warm, resinous glow that evokes golden sunsets and timeless comfort." },
+  { id: 6, name: "Oud", url: "", description: "A complex, dark, and prestigious wood noted for its powerful earthiness." },
+  { id: 7, name: "Musk", url: "", description: "A soft, skin-like finish that creates a lingering, intimate trail." },
+  { id: 8, name: "Vanilla", url: "", description: "A sweet, comforting embrace that rounds out the composition with warmth." },
 ];
 
 const BOTTLE_IMAGE_URL = "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Perfume%20bottle%20%2B%20quantity.png?alt=media&token=a78e8217-29c3-4fcc-8003-a33b2e647d14";
@@ -32,41 +44,72 @@ export function ScentExperienceHero() {
       {/* 2. Main Sensory Visual Area */}
       <div className="relative w-full max-w-7xl mx-auto flex items-center justify-center flex-1 min-h-[500px]">
         
-        {/* Scrolling Background Layer */}
-        <div className="absolute inset-0 flex items-center overflow-hidden z-10 pointer-events-none">
-          <div className="flex animate-infinite-scroll gap-8 whitespace-nowrap py-12">
-            {[...scentNotes, ...scentNotes].map((note, idx) => (
-              <div 
-                key={`${note.id}-${idx}`} 
-                className="relative w-[77px] md:w-[108px] h-[238px] flex-shrink-0 overflow-hidden rounded-2xl shadow-xl bg-muted/20 border border-primary/5"
-              >
-                {note.url && (
-                  <Image
-                    src={note.url}
-                    alt={note.name}
-                    fill
-                    className="object-cover grayscale-[0.3] brightness-90"
-                  />
-                )}
-                <div className="absolute inset-0 bg-gradient-to-b from-black/5 via-transparent to-black/20"></div>
-                <div className="absolute bottom-6 left-0 w-full text-center">
-                  <span className="text-[10px] uppercase tracking-[0.3em] text-foreground/40 font-spartan font-bold">{note.name}</span>
-                </div>
-              </div>
-            ))}
-          </div>
+        {/* Interactive Carousel Layer */}
+        <div className="absolute inset-0 flex items-center z-10">
+          <Carousel 
+            className="w-full" 
+            opts={{ 
+              align: "center",
+              loop: true,
+              dragFree: true
+            }}
+          >
+            <CarouselContent className="-ml-8">
+              {scentNotes.map((note) => (
+                <CarouselItem key={note.id} className="pl-8 basis-auto">
+                  <Dialog>
+                    <DialogTrigger asChild>
+                      <div 
+                        className="relative w-[54px] md:w-[76px] h-[167px] md:h-[210px] flex-shrink-0 overflow-hidden rounded-2xl shadow-xl bg-muted/20 border border-primary/5 cursor-pointer transition-all hover:scale-105 active:scale-95"
+                      >
+                        {note.url && (
+                          <Image
+                            src={note.url}
+                            alt={note.name}
+                            fill
+                            className="object-cover grayscale-[0.3] brightness-90"
+                          />
+                        )}
+                        <div className="absolute inset-0 bg-gradient-to-b from-black/5 via-transparent to-black/20"></div>
+                        <div className="absolute bottom-4 left-0 w-full text-center px-1">
+                          <span className="text-[8px] md:text-[10px] uppercase tracking-[0.2em] text-foreground/60 font-spartan font-bold">
+                            {note.name}
+                          </span>
+                        </div>
+                      </div>
+                    </DialogTrigger>
+                    <DialogContent className="rounded-none border-primary/20 bg-background/95 backdrop-blur-md">
+                      <DialogHeader>
+                        <span className="text-xs uppercase tracking-[0.3em] text-secondary mb-2 block">Olfactory Note</span>
+                        <DialogTitle className="font-headline text-3xl mb-4">{note.name}</DialogTitle>
+                      </DialogHeader>
+                      <div className="space-y-4">
+                        <p className="text-lg italic font-headline text-muted-foreground leading-relaxed">
+                          {note.description}
+                        </p>
+                        <div className="h-[1px] w-12 bg-primary/30"></div>
+                        <p className="text-xs uppercase tracking-widest text-foreground/60 font-spartan">
+                          Part of the Maroma Sensory DNA
+                        </p>
+                      </div>
+                    </DialogContent>
+                  </Dialog>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+          </Carousel>
         </div>
 
-        {/* Central Perfume Bottle Overlay - Vertically offset lower by 10mm (translate-y-24), resized to 65% + 10% increase */}
-        <div className="relative z-30 transform translate-y-24 transition-all duration-1000 animate-in zoom-in-95 fade-in duration-1000 delay-500">
-          <div className="absolute inset-0 bg-primary/10 blur-[120px] -z-10 rounded-full"></div>
+        {/* Central Perfume Bottle Overlay */}
+        <div className="relative z-30 transform translate-y-24 transition-all duration-1000 animate-in zoom-in-95 fade-in duration-1000 delay-500 pointer-events-none">
+          <div className="absolute inset-0 bg-primary/5 blur-[100px] -z-10 rounded-full"></div>
           
-          <div className="relative w-[157px] h-[243px] md:w-[232px] md:h-[300px] opacity-70">
+          <div className="relative w-[173px] h-[267px] md:w-[255px] md:h-[330px] opacity-70">
             <Image 
               src={BOTTLE_IMAGE_URL} 
               alt="Maroma Essence" 
               fill 
-              className="object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.15)]" 
+              className="object-contain drop-shadow-[0_15px_30px_rgba(0,0,0,0.1)]" 
               priority 
             />
           </div>
