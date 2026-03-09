@@ -58,13 +58,14 @@ export function ScentDiscoveryScene() {
   const targetScrollOffset = useRef(0);
   const isDragging = useRef(false);
   const lastPointerX = useRef(0);
-  const autoScrollSpeed = useRef(2.25); // Increased by 50% from 1.5
+  const autoScrollSpeed = 0.003; 
 
   useEffect(() => {
     if (!containerRef.current) return;
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(0xf9f5ed, 2000, 6000);
+    scene.background = new THREE.Color(0xf9f5ed);
+    scene.fog = new THREE.Fog(0xf9f5ed, 600, 2500);
 
     const camera = new THREE.PerspectiveCamera(
       50,
@@ -81,34 +82,42 @@ export function ScentDiscoveryScene() {
     });
     renderer.setSize(containerRef.current.clientWidth, containerRef.current.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.1;
     containerRef.current.appendChild(renderer.domElement);
+
+    // Luxury Lighting
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+    scene.add(ambientLight);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.2);
+    keyLight.position.set(1, 2, 3);
+    scene.add(keyLight);
 
     const textureLoader = new THREE.TextureLoader();
     textureLoader.setCrossOrigin('anonymous');
 
     const tileGroups: THREE.Group[] = [];
-    const spacing = 500;
-    const totalWidth = spacing * SCENT_NOTES.length;
+    const radius = 1000;
+    const spacing = (Math.PI * 2) / SCENT_NOTES.length;
     const tileWidth = 300;
-    const tileHeight = 900; // 3:1 ratio
+    const tileHeight = 900; 
 
     const createTextTexture = (text: string) => {
       const canvas = document.createElement('canvas');
       const ctx = canvas.getContext('2d');
       if (!ctx) return null;
-      // High resolution canvas for sharp text
       canvas.width = 1024;
       canvas.height = 1024;
 
       ctx.save();
-      // Add subtle drop shadow to text for better contrast against image backgrounds
-      ctx.shadowColor = 'rgba(0,0,0,0.3)';
-      ctx.shadowBlur = 10;
+      ctx.shadowColor = 'rgba(0,0,0,0.4)';
+      ctx.shadowBlur = 15;
       ctx.fillStyle = '#111111';
-      ctx.font = 'bold 48px "League Spartan", sans-serif';
+      ctx.font = 'bold 54px "League Spartan", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.letterSpacing = '8px';
+      ctx.letterSpacing = '10px';
       ctx.fillText(text.toUpperCase(), canvas.width / 2, canvas.height / 2);
       ctx.restore();
 
@@ -123,28 +132,27 @@ export function ScentDiscoveryScene() {
 
       // 1. Background Image Plane
       const bgGeometry = new THREE.PlaneGeometry(tileWidth, tileHeight);
-      const bgMaterial = new THREE.MeshBasicMaterial({
+      const bgMaterial = new THREE.MeshStandardMaterial({
         map: textureLoader.load(note.url),
         transparent: true,
-        opacity: 0, // Will be lerped in
+        roughness: 0.8,
+        metalness: 0.1,
         side: THREE.DoubleSide,
       });
       const bgMesh = new THREE.Mesh(bgGeometry, bgMaterial);
       group.add(bgMesh);
 
-      // 2. Text Overlay Plane (Increased Z-offset to prevent flickering/Z-fighting)
+      // 2. Text Overlay Plane
       const textTexture = createTextTexture(note.label);
       const textMaterial = new THREE.MeshBasicMaterial({
         map: textTexture,
         transparent: true,
-        opacity: 0,
         side: THREE.DoubleSide,
-        depthWrite: false, // Prevent text plane from writing to depth buffer to avoid flickering
+        depthWrite: false,
       });
-      // Text plane is square, we position it in the center of the vertical tile
       const textGeometry = new THREE.PlaneGeometry(tileWidth, tileWidth);
       const textMesh = new THREE.Mesh(textGeometry, textMaterial);
-      textMesh.position.z = 10; // Significant forward offset
+      textMesh.position.z = 15; 
       group.add(textMesh);
 
       scene.add(group);
@@ -165,7 +173,7 @@ export function ScentDiscoveryScene() {
 
       if (isDragging.current) {
         const deltaX = event.clientX - lastPointerX.current;
-        targetScrollOffset.current += deltaX * 2.5;
+        targetScrollOffset.current += deltaX * 0.005;
         lastPointerX.current = event.clientX;
       }
     };
@@ -176,12 +184,11 @@ export function ScentDiscoveryScene() {
     };
 
     const handleWheel = (event: WheelEvent) => {
-      targetScrollOffset.current -= event.deltaY * 0.8;
+      targetScrollOffset.current -= event.deltaY * 0.001;
     };
 
     const handleClick = () => {
       if (isDragging.current) return;
-      
       raycaster.current.setFromCamera(mouse.current, camera);
       const intersects = raycaster.current.intersectObjects(scene.children, true);
       if (intersects.length > 0) {
@@ -205,53 +212,33 @@ export function ScentDiscoveryScene() {
       requestRef.current = requestAnimationFrame(animate);
 
       if (!isDragging.current) {
-        targetScrollOffset.current -= autoScrollSpeed.current; 
+        targetScrollOffset.current -= autoScrollSpeed; 
       }
       scrollOffset.current = THREE.MathUtils.lerp(scrollOffset.current, targetScrollOffset.current, 0.08);
 
-      raycaster.current.setFromCamera(mouse.current, camera);
-      const intersects = raycaster.current.intersectObjects(scene.children, true);
-      
-      let hoveredGroup: THREE.Group | null = null;
-      if (intersects.length > 0) {
-        let obj = intersects[0].object;
-        while (obj.parent && !(obj instanceof THREE.Group)) {
-          obj = obj.parent;
-        }
-        if (obj instanceof THREE.Group) hoveredGroup = obj;
-      }
-
-      if (containerRef.current && !isDragging.current) {
-        containerRef.current.style.cursor = hoveredGroup ? 'pointer' : 'default';
-      }
+      // Mouse Parallax
+      camera.position.x += (mouse.current.x * 100 - camera.position.x) * 0.02;
+      camera.position.y += (mouse.current.y * 50 - camera.position.y) * 0.02;
+      camera.lookAt(0, 0, 0);
 
       tileGroups.forEach((group) => {
         const i = group.userData.initialIndex;
-        let x = (i * spacing + scrollOffset.current);
+        const angle = (i * spacing) + scrollOffset.current;
         
-        const halfWidth = totalWidth / 2;
-        x = ((x + halfWidth) % totalWidth);
-        if (x < 0) x += totalWidth;
-        x -= halfWidth;
+        // Circular Arc Positioning
+        group.position.x = Math.sin(angle) * radius;
+        group.position.z = Math.cos(angle) * radius - radius;
+        group.rotation.y = -angle;
 
-        group.position.x = x;
+        // Depth-based scale and opacity
+        const depth = Math.max(0, 1 - Math.abs(group.position.z) / 2000);
+        group.scale.setScalar(0.7 + depth * 0.4);
 
-        const limit = totalWidth / 2;
-        const normalizedX = x / limit;
-
-        // Perspective recession curve
-        group.position.z = -Math.abs(x) * 1.5; 
-        group.rotation.y = normalizedX * -0.6; 
-
-        const isHovered = !isDragging.current && hoveredGroup === group;
-        const distanceFactor = Math.abs(normalizedX);
-        const targetOpacity = isHovered ? 1.0 : 0.95 * (1 - distanceFactor * 0.5);
-        
         group.children.forEach(child => {
           const mesh = child as THREE.Mesh;
           if (mesh.material) {
-            const mat = mesh.material as THREE.MeshBasicMaterial;
-            mat.opacity = THREE.MathUtils.lerp(mat.opacity, targetOpacity, 0.1);
+            const mat = mesh.material as THREE.Material;
+            mat.opacity = THREE.MathUtils.lerp(mat.opacity, depth, 0.1);
           }
         });
       });
@@ -283,8 +270,13 @@ export function ScentDiscoveryScene() {
       }
       tileGroups.forEach(g => {
         g.children.forEach(c => {
-          (c as THREE.Mesh).geometry.dispose();
-          ((c as THREE.Mesh).material as THREE.Material).dispose();
+          const mesh = c as THREE.Mesh;
+          mesh.geometry.dispose();
+          if (Array.isArray(mesh.material)) {
+            mesh.material.forEach(m => m.dispose());
+          } else {
+            mesh.material.dispose();
+          }
         });
       });
     };
