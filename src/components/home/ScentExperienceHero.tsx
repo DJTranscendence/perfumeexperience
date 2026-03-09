@@ -4,7 +4,6 @@
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import placeholderData from "@/app/lib/placeholder-images.json";
 
 const scentNotes = [
   { id: 1, name: "Rose", url: "https://picsum.photos/seed/rose/300/600", hint: "rose floral" },
@@ -18,9 +17,6 @@ const scentNotes = [
 ];
 
 export function ScentExperienceHero() {
-  // Using perfume-gold for a clear bottle visual that works well with transparency
-  const heroImage = placeholderData.placeholderImages.find(img => img.id === "perfume-gold");
-
   return (
     <section className="relative w-full min-h-[90vh] flex flex-col items-center justify-center overflow-hidden bg-[#F9F5ED] pt-24 pb-16">
       {/* Background Decorative Elements */}
@@ -29,16 +25,19 @@ export function ScentExperienceHero() {
         <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-secondary/10 blur-[120px] rounded-full"></div>
       </div>
 
-      <div className="container mx-auto px-4 z-20 text-center mb-16 animate-in fade-in slide-in-from-top-4 duration-1000">
-        <h1 className="font-spartan text-lg md:text-xl uppercase tracking-[0.5em] text-foreground/60 mb-3">
+      {/* Top Header Text */}
+      <div className="container mx-auto px-4 z-20 text-center mb-12 animate-in fade-in slide-in-from-top-4 duration-1000">
+        <h1 className="font-spartan text-lg md:text-xl uppercase tracking-[0.5em] text-foreground/70 mb-3 font-bold">
           Start Your Perfume Experience Here
         </h1>
         <div className="w-20 h-[1px] bg-primary/40 mx-auto"></div>
       </div>
 
+      {/* Main Visual Area */}
       <div className="relative w-full max-w-6xl mx-auto flex items-center justify-center h-[550px]">
-        {/* Scrolling Background Layer - These images move behind the bottle */}
-        <div className="absolute inset-0 flex items-center overflow-hidden opacity-80">
+        
+        {/* Scrolling Background Layer (Z-10) */}
+        <div className="absolute inset-0 flex items-center overflow-hidden opacity-90 z-10">
           <div className="flex animate-infinite-scroll gap-6 whitespace-nowrap py-10">
             {[...scentNotes, ...scentNotes].map((note, idx) => (
               <div 
@@ -54,22 +53,24 @@ export function ScentExperienceHero() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/40"></div>
                 <div className="absolute bottom-6 left-0 w-full text-center">
-                  <span className="text-[10px] uppercase tracking-[0.3em] text-white/80 font-spartan">{note.name}</span>
+                  <span className="text-[10px] uppercase tracking-[0.3em] text-white/80 font-spartan font-bold">{note.name}</span>
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Central Bottle Image with transparency to see notes behind it */}
-        <div className="relative z-30 transform transition-all duration-1000 hover:scale-105 animate-in zoom-in-95 fade-in duration-1000 delay-300">
-          <div className="absolute inset-0 bg-primary/25 blur-[100px] -z-10 rounded-full scale-90"></div>
+        {/* Central Bottle Image Overlay (Z-20) */}
+        <div className="relative z-20 transform transition-all duration-1000 hover:scale-105 animate-in zoom-in-95 fade-in duration-1000 delay-300">
+          {/* Subtle Glow behind the bottle */}
+          <div className="absolute inset-0 bg-primary/20 blur-[120px] -z-10 rounded-full scale-90"></div>
+          
           <div className="relative w-[300px] h-[450px] md:w-[450px] md:h-[550px]">
             <Image
-              src={heroImage?.imageUrl || "https://picsum.photos/seed/maroma-you/600/800"}
+              src="https://picsum.photos/seed/maroma-perfume-luxury/600/800"
               alt="Maroma Signature Bottle"
               fill
-              className="object-contain opacity-70 transition-opacity drop-shadow-2xl"
+              className="object-contain opacity-70 transition-opacity drop-shadow-[0_20px_50px_rgba(0,0,0,0.3)]"
               priority
               data-ai-hint="perfume bottle"
             />
@@ -77,6 +78,7 @@ export function ScentExperienceHero() {
         </div>
       </div>
 
+      {/* Bottom Text Content */}
       <div className="container mx-auto px-4 z-20 text-center mt-20 max-w-3xl animate-in fade-in slide-in-from-bottom-6 duration-1000 delay-500">
         <h2 className="text-4xl md:text-6xl font-headline mb-4 tracking-tight">I am Sensual</h2>
         <p className="text-xs md:text-sm uppercase tracking-[0.4em] text-secondary/80 mb-8 font-spartan font-bold italic">eau de parfum</p>
