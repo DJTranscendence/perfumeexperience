@@ -1,3 +1,4 @@
+
 import { Header } from "@/components/layout/Header";
 import { ScentExperienceHero } from "@/components/home/ScentExperienceHero";
 import { perfumes } from "@/data/perfumes";
@@ -41,15 +42,8 @@ export default function Home() {
 
         <section className="py-24 bg-white/40 border-y">
           <div className="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div className="relative aspect-square max-w-lg mx-auto w-full">
-              <div className="absolute inset-0 translate-x-4 translate-y-4 border-2 border-primary/20 -z-10"></div>
-              <Image 
-                src="https://picsum.photos/seed/profile-cta/800/800" 
-                alt="Maroma YOU Experience" 
-                fill
-                className="object-cover shadow-2xl"
-                data-ai-hint="perfume profile"
-              />
+            <div className="relative aspect-square max-w-lg mx-auto w-full bg-muted">
+              {/* Image awaiting link */}
             </div>
             <div>
               <span className="text-sm uppercase tracking-[0.3em] text-secondary mb-4 block">Maroma YOU</span>

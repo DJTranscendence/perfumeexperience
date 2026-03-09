@@ -26,7 +26,7 @@ export const perfumes: Perfume[] = [
     topNotes: ["Bergamot", "Lemon"],
     heartNotes: ["Olibanum", "Frankincense", "Cinnamon"],
     baseNotes: ["Myrrh", "Patchouli", "Sandalwood"],
-    imageUrl: "https://picsum.photos/seed/maroma-om/600/800",
+    imageUrl: "",
     price: "$85.00"
   },
   {
@@ -40,7 +40,7 @@ export const perfumes: Perfume[] = [
     topNotes: ["Lavender", "Eucalyptus"],
     heartNotes: ["Rosemary", "Sage"],
     baseNotes: ["Pine", "Cedarwood"],
-    imageUrl: "https://picsum.photos/seed/maroma-lr/600/800",
+    imageUrl: "",
     price: "$72.00"
   },
   {
@@ -54,7 +54,7 @@ export const perfumes: Perfume[] = [
     topNotes: ["Ylang Ylang", "Neroli"],
     heartNotes: ["Jasmine Sambac", "Tuberose"],
     baseNotes: ["Vanilla", "Musk"],
-    imageUrl: "https://picsum.photos/seed/maroma-nj/600/800",
+    imageUrl: "",
     price: "$95.00"
   },
   {
@@ -68,7 +68,7 @@ export const perfumes: Perfume[] = [
     topNotes: ["Grapefruit", "Orange"],
     heartNotes: ["Cedarwood", "Vetiver"],
     baseNotes: ["Patchouli", "Amber", "Oakmoss"],
-    imageUrl: "https://picsum.photos/seed/maroma-pc/600/800",
+    imageUrl: "",
     price: "$78.00"
   },
   {
@@ -82,7 +82,7 @@ export const perfumes: Perfume[] = [
     topNotes: ["Petitgrain", "Mandarin"],
     heartNotes: ["Orange Blossom", "Rose"],
     baseNotes: ["Honey", "White Musk"],
-    imageUrl: "https://picsum.photos/seed/maroma-ob/600/800",
+    imageUrl: "",
     price: "$80.00"
   }
 ];
