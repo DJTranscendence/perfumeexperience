@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Header } from "@/components/layout/Header";
@@ -37,11 +36,12 @@ export default function PerfumeDetail() {
         </Link>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-24">
-          <div className="relative aspect-[3/4] bg-muted overflow-hidden">
+          <div className="relative aspect-[3/4] bg-muted overflow-hidden rounded-2xl shadow-xl">
             <Image 
               src={perfume.imageUrl} 
               alt={perfume.name} 
               fill 
+              sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
               priority
             />
@@ -108,8 +108,14 @@ export default function PerfumeDetail() {
               .map(p => (
                 <div key={p.id} className="text-center group">
                   <Link href={`/perfumes/${p.id}`}>
-                    <div className="relative aspect-[4/5] overflow-hidden bg-muted mb-4">
-                      <Image src={p.imageUrl} alt={p.name} fill className="object-cover group-hover:scale-105 transition-transform" />
+                    <div className="relative aspect-[4/5] overflow-hidden bg-muted mb-4 rounded-xl">
+                      <Image 
+                        src={p.imageUrl} 
+                        alt={p.name} 
+                        fill 
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover group-hover:scale-105 transition-transform" 
+                      />
                     </div>
                     <h3 className="font-headline text-xl mb-1">{p.name}</h3>
                     <p className="text-xs uppercase tracking-widest text-muted-foreground">{p.noteFamilies.join(", ")}</p>

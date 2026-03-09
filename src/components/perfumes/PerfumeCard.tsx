@@ -22,7 +22,7 @@ export function PerfumeCard({ perfume }: PerfumeCardProps) {
 
   return (
     <div className="group flex flex-col items-center text-center">
-      {/* 2:1 Architectural Aspect Container */}
+      {/* 2:1 Architectural Aspect Container - Fixed Next.js Parent Positioning */}
       <div className="relative aspect-[3/4] w-full overflow-hidden mb-6 bg-muted rounded-2xl shadow-lg border border-primary/5">
         <Link href={`/perfumes/${perfume.id}`} className="block h-full w-full relative">
           <Image
@@ -35,7 +35,7 @@ export function PerfumeCard({ perfume }: PerfumeCardProps) {
           />
         </Link>
         
-        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-4 z-10">
+        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-4 z-10 pointer-events-none group-hover:pointer-events-auto">
           <Link href={`/perfumes/${perfume.id}`}>
             <Button variant="outline" className="rounded-none border-white text-white hover:bg-white hover:text-black px-6 py-2 uppercase tracking-widest text-xs font-medium">
               Explore Scent

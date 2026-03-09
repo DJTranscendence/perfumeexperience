@@ -34,8 +34,8 @@ export function ScentDiscoveryScene() {
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0xf9f5ed);
-    // Depth fog for "retreating" effect
-    scene.fog = new THREE.Fog(0xf9f5ed, 500, 2000);
+    // Depth fog for atmospheric "retreating" effect
+    scene.fog = new THREE.Fog(0xf9f5ed, 400, 1600);
 
     const camera = new THREE.PerspectiveCamera(
       50,
@@ -67,8 +67,8 @@ export function ScentDiscoveryScene() {
     textureLoader.setCrossOrigin('anonymous');
 
     const tileGroups: THREE.Group[] = [];
-    const radius = 1000;
-    const spacing = (Math.PI * 2) / SCENT_NOTES.length;
+    const radius = 900;
+    const spacing = 0.55; 
     const tileWidth = 350; 
     const tileHeight = 700; // 2:1 aspect ratio
 
@@ -116,7 +116,7 @@ export function ScentDiscoveryScene() {
       const group = new THREE.Group();
       group.userData = { note: note.label, initialIndex: i };
 
-      // Image Layer
+      // Background Layer (Olfactory Graphic)
       const texture = textureLoader.load(note.url);
       texture.colorSpace = THREE.SRGBColorSpace;
       const bgMaterial = new THREE.MeshStandardMaterial({
@@ -129,7 +129,7 @@ export function ScentDiscoveryScene() {
       const bgMesh = new THREE.Mesh(bgGeometry, bgMaterial);
       group.add(bgMesh);
 
-      // Horizontal Label Layer
+      // Label Layer (High Contrast)
       const textTexture = createTextTexture(note.label);
       if (textTexture) {
         const textMaterial = new THREE.MeshBasicMaterial({
@@ -142,7 +142,7 @@ export function ScentDiscoveryScene() {
         });
         const textGeometry = new THREE.PlaneGeometry(tileWidth, tileWidth);
         const textMesh = new THREE.Mesh(textGeometry, textMaterial);
-        textMesh.position.z = 10; // Prevent Z-fighting
+        textMesh.position.z = 5; // Layered offset to prevent flickering
         group.add(textMesh);
       }
 
@@ -202,13 +202,13 @@ export function ScentDiscoveryScene() {
     const animate = () => {
       requestRef.current = requestAnimationFrame(animate);
 
-      // Smooth drift
+      // Energetic auto-drift
       if (!isDragging.current) {
-        targetScrollOffset.current -= 0.003; 
+        targetScrollOffset.current -= 0.0045; 
       }
       scrollOffset.current = THREE.MathUtils.lerp(scrollOffset.current, targetScrollOffset.current, 0.08);
 
-      // Mouse Parallax
+      // Mouse Parallax drift
       camera.position.x += (mouse.current.x * 150 - camera.position.x) * 0.02;
       camera.position.y += (mouse.current.y * 80 - camera.position.y) * 0.02;
       camera.lookAt(0, 0, 0);
@@ -217,13 +217,13 @@ export function ScentDiscoveryScene() {
         const i = group.userData.initialIndex;
         const angle = (i * spacing) + scrollOffset.current;
         
-        // 3D Circular Arc Positioning
+        // Circular Arc Positioning (sin/cos depth ribbon)
         group.position.x = Math.sin(angle) * radius;
         group.position.z = Math.cos(angle) * radius - radius;
         group.rotation.y = -angle;
 
         // Depth-based scaling and opacity
-        const depth = Math.max(0, 1 - Math.abs(group.position.z) / 2000);
+        const depth = Math.max(0, 1 - Math.abs(group.position.z) / 1600);
         group.scale.setScalar(0.5 + depth * 0.7);
 
         group.children.forEach(child => {
