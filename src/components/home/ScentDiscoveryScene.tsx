@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useRef, useEffect } from 'react';
@@ -29,14 +28,13 @@ export function ScentDiscoveryScene() {
   const targetScrollOffset = useRef(0);
   const isDragging = useRef(false);
   const lastPointerX = useRef(0);
-  const autoScrollSpeed = 0.003; 
 
   useEffect(() => {
     if (!containerRef.current) return;
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0xf9f5ed);
-    // Atmospheric depth fog
+    // Depth fog for "retreating" effect
     scene.fog = new THREE.Fog(0xf9f5ed, 500, 2000);
 
     const camera = new THREE.PerspectiveCamera(
@@ -45,7 +43,7 @@ export function ScentDiscoveryScene() {
       0.1,
       5000
     );
-    camera.position.z = 900;
+    camera.position.z = 1000;
 
     const renderer = new THREE.WebGLRenderer({ 
       antialias: true, 
@@ -59,7 +57,6 @@ export function ScentDiscoveryScene() {
     renderer.toneMappingExposure = 1.2;
     containerRef.current.appendChild(renderer.domElement);
 
-    // Studio Lighting
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
     scene.add(ambientLight);
     const keyLight = new THREE.DirectionalLight(0xffffff, 1.2);
@@ -73,7 +70,7 @@ export function ScentDiscoveryScene() {
     const radius = 1000;
     const spacing = (Math.PI * 2) / SCENT_NOTES.length;
     const tileWidth = 350; 
-    const tileHeight = 700;
+    const tileHeight = 700; // 2:1 aspect ratio
 
     const createRoundedRectShape = (width: number, height: number, radius: number) => {
       const shape = new THREE.Shape();
@@ -112,14 +109,14 @@ export function ScentDiscoveryScene() {
       return texture;
     };
 
-    const tileShape = createRoundedRectShape(tileWidth, tileHeight, 30);
+    const tileShape = createRoundedRectShape(tileWidth, tileHeight, 40);
     const bgGeometry = new THREE.ShapeGeometry(tileShape);
 
     SCENT_NOTES.forEach((note, i) => {
       const group = new THREE.Group();
       group.userData = { note: note.label, initialIndex: i };
 
-      // Olfactory Graphic Layer
+      // Image Layer
       const texture = textureLoader.load(note.url);
       texture.colorSpace = THREE.SRGBColorSpace;
       const bgMaterial = new THREE.MeshStandardMaterial({
@@ -132,7 +129,7 @@ export function ScentDiscoveryScene() {
       const bgMesh = new THREE.Mesh(bgGeometry, bgMaterial);
       group.add(bgMesh);
 
-      // Label Layer (Separated to prevent Z-fighting)
+      // Horizontal Label Layer
       const textTexture = createTextTexture(note.label);
       if (textTexture) {
         const textMaterial = new THREE.MeshBasicMaterial({
@@ -145,7 +142,7 @@ export function ScentDiscoveryScene() {
         });
         const textGeometry = new THREE.PlaneGeometry(tileWidth, tileWidth);
         const textMesh = new THREE.Mesh(textGeometry, textMaterial);
-        textMesh.position.z = 5; 
+        textMesh.position.z = 10; // Prevent Z-fighting
         group.add(textMesh);
       }
 
@@ -205,28 +202,29 @@ export function ScentDiscoveryScene() {
     const animate = () => {
       requestRef.current = requestAnimationFrame(animate);
 
+      // Smooth drift
       if (!isDragging.current) {
-        targetScrollOffset.current -= autoScrollSpeed; 
+        targetScrollOffset.current -= 0.003; 
       }
       scrollOffset.current = THREE.MathUtils.lerp(scrollOffset.current, targetScrollOffset.current, 0.08);
 
-      // Parallax Drift
-      camera.position.x += (mouse.current.x * 120 - camera.position.x) * 0.02;
-      camera.position.y += (mouse.current.y * 50 - camera.position.y) * 0.02;
+      // Mouse Parallax
+      camera.position.x += (mouse.current.x * 150 - camera.position.x) * 0.02;
+      camera.position.y += (mouse.current.y * 80 - camera.position.y) * 0.02;
       camera.lookAt(0, 0, 0);
 
       tileGroups.forEach((group) => {
         const i = group.userData.initialIndex;
         const angle = (i * spacing) + scrollOffset.current;
         
-        // Circular Arc Positioning
+        // 3D Circular Arc Positioning
         group.position.x = Math.sin(angle) * radius;
         group.position.z = Math.cos(angle) * radius - radius;
         group.rotation.y = -angle;
 
         // Depth-based scaling and opacity
         const depth = Math.max(0, 1 - Math.abs(group.position.z) / 2000);
-        group.scale.setScalar(0.6 + depth * 0.6);
+        group.scale.setScalar(0.5 + depth * 0.7);
 
         group.children.forEach(child => {
           const mesh = child as THREE.Mesh;

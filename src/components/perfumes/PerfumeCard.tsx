@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -23,6 +22,7 @@ export function PerfumeCard({ perfume }: PerfumeCardProps) {
 
   return (
     <div className="group flex flex-col items-center text-center">
+      {/* 2:1 Architectural Aspect Container */}
       <div className="relative aspect-[3/4] w-full overflow-hidden mb-6 bg-muted rounded-2xl shadow-lg border border-primary/5">
         <Link href={`/perfumes/${perfume.id}`} className="block h-full w-full relative">
           <Image
@@ -31,7 +31,7 @@ export function PerfumeCard({ perfume }: PerfumeCardProps) {
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
             className="object-cover transition-transform duration-700 group-hover:scale-110"
-            data-ai-hint="luxury perfume"
+            priority
           />
         </Link>
         
@@ -58,7 +58,6 @@ export function PerfumeCard({ perfume }: PerfumeCardProps) {
                     fill 
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover"
-                    data-ai-hint="perfume bottle"
                   />
                 </div>
                 <div className="p-8 flex flex-col justify-center bg-background">
