@@ -19,13 +19,16 @@ interface PerfumeCardProps {
 }
 
 export function PerfumeCard({ perfume }: PerfumeCardProps) {
+  // Ensure we have a valid source to avoid Next.js "Missing src property" error
+  const imageUrl = perfume.imageUrl || "https://picsum.photos/seed/placeholder/600/800";
+
   return (
     <div className="group flex flex-col items-center text-center">
       <div className="relative aspect-[3/4] w-full overflow-hidden mb-6 bg-muted rounded-2xl shadow-lg border border-primary/5">
         <Link href={`/perfumes/${perfume.id}`} className="block h-full w-full">
           <Image
-            src={perfume.imageUrl || "https://picsum.photos/seed/placeholder/600/800"}
-            alt={perfume.name}
+            src={imageUrl}
+            alt={perfume.name || "Maroma Perfume"}
             fill
             className="object-cover transition-transform duration-700 group-hover:scale-110"
             data-ai-hint="luxury perfume"
@@ -50,8 +53,8 @@ export function PerfumeCard({ perfume }: PerfumeCardProps) {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
                 <div className="relative aspect-square md:aspect-auto h-full min-h-[400px]">
                   <Image 
-                    src={perfume.imageUrl || "https://picsum.photos/seed/placeholder/600/800"} 
-                    alt={perfume.name} 
+                    src={imageUrl} 
+                    alt={perfume.name || "Maroma Perfume"} 
                     fill 
                     className="object-cover"
                     data-ai-hint="perfume bottle"

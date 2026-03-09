@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useRef, useEffect } from 'react';
@@ -58,7 +59,7 @@ export function ScentDiscoveryScene() {
   const targetScrollOffset = useRef(0);
   const isDragging = useRef(false);
   const lastPointerX = useRef(0);
-  const autoScrollSpeed = 0.0045; // Energetic 50% increase
+  const autoScrollSpeed = 0.0045; // Energetic drift
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -92,7 +93,7 @@ export function ScentDiscoveryScene() {
     const radius = 1000;
     const spacing = (Math.PI * 2) / SCENT_NOTES.length;
     const tileWidth = 250;
-    const tileHeight = 750; // Elongated 3:1 Ratio
+    const tileHeight = 750; // 3:1 Architectural Ratio
 
     const createRoundedRectShape = (width: number, height: number, radius: number) => {
       const shape = new THREE.Shape();
@@ -118,8 +119,6 @@ export function ScentDiscoveryScene() {
       canvas.height = 1024;
 
       ctx.save();
-      ctx.shadowColor = 'rgba(0,0,0,0.3)';
-      ctx.shadowBlur = 10;
       ctx.fillStyle = '#111111';
       ctx.font = 'bold 54px "League Spartan", sans-serif';
       ctx.textAlign = 'center';
@@ -164,7 +163,7 @@ export function ScentDiscoveryScene() {
         });
         const textGeometry = new THREE.PlaneGeometry(tileWidth, tileWidth);
         const textMesh = new THREE.Mesh(textGeometry, textMaterial);
-        textMesh.position.z = 10; // Z-Offset to prevent flickering
+        textMesh.position.z = 10; // Prevent flickering
         group.add(textMesh);
       }
 
@@ -278,17 +277,6 @@ export function ScentDiscoveryScene() {
         containerRef.current.removeEventListener('wheel', handleWheel);
         containerRef.current.removeEventListener('click', handleClick);
       }
-      tileGroups.forEach(g => {
-        g.children.forEach(c => {
-          const mesh = c as THREE.Mesh;
-          mesh.geometry.dispose();
-          if (Array.isArray(mesh.material)) {
-            mesh.material.forEach(m => m.dispose());
-          } else {
-            mesh.material.dispose();
-          }
-        });
-      });
     };
   }, [router]);
 
