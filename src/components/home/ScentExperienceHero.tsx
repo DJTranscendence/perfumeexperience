@@ -38,7 +38,7 @@ export function ScentExperienceHero() {
             {[...scentNotes, ...scentNotes].map((note, idx) => (
               <div 
                 key={`${note.id}-${idx}`} 
-                className="relative w-[160px] md:w-[220px] h-[480px] flex-shrink-0 overflow-hidden rounded-2xl shadow-xl bg-muted/20 border border-primary/5"
+                className="relative w-[110px] md:w-[155px] h-[340px] flex-shrink-0 overflow-hidden rounded-2xl shadow-xl bg-muted/20 border border-primary/5"
               >
                 {note.url && (
                   <Image
