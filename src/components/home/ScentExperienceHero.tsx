@@ -1,3 +1,4 @@
+
 'use client';
 
 import Image from "next/image";
@@ -38,6 +39,7 @@ export function ScentExperienceHero() {
               src={BOTTLE_IMAGE_URL} 
               alt="Maroma Essence" 
               fill 
+              sizes="(max-width: 768px) 320px, 462px"
               className="object-contain drop-shadow-[0_80px_160px_rgba(0,0,0,0.3)]" 
               priority 
             />
