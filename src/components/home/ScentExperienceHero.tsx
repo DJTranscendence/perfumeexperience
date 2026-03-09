@@ -29,8 +29,8 @@ const scentNotes = [
   { id: 8, name: "Vanilla", url: "", description: "A sweet, comforting embrace that rounds out the composition with warmth." },
 ];
 
-// Duplicate tiles to ensure a seamless infinite loop on all screen sizes
-const repeatedScentNotes = [...scentNotes, ...scentNotes];
+// Duplicate tiles to ensure a seamless infinite loop
+const repeatedScentNotes = [...scentNotes, ...scentNotes, ...scentNotes];
 
 const BOTTLE_IMAGE_URL = "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Perfume%20bottle%20%2B%20quantity.png?alt=media&token=a78e8217-29c3-4fcc-8003-a33b2e647d14";
 
@@ -59,7 +59,7 @@ export function ScentExperienceHero() {
             }}
             plugins={[
               AutoScroll({
-                speed: 1,
+                speed: 0.6, // Slowed by 40% (previously 1)
                 stopOnInteraction: false,
                 stopOnMouseEnter: true,
               })
@@ -71,7 +71,7 @@ export function ScentExperienceHero() {
                   <Dialog>
                     <DialogTrigger asChild>
                       <div 
-                        className="relative w-[54px] md:w-[76px] h-[167px] md:h-[210px] flex-shrink-0 overflow-hidden rounded-2xl shadow-xl bg-muted/20 border border-primary/5 cursor-pointer transition-all hover:scale-105 active:scale-95"
+                        className="relative w-[65px] md:w-[91px] h-[200px] md:h-[252px] flex-shrink-0 overflow-hidden rounded-2xl shadow-xl bg-muted/20 border border-primary/5 cursor-pointer transition-all hover:scale-105 active:scale-95"
                       >
                         {note.url && (
                           <Image
@@ -83,7 +83,7 @@ export function ScentExperienceHero() {
                         )}
                         <div className="absolute inset-0 bg-gradient-to-b from-black/5 via-transparent to-black/20"></div>
                         <div className="absolute bottom-4 left-0 w-full text-center px-1">
-                          <span className="text-[8px] md:text-[10px] uppercase tracking-[0.2em] text-foreground/60 font-spartan font-bold">
+                          <span className="text-[10px] md:text-[12px] uppercase tracking-[0.2em] text-foreground/60 font-spartan font-bold">
                             {note.name}
                           </span>
                         </div>
@@ -111,11 +111,11 @@ export function ScentExperienceHero() {
           </Carousel>
         </div>
 
-        {/* Central Perfume Bottle Overlay - 70% opacity, lowered by 10mm (translate-y-28 approx), increased size */}
+        {/* Central Perfume Bottle Overlay - 70% opacity, lowered, increased size */}
         <div className="relative z-30 transform translate-y-28 transition-all duration-1000 animate-in zoom-in-95 fade-in duration-1000 delay-500 pointer-events-none">
           <div className="absolute inset-0 bg-primary/5 blur-[100px] -z-10 rounded-full"></div>
           
-          <div className="relative w-[190px] h-[293px] md:w-[280px] md:h-[363px] opacity-70">
+          <div className="relative w-[210px] h-[322px] md:w-[308px] md:h-[400px] opacity-70">
             <Image 
               src={BOTTLE_IMAGE_URL} 
               alt="Maroma Essence" 
