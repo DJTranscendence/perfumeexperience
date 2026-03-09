@@ -4,20 +4,48 @@ import React, { useRef, useEffect } from 'react';
 import * as THREE from 'three';
 import { useRouter } from 'next/navigation';
 
-const NOTES_BASE_URL = "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2F";
-
-// Exact mapping from provided URLs
+// Exact mapping using full URLs with tokens to ensure visibility
 const SCENT_NOTES = [
-  { label: "100% Natural", file: "100%25%20Natural.png" },
-  { label: "Citrus & Fresh", file: "Citrus%20%26%20Fresh.png" },
-  { label: "Floral", file: "Floral.png" },
-  { label: "Fresh & Herbal", file: "Fresh%20%26%20Herbal.png" },
-  { label: "Fruity", file: "Fruity.png" },
-  { label: "Resinous", file: "Resinous.png" },
-  { label: "Sweet & Warm", file: "Sweet%20%26%20Warm.png" },
-  { label: "Sweet", file: "Sweet.png" },
-  { label: "Warm", file: "Warm.png" },
-  { label: "Woody & Earthy", file: "Wody%20%26%20Earthy.png" },
+  { 
+    label: "100% Natural", 
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2F100%25%20Natural.png?alt=media&token=3f92bafb-c684-4f3d-b1df-34537c4d514c" 
+  },
+  { 
+    label: "Citrus & Fresh", 
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FCitrus%20%26%20Fresh.png?alt=media&token=22127941-ea73-4669-aa21-63f5067918e4" 
+  },
+  { 
+    label: "Floral", 
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FFloral.png?alt=media&token=baa5f1cd-ecef-48b1-a725-ed886b6a92fc" 
+  },
+  { 
+    label: "Fresh & Herbal", 
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FFresh%20%26%20Herbal.png?alt=media&token=feea45c5-dd26-4f9c-8a1d-2dd302593363" 
+  },
+  { 
+    label: "Fruity", 
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FFruity.png?alt=media&token=7575f2e9-14bc-4e00-aaaa-35ed159f7ba6" 
+  },
+  { 
+    label: "Resinous", 
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FResinous.png?alt=media&token=fe89046d-e26c-4c28-84e2-28ebb7c9b4ac" 
+  },
+  { 
+    label: "Sweet & Warm", 
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FSweet%20%26%20Warm.png?alt=media&token=66372385-fb2b-49d2-a701-8cb1f0aa1a63" 
+  },
+  { 
+    label: "Sweet", 
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FSweet.png?alt=media&token=1a0039bd-06d8-45b8-8bfa-acbfd52889b6" 
+  },
+  { 
+    label: "Warm", 
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FWarm.png?alt=media&token=4c10fc6f-7e31-416c-8f30-782beb9ef182" 
+  },
+  { 
+    label: "Woody & Earthy", 
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FWody%20%26%20Earthy.png?alt=media&token=ac374cf6-69b8-4018-9cce-ae5d49358803" 
+  },
 ];
 
 export function ScentDiscoveryScene() {
@@ -64,7 +92,7 @@ export function ScentDiscoveryScene() {
     const spacing = 500; 
     const totalWidth = spacing * tileCount;
 
-    const createTextTexture = (text: string, fileName: string) => {
+    const createTextTexture = (text: string, imageUrl: string) => {
       const canvas = document.createElement('canvas');
       const ctx = canvas.getContext('2d');
       if (!ctx) return null;
@@ -75,7 +103,6 @@ export function ScentDiscoveryScene() {
 
       const texture = new THREE.CanvasTexture(canvas);
       
-      const imageUrl = `${NOTES_BASE_URL}${fileName}?alt=media`;
       const img = new Image();
       img.crossOrigin = "anonymous";
       img.src = imageUrl;
@@ -93,16 +120,16 @@ export function ScentDiscoveryScene() {
         }
         
         // 2. Semi-transparent sensory overlay for text legibility
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         
         // 3. Horizontal Typography - Centered
         ctx.save();
         ctx.fillStyle = '#111111';
-        ctx.font = 'bold 44px "League Spartan", sans-serif';
+        ctx.font = 'bold 42px "League Spartan", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.letterSpacing = '10px';
+        ctx.letterSpacing = '8px';
         
         // Draw at center of the 3:1 tile
         ctx.fillText(text.toUpperCase(), canvas.width / 2, canvas.height / 2);
@@ -123,11 +150,11 @@ export function ScentDiscoveryScene() {
     const geometry = new THREE.PlaneGeometry(300, 900);
 
     SCENT_NOTES.forEach((note, i) => {
-      const texture = createTextTexture(note.label, note.file);
+      const texture = createTextTexture(note.label, note.url);
       const material = new THREE.MeshBasicMaterial({
         map: texture,
         transparent: true,
-        opacity: 0.9,
+        opacity: 0.95,
         side: THREE.DoubleSide,
       });
 
@@ -151,7 +178,7 @@ export function ScentDiscoveryScene() {
 
       if (isDragging.current) {
         const deltaX = event.clientX - lastPointerX.current;
-        targetScrollOffset.current += deltaX * 2.0;
+        targetScrollOffset.current += deltaX * 2.5;
         lastPointerX.current = event.clientX;
       }
     };
@@ -217,7 +244,7 @@ export function ScentDiscoveryScene() {
         const normalizedX = x / limit;
 
         // Recede into distance based on X offset
-        tile.position.z = -Math.abs(x) * 1.2; 
+        tile.position.z = -Math.abs(x) * 1.5; 
         
         // Slant rotation for circular effect
         tile.rotation.y = normalizedX * -0.7; 
@@ -226,7 +253,7 @@ export function ScentDiscoveryScene() {
         const isHovered = !isDragging.current && intersects.length > 0 && intersects[0].object === tile;
         const distanceFactor = Math.abs(normalizedX);
         
-        const targetOpacity = isHovered ? 1.0 : 0.85 * (1 - distanceFactor * 0.75);
+        const targetOpacity = isHovered ? 1.0 : 0.95 * (1 - distanceFactor * 0.75);
         
         (tile.material as THREE.MeshBasicMaterial).opacity = THREE.MathUtils.lerp(
           (tile.material as THREE.MeshBasicMaterial).opacity,
