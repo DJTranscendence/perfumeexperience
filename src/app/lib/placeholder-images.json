@@ -1,4 +1,35 @@
 
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "m001",
+      "description": "Olibanum & Myrrh",
+      "imageUrl": "https://picsum.photos/seed/m001/600/800",
+      "imageHint": "perfume incense"
+    },
+    {
+      "id": "m002",
+      "description": "Lavender & Rosemary",
+      "imageUrl": "https://picsum.photos/seed/m002/600/800",
+      "imageHint": "lavender herb"
+    },
+    {
+      "id": "m003",
+      "description": "Night Jasmine",
+      "imageUrl": "https://picsum.photos/seed/m003/600/800",
+      "imageHint": "jasmine night"
+    },
+    {
+      "id": "m004",
+      "description": "Patchouli & Cedar",
+      "imageUrl": "https://picsum.photos/seed/m004/600/800",
+      "imageHint": "cedar wood"
+    },
+    {
+      "id": "m005",
+      "description": "Orange Blossom",
+      "imageUrl": "https://picsum.photos/seed/m005/600/800",
+      "imageHint": "orange blossom"
+    }
+  ]
 }

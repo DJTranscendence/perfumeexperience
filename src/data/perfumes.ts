@@ -26,7 +26,7 @@ export const perfumes: Perfume[] = [
     topNotes: ["Bergamot", "Lemon"],
     heartNotes: ["Olibanum", "Frankincense", "Cinnamon"],
     baseNotes: ["Myrrh", "Patchouli", "Sandalwood"],
-    imageUrl: "",
+    imageUrl: "https://picsum.photos/seed/m001/600/800",
     price: "$85.00"
   },
   {
@@ -40,7 +40,7 @@ export const perfumes: Perfume[] = [
     topNotes: ["Lavender", "Eucalyptus"],
     heartNotes: ["Rosemary", "Sage"],
     baseNotes: ["Pine", "Cedarwood"],
-    imageUrl: "",
+    imageUrl: "https://picsum.photos/seed/m002/600/800",
     price: "$72.00"
   },
   {
@@ -54,7 +54,7 @@ export const perfumes: Perfume[] = [
     topNotes: ["Ylang Ylang", "Neroli"],
     heartNotes: ["Jasmine Sambac", "Tuberose"],
     baseNotes: ["Vanilla", "Musk"],
-    imageUrl: "",
+    imageUrl: "https://picsum.photos/seed/m003/600/800",
     price: "$95.00"
   },
   {
@@ -68,7 +68,7 @@ export const perfumes: Perfume[] = [
     topNotes: ["Grapefruit", "Orange"],
     heartNotes: ["Cedarwood", "Vetiver"],
     baseNotes: ["Patchouli", "Amber", "Oakmoss"],
-    imageUrl: "",
+    imageUrl: "https://picsum.photos/seed/m004/600/800",
     price: "$78.00"
   },
   {
@@ -82,7 +82,7 @@ export const perfumes: Perfume[] = [
     topNotes: ["Petitgrain", "Mandarin"],
     heartNotes: ["Orange Blossom", "Rose"],
     baseNotes: ["Honey", "White Musk"],
-    imageUrl: "",
+    imageUrl: "https://picsum.photos/seed/m005/600/800",
     price: "$80.00"
   }
 ];

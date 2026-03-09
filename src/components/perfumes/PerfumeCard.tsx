@@ -12,7 +12,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { ScentPanel } from "./ScentPanel";
 import { Eye } from "lucide-react";
 
 interface PerfumeCardProps {
@@ -22,13 +21,14 @@ interface PerfumeCardProps {
 export function PerfumeCard({ perfume }: PerfumeCardProps) {
   return (
     <div className="group flex flex-col items-center text-center">
-      <div className="relative aspect-[3/4] w-full overflow-hidden mb-6 bg-muted">
+      <div className="relative aspect-[3/4] w-full overflow-hidden mb-6 bg-muted rounded-2xl shadow-lg border border-primary/5">
         <Link href={`/perfumes/${perfume.id}`} className="block h-full w-full">
           <Image
-            src={perfume.imageUrl}
+            src={perfume.imageUrl || "https://picsum.photos/seed/placeholder/600/800"}
             alt={perfume.name}
             fill
             className="object-cover transition-transform duration-700 group-hover:scale-110"
+            data-ai-hint="luxury perfume"
           />
         </Link>
         
@@ -50,10 +50,11 @@ export function PerfumeCard({ perfume }: PerfumeCardProps) {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
                 <div className="relative aspect-square md:aspect-auto h-full min-h-[400px]">
                   <Image 
-                    src={perfume.imageUrl} 
+                    src={perfume.imageUrl || "https://picsum.photos/seed/placeholder/600/800"} 
                     alt={perfume.name} 
                     fill 
                     className="object-cover"
+                    data-ai-hint="perfume bottle"
                   />
                 </div>
                 <div className="p-8 flex flex-col justify-center bg-background">
