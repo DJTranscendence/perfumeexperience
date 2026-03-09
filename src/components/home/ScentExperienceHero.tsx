@@ -18,7 +18,8 @@ const scentNotes = [
 ];
 
 export function ScentExperienceHero() {
-  const heroImage = placeholderData.placeholderImages.find(img => img.id === "hero-city-view");
+  // Switched to maroma-you-bottle to ensure the perfume bottle visual appears
+  const heroImage = placeholderData.placeholderImages.find(img => img.id === "maroma-you-bottle");
 
   return (
     <section className="relative w-full min-h-[90vh] flex flex-col items-center justify-center overflow-hidden bg-[#F9F5ED] pt-24 pb-16">
@@ -65,12 +66,12 @@ export function ScentExperienceHero() {
           <div className="absolute inset-0 bg-primary/25 blur-[100px] -z-10 rounded-full scale-90"></div>
           <div className="relative w-[300px] h-[450px] md:w-[450px] md:h-[550px]">
             <Image
-              src={heroImage?.imageUrl || "https://picsum.photos/seed/cityview1/800/1000"}
-              alt="Experience Visual"
+              src={heroImage?.imageUrl || "https://picsum.photos/seed/maroma-you/600/800"}
+              alt="Maroma Signature Bottle"
               fill
-              className="object-cover opacity-80 shadow-2xl"
+              className="object-contain opacity-90 transition-opacity drop-shadow-2xl"
               priority
-              data-ai-hint={heroImage?.imageHint || "city view"}
+              data-ai-hint="perfume bottle"
             />
           </div>
         </div>
