@@ -38,7 +38,7 @@ const BOTTLE_IMAGE_URL = "https://firebasestorage.googleapis.com/v0/b/studio-737
 
 export function ScentExperienceHero() {
   return (
-    <section className="relative w-full min-h-screen flex flex-col items-center bg-[#F9F5ED] pt-32 pb-16 overflow-hidden [perspective:1200px]">
+    <section className="relative w-full min-h-screen flex flex-col items-center bg-[#F9F5ED] pt-32 pb-16 overflow-hidden [perspective:2000px]">
       {/* 1. Header Text */}
       <div className="container mx-auto px-4 z-40 text-center mb-16 animate-in fade-in slide-in-from-top-4 duration-1000">
         <h1 className="font-spartan text-lg md:text-xl uppercase tracking-[0.6em] text-foreground/80 mb-4 font-bold">
@@ -47,11 +47,11 @@ export function ScentExperienceHero() {
         <div className="w-24 h-[1px] bg-primary/40 mx-auto"></div>
       </div>
 
-      {/* 2. Main Sensory Visual Area - 3D Perspective Container */}
+      {/* 2. Main Sensory Visual Area - High-Depth 3D Container */}
       <div className="relative w-full max-w-[1400px] mx-auto flex items-center justify-center flex-1 min-h-[600px] [transform-style:preserve-3d]">
         
         {/* Aggressive 3D Loop Layer */}
-        <div className="absolute inset-0 flex items-center z-10 [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)] [transform-style:preserve-3d]">
+        <div className="absolute inset-0 flex items-center z-10 [transform-style:preserve-3d]">
           <Carousel 
             className="w-full [transform-style:preserve-3d] [&>div]:overflow-visible [&>div]:[transform-style:preserve-3d]" 
             opts={{ 
@@ -71,14 +71,14 @@ export function ScentExperienceHero() {
               {repeatedScentNotes.map((note, index) => (
                 <CarouselItem 
                   key={`${note.id}-${index}`} 
-                  className="basis-auto flex-none px-6 [transform-style:preserve-3d]"
+                  className="basis-auto flex-none px-10 [transform-style:preserve-3d]"
                 >
                   <Dialog>
                     <DialogTrigger asChild>
                       <div 
-                        className="relative w-[340px] md:w-[620px] h-[350px] md:h-[480px] flex-shrink-0 overflow-hidden rounded-2xl shadow-[0_50px_100px_-20px_rgba(0,0,0,0.4)] bg-white/40 border border-primary/5 cursor-pointer transition-all duration-1000 hover:scale-105 active:scale-95"
+                        className="relative w-[340px] md:w-[680px] h-[350px] md:h-[500px] flex-shrink-0 overflow-hidden rounded-2xl shadow-2xl bg-white/40 border border-primary/5 cursor-pointer transition-all duration-700 hover:scale-105 active:scale-95"
                         style={{
-                          transform: 'translateZ(-600px) rotateY(40deg)',
+                          transform: 'rotateY(40deg) translateZ(-500px)',
                           transformStyle: 'preserve-3d'
                         }}
                       >
@@ -92,7 +92,7 @@ export function ScentExperienceHero() {
                           />
                         )}
                         <div className="absolute inset-0 bg-gradient-to-b from-black/5 via-transparent to-black/40"></div>
-                        <div className="absolute bottom-12 left-0 w-full text-center px-6" style={{ transform: 'translateZ(50px)' }}>
+                        <div className="absolute bottom-12 left-0 w-full text-center px-6">
                           <span className="text-[12px] md:text-[16px] uppercase tracking-[0.4em] text-foreground/90 font-spartan font-bold leading-tight block">
                             {note.name}
                           </span>
@@ -121,10 +121,10 @@ export function ScentExperienceHero() {
           </Carousel>
         </div>
 
-        {/* Central Perfume Bottle Overlay - 10% Size Increase & Perfectly Centered */}
+        {/* Central Perfume Bottle Overlay - Perfectly Centered & Balanced Size */}
         <div 
-          className="relative z-30 transform translate-y-36 transition-all duration-1000 animate-in zoom-in-95 fade-in duration-1000 delay-500 pointer-events-none"
-          style={{ transform: 'translateZ(250px) translateY(140px)' }}
+          className="relative z-30 transition-all duration-1000 animate-in zoom-in-95 fade-in duration-1000 pointer-events-none"
+          style={{ transform: 'translateZ(120px) translateY(130px)' }}
         >
           <div className="absolute inset-0 bg-primary/5 blur-[180px] -z-10 rounded-full"></div>
           
