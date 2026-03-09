@@ -73,7 +73,7 @@ export function ScentExperienceHero() {
                   <Dialog>
                     <DialogTrigger asChild>
                       <div 
-                        className="relative w-[90px] md:w-[127px] h-[240px] md:h-[302px] flex-shrink-0 overflow-hidden rounded-2xl shadow-xl bg-muted/20 border border-primary/5 cursor-pointer transition-all hover:scale-105 active:scale-95"
+                        className="relative w-[99px] md:w-[140px] h-[240px] md:h-[302px] flex-shrink-0 overflow-hidden rounded-2xl shadow-xl bg-muted/20 border border-primary/5 cursor-pointer transition-all hover:scale-105 active:scale-95"
                       >
                         {note.url && (
                           <Image
