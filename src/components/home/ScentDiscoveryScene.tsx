@@ -59,7 +59,7 @@ export function ScentDiscoveryScene() {
   const targetScrollOffset = useRef(0);
   const isDragging = useRef(false);
   const lastPointerX = useRef(0);
-  const autoScrollSpeed = 0.0045; // Energetic drift speed
+  const autoScrollSpeed = 0.0045; // Energetic drift
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -92,8 +92,8 @@ export function ScentDiscoveryScene() {
     const tileGroups: THREE.Group[] = [];
     const radius = 1000;
     const spacing = (Math.PI * 2) / SCENT_NOTES.length;
-    const tileWidth = 350; // Updated for 2:1 Ratio
-    const tileHeight = 700; // Updated for 2:1 Ratio
+    const tileWidth = 350; // 2:1 Ratio
+    const tileHeight = 700; // 2:1 Ratio
 
     const createRoundedRectShape = (width: number, height: number, radius: number) => {
       const shape = new THREE.Shape();
@@ -140,7 +140,9 @@ export function ScentDiscoveryScene() {
       group.userData = { note: note.label, initialIndex: i };
 
       // 1. Image Background Plane
-      const texture = textureLoader.load(note.url);
+      const texture = textureLoader.load(note.url, (t) => {
+        t.needsUpdate = true;
+      });
       texture.colorSpace = THREE.SRGBColorSpace;
       const bgMaterial = new THREE.MeshBasicMaterial({
         map: texture,
@@ -163,7 +165,7 @@ export function ScentDiscoveryScene() {
         });
         const textGeometry = new THREE.PlaneGeometry(tileWidth, tileWidth);
         const textMesh = new THREE.Mesh(textGeometry, textMaterial);
-        textMesh.position.z = 10; // Prevent flickering with significant Z-offset
+        textMesh.position.z = 10; // Prevent Z-fighting
         group.add(textMesh);
       }
 
