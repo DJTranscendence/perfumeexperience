@@ -38,7 +38,7 @@ export function ScentExperienceHero() {
             {[...scentNotes, ...scentNotes].map((note, idx) => (
               <div 
                 key={`${note.id}-${idx}`} 
-                className="relative w-[110px] md:w-[155px] h-[340px] flex-shrink-0 overflow-hidden rounded-2xl shadow-xl bg-muted/20 border border-primary/5"
+                className="relative w-[77px] md:w-[108px] h-[238px] flex-shrink-0 overflow-hidden rounded-2xl shadow-xl bg-muted/20 border border-primary/5"
               >
                 {note.url && (
                   <Image
@@ -57,11 +57,11 @@ export function ScentExperienceHero() {
           </div>
         </div>
 
-        {/* Central Perfume Bottle Overlay - Vertically offset slightly below center, resized to 65% */}
-        <div className="relative z-30 transform translate-y-12 transition-all duration-1000 animate-in zoom-in-95 fade-in duration-1000 delay-500">
+        {/* Central Perfume Bottle Overlay - Vertically offset lower by 10mm (translate-y-12 -> translate-y-24), resized to 65% */}
+        <div className="relative z-30 transform translate-y-24 transition-all duration-1000 animate-in zoom-in-95 fade-in duration-1000 delay-500">
           <div className="absolute inset-0 bg-primary/10 blur-[120px] -z-10 rounded-full"></div>
           
-          <div className="relative w-[220px] h-[340px] md:w-[325px] md:h-[420px] opacity-70">
+          <div className="relative w-[143px] h-[221px] md:w-[211px] md:h-[273px] opacity-70">
             <Image 
               src={BOTTLE_IMAGE_URL} 
               alt="Maroma Essence" 
