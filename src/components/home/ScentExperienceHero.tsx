@@ -18,59 +18,53 @@ const scentNotes = [
 
 export function ScentExperienceHero() {
   return (
-    <section className="relative w-full min-h-[90vh] flex flex-col items-center justify-center overflow-hidden bg-[#F9F5ED] pt-24 pb-16">
-      {/* Background Decorative Elements */}
-      <div className="absolute top-0 left-0 w-full h-full pointer-events-none overflow-hidden opacity-30">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/10 blur-[120px] rounded-full"></div>
-        <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-secondary/10 blur-[120px] rounded-full"></div>
-      </div>
-
-      {/* Top Header Text */}
-      <div className="container mx-auto px-4 z-30 text-center mb-12 animate-in fade-in slide-in-from-top-4 duration-1000">
-        <h1 className="font-spartan text-lg md:text-xl uppercase tracking-[0.5em] text-foreground/70 mb-3 font-bold">
+    <section className="relative w-full min-h-screen flex flex-col items-center bg-[#F9F5ED] pt-32 pb-16 overflow-hidden">
+      {/* 1. Header Text - Top Priority */}
+      <div className="container mx-auto px-4 z-40 text-center mb-16 animate-in fade-in slide-in-from-top-4 duration-1000">
+        <h1 className="font-spartan text-lg md:text-xl uppercase tracking-[0.6em] text-foreground/80 mb-4 font-bold">
           Start Your Perfume Experience Here
         </h1>
-        <div className="w-20 h-[1px] bg-primary/40 mx-auto"></div>
+        <div className="w-24 h-[1px] bg-primary/40 mx-auto"></div>
       </div>
 
-      {/* Main Visual Area */}
-      <div className="relative w-full max-w-6xl mx-auto flex items-center justify-center h-[550px]">
+      {/* 2. Main Sensory Visual Area */}
+      <div className="relative w-full max-w-7xl mx-auto flex items-center justify-center flex-1 min-h-[500px]">
         
         {/* Scrolling Background Layer (Z-10) */}
-        <div className="absolute inset-0 flex items-center overflow-hidden opacity-90 z-10">
-          <div className="flex animate-infinite-scroll gap-6 whitespace-nowrap py-10">
+        <div className="absolute inset-0 flex items-center overflow-hidden z-10 pointer-events-none">
+          <div className="flex animate-infinite-scroll gap-8 whitespace-nowrap py-12">
             {[...scentNotes, ...scentNotes].map((note, idx) => (
               <div 
                 key={`${note.id}-${idx}`} 
-                className="relative w-[140px] md:w-[200px] h-[450px] flex-shrink-0 overflow-hidden shadow-2xl transition-transform duration-700 hover:scale-[1.02]"
+                className="relative w-[160px] md:w-[220px] h-[480px] flex-shrink-0 overflow-hidden shadow-xl"
               >
                 <Image
                   src={note.url}
                   alt={note.name}
                   fill
-                  className="object-cover grayscale-[0.2] hover:grayscale-0 transition-all duration-700"
+                  className="object-cover grayscale-[0.3] brightness-90"
                   data-ai-hint={note.hint}
                 />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/60"></div>
+                <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/40"></div>
                 <div className="absolute bottom-6 left-0 w-full text-center">
-                  <span className="text-[10px] uppercase tracking-[0.3em] text-white/90 font-spartan font-bold">{note.name}</span>
+                  <span className="text-[10px] uppercase tracking-[0.3em] text-white font-spartan font-bold">{note.name}</span>
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Central Bottle Image Overlay (Z-20) */}
-        <div className="relative z-20 transform transition-all duration-1000 hover:scale-105 animate-in zoom-in-95 fade-in duration-1000 delay-300">
+        {/* Central Perfume Bottle Overlay (Z-30) */}
+        <div className="relative z-30 transform transition-all duration-1000 animate-in zoom-in-95 fade-in duration-1000 delay-500">
           {/* Subtle Glow behind the bottle */}
-          <div className="absolute inset-0 bg-primary/20 blur-[120px] -z-10 rounded-full scale-90"></div>
+          <div className="absolute inset-0 bg-primary/30 blur-[150px] -z-10 rounded-full"></div>
           
-          <div className="relative w-[320px] h-[480px] md:w-[480px] md:h-[600px]">
+          <div className="relative w-[340px] h-[520px] md:w-[500px] md:h-[650px]">
             <Image
-              src="https://picsum.photos/seed/luxury-perfume-bottle-glass/800/1000"
-              alt="Maroma Signature Bottle"
+              src="https://picsum.photos/seed/perfume-bottle-v1/800/1200"
+              alt="Maroma Essence"
               fill
-              className="object-contain opacity-70 transition-opacity drop-shadow-[0_20px_60px_rgba(0,0,0,0.5)]"
+              className="object-contain opacity-60 drop-shadow-[0_30px_60px_rgba(0,0,0,0.3)]"
               priority
               data-ai-hint="perfume bottle"
             />
@@ -78,22 +72,17 @@ export function ScentExperienceHero() {
         </div>
       </div>
 
-      {/* Bottom Text Content */}
-      <div className="container mx-auto px-4 z-30 text-center mt-20 max-w-3xl animate-in fade-in slide-in-from-bottom-6 duration-1000 delay-500">
-        <h2 className="text-4xl md:text-6xl font-headline mb-4 tracking-tight">I am Sensual</h2>
-        <p className="text-xs md:text-sm uppercase tracking-[0.4em] text-secondary/80 mb-8 font-spartan font-bold italic">eau de parfum</p>
+      {/* 3. Bottom Hero Content */}
+      <div className="container mx-auto px-4 z-40 text-center mt-12 max-w-3xl animate-in fade-in slide-in-from-bottom-6 duration-1000 delay-700">
+        <h2 className="text-5xl md:text-7xl font-headline mb-4 tracking-tight">I am Sensual</h2>
+        <p className="text-xs md:text-sm uppercase tracking-[0.5em] text-secondary/90 mb-10 font-spartan font-bold italic">eau de parfum</p>
         
-        <div className="space-y-8">
-          <p className="text-xl md:text-2xl text-muted-foreground/80 font-headline italic leading-relaxed max-w-2xl mx-auto">
-            "An evening fragrance for the cooler season, crafted to express your gentle strength and captivating sensuality."
-          </p>
-          <div className="pt-6">
-            <Link href="/perfumes">
-              <Button size="lg" className="bg-primary hover:bg-primary/90 text-white rounded-none px-16 h-16 uppercase tracking-[0.2em] text-[10px] font-bold shadow-xl transition-all hover:tracking-[0.3em]">
-                Begin The Discovery
-              </Button>
-            </Link>
-          </div>
+        <div className="pt-4">
+          <Link href="/perfumes">
+            <Button size="lg" className="bg-primary hover:bg-primary/90 text-white rounded-none px-20 h-16 uppercase tracking-[0.3em] text-[10px] font-bold shadow-2xl transition-all hover:scale-105 active:scale-95">
+              Begin The Discovery
+            </Button>
+          </Link>
         </div>
       </div>
     </section>
