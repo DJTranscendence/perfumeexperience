@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useRef, useEffect } from 'react';
@@ -59,7 +58,7 @@ export function ScentDiscoveryScene() {
   const targetScrollOffset = useRef(0);
   const isDragging = useRef(false);
   const lastPointerX = useRef(0);
-  const autoScrollSpeed = 0.0045; // Energetic drift
+  const autoScrollSpeed = 0.0045; // Energetic drift speed
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -92,8 +91,8 @@ export function ScentDiscoveryScene() {
     const tileGroups: THREE.Group[] = [];
     const radius = 1000;
     const spacing = (Math.PI * 2) / SCENT_NOTES.length;
-    const tileWidth = 350; // 2:1 Ratio
-    const tileHeight = 700; // 2:1 Ratio
+    const tileWidth = 350; // 2:1 Ratio Height/Width
+    const tileHeight = 700;
 
     const createRoundedRectShape = (width: number, height: number, radius: number) => {
       const shape = new THREE.Shape();
