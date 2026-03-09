@@ -45,7 +45,7 @@ export function ScentDiscoveryScene() {
       0.1,
       5000
     );
-    camera.position.z = 1100; // Adjusted for taller tiles
+    camera.position.z = 1100;
 
     const renderer = new THREE.WebGLRenderer({ 
       antialias: true, 
@@ -80,18 +80,16 @@ export function ScentDiscoveryScene() {
       ctx.lineWidth = 15;
       ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
 
-      // Typography - Rotated for vertical elegance or kept centered? 
-      // Keeping centered but adjusting size for vertical space
+      // Typography - Horizontal centered
       ctx.save();
-      ctx.translate(canvas.width / 2, canvas.height / 2);
-      ctx.rotate(-Math.PI / 2); // Rotate text to read vertically upwards
-      
       ctx.fillStyle = '#111111';
-      ctx.font = 'bold 72px "League Spartan", sans-serif';
+      // Adjust font size to fit horizontally in the narrow width
+      ctx.font = 'bold 42px "League Spartan", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.letterSpacing = '18px';
-      ctx.fillText(text.toUpperCase(), 0, 0);
+      ctx.letterSpacing = '8px';
+      // Positioned in the vertical center
+      ctx.fillText(text.toUpperCase(), canvas.width / 2, canvas.height / 2);
       ctx.restore();
 
       const texture = new THREE.CanvasTexture(canvas);
@@ -196,7 +194,7 @@ export function ScentDiscoveryScene() {
         const limit = totalWidth / 2;
         const normalizedX = x / limit;
 
-        tile.position.z = -Math.abs(x) * 1.2; // Pronounced depth for taller tiles
+        tile.position.z = -Math.abs(x) * 1.2; 
         tile.rotation.y = normalizedX * -0.7; 
 
         // Depth Fading & Hover Highlighting
