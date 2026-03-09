@@ -60,20 +60,21 @@ export function ScentDiscoveryScene() {
   const targetScrollOffset = useRef(0);
   const isDragging = useRef(false);
   const lastPointerX = useRef(0);
-  const autoScrollSpeed = useRef(0.6); // 50% increase from original
+  const autoScrollSpeed = useRef(0.6); // Increased drift speed
 
   useEffect(() => {
     if (!containerRef.current) return;
 
     // --- Scene Setup ---
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(0xf9f5ed, 500, 2500);
+    // Adjusted fog for better visibility of distant tiles
+    scene.fog = new THREE.Fog(0xf9f5ed, 1000, 4500);
 
     const camera = new THREE.PerspectiveCamera(
       50,
       containerRef.current.clientWidth / containerRef.current.clientHeight,
       0.1,
-      5000
+      6000
     );
     camera.position.z = 1100;
 
@@ -97,7 +98,7 @@ export function ScentDiscoveryScene() {
       const ctx = canvas.getContext('2d');
       if (!ctx) return null;
 
-      // 3:1 Aspect Ratio Canvas (Height: 1536, Width: 512)
+      // 3:1 Aspect Ratio Canvas
       canvas.width = 512;
       canvas.height = 1536;
 
@@ -114,24 +115,23 @@ export function ScentDiscoveryScene() {
         if (img.complete && img.naturalWidth !== 0) {
            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
         } else {
-           // Subtle Fallback Panel
-           ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+           // Base panel color while loading
+           ctx.fillStyle = 'rgba(230, 220, 210, 0.5)';
            ctx.fillRect(0, 0, canvas.width, canvas.height);
         }
         
-        // 2. Semi-transparent sensory overlay for text legibility
+        // 2. Sensory Overlay
         ctx.fillStyle = 'rgba(255, 255, 255, 0.15)';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         
-        // 3. Horizontal Typography - Centered
+        // 3. Horizontal Typography
         ctx.save();
         ctx.fillStyle = '#111111';
         ctx.font = 'bold 42px "League Spartan", sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.letterSpacing = '8px';
+        ctx.letterSpacing = '6px';
         
-        // Draw at center of the 3:1 tile
         ctx.fillText(text.toUpperCase(), canvas.width / 2, canvas.height / 2);
         ctx.restore();
         
@@ -139,14 +139,13 @@ export function ScentDiscoveryScene() {
       };
 
       img.onload = render;
-      // Also call render immediately for fallback state
       render();
 
-      texture.anisotropy = 16;
+      texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
       return texture;
     };
 
-    // architectural 3:1 ratio geometry (Width 300 x Height 900)
+    // Architectural 3:1 geometry (Width 300 x Height 900)
     const geometry = new THREE.PlaneGeometry(300, 900);
 
     SCENT_NOTES.forEach((note, i) => {
@@ -199,7 +198,7 @@ export function ScentDiscoveryScene() {
       const intersects = raycaster.current.intersectObjects(tiles);
       if (intersects.length > 0) {
         const clickedTile = intersects[0].object as THREE.Mesh;
-        router.push(`/perfumes?search=${clickedTile.userData.note}`);
+        router.push(`/perfumes?search=${encodeURIComponent(clickedTile.userData.note)}`);
       }
     };
 
@@ -213,13 +212,13 @@ export function ScentDiscoveryScene() {
     const animate = () => {
       requestRef.current = requestAnimationFrame(animate);
 
-      // 1. Smoothly Lerp Scroll Position
+      // Smoothly Lerp Scroll Position
       if (!isDragging.current) {
         targetScrollOffset.current -= autoScrollSpeed.current; 
       }
       scrollOffset.current = THREE.MathUtils.lerp(scrollOffset.current, targetScrollOffset.current, 0.08);
 
-      // 2. Raycast for Hover State
+      // Raycast for Hover State
       raycaster.current.setFromCamera(mouse.current, camera);
       const intersects = raycaster.current.intersectObjects(tiles);
       
@@ -227,7 +226,7 @@ export function ScentDiscoveryScene() {
         containerRef.current!.style.cursor = intersects.length > 0 ? 'pointer' : 'default';
       }
 
-      // 3. Update Tile Positions with Infinite Loop Logic
+      // Update Tile Positions
       tiles.forEach((tile) => {
         const i = tile.userData.initialIndex;
         let x = (i * spacing + scrollOffset.current);
@@ -243,17 +242,17 @@ export function ScentDiscoveryScene() {
         const limit = totalWidth / 2;
         const normalizedX = x / limit;
 
-        // Recede into distance based on X offset
-        tile.position.z = -Math.abs(x) * 1.5; 
+        // Slightly reduced depth recession to keep images bright
+        tile.position.z = -Math.abs(x) * 1.1; 
         
-        // Slant rotation for circular effect
+        // Circular slant
         tile.rotation.y = normalizedX * -0.7; 
 
-        // Depth Fading & Hover Highlighting
+        // Depth Fading
         const isHovered = !isDragging.current && intersects.length > 0 && intersects[0].object === tile;
         const distanceFactor = Math.abs(normalizedX);
         
-        const targetOpacity = isHovered ? 1.0 : 0.95 * (1 - distanceFactor * 0.75);
+        const targetOpacity = isHovered ? 1.0 : 0.95 * (1 - distanceFactor * 0.5);
         
         (tile.material as THREE.MeshBasicMaterial).opacity = THREE.MathUtils.lerp(
           (tile.material as THREE.MeshBasicMaterial).opacity,
@@ -267,7 +266,6 @@ export function ScentDiscoveryScene() {
 
     animate();
 
-    // --- Resize Handler ---
     const handleResize = () => {
       if (!containerRef.current) return;
       camera.aspect = containerRef.current.clientWidth / containerRef.current.clientHeight;
