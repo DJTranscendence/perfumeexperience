@@ -1,3 +1,4 @@
+
 'use client';
 
 import Image from "next/image";
@@ -24,7 +25,7 @@ export function ScentExperienceHero() {
         {/* Three.js Background Engine */}
         <ScentDiscoveryScene />
 
-        {/* Central Perfume Bottle - Layered in front of WebGL but behind UI */}
+        {/* Central Perfume Bottle - Explicitly layered in front with z-30 */}
         <div 
           className="relative z-30 transition-all duration-1000 animate-in zoom-in-95 fade-in duration-1000 pointer-events-none"
           style={{ transform: 'translateY(110px)' }}
@@ -32,7 +33,7 @@ export function ScentExperienceHero() {
           {/* Subtle Ambient Glow */}
           <div className="absolute inset-0 bg-primary/10 blur-[200px] -z-10 rounded-full scale-125"></div>
           
-          {/* Base MD was 420x550. 10% Increase = 462x605 */}
+          {/* Bottle Dimensions (10% Enlarged) */}
           <div className="relative w-[320px] h-[500px] md:w-[462px] md:h-[605px]">
             <Image 
               src={BOTTLE_IMAGE_URL} 

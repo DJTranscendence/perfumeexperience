@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useRef, useEffect } from 'react';
@@ -5,46 +6,16 @@ import * as THREE from 'three';
 import { useRouter } from 'next/navigation';
 
 const SCENT_NOTES = [
-  { 
-    label: "100% Natural", 
-    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2F100%25%20Natural.png?alt=media&token=3f92bafb-c684-4f3d-b1df-34537c4d514c" 
-  },
-  { 
-    label: "Citrus & Fresh", 
-    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FCitrus%20%26%20Fresh.png?alt=media&token=22127941-ea73-4669-aa21-63f5067918e4" 
-  },
-  { 
-    label: "Floral", 
-    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FFloral.png?alt=media&token=baa5f1cd-ecef-48b1-a725-ed886b6a92fc" 
-  },
-  { 
-    label: "Fresh & Herbal", 
-    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FFresh%20%26%20Herbal.png?alt=media&token=feea45c5-dd26-4f9c-8a1d-2dd302593363" 
-  },
-  { 
-    label: "Fruity", 
-    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FFruity.png?alt=media&token=7575f2e9-14bc-4e00-aaaa-35ed159f7ba6" 
-  },
-  { 
-    label: "Resinous", 
-    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FResinous.png?alt=media&token=fe89046d-e26c-4c28-84e2-28ebb7c9b4ac" 
-  },
-  { 
-    label: "Sweet & Warm", 
-    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FSweet%20%26%20Warm.png?alt=media&token=66372385-fb2b-49d2-a701-8cb1f0aa1a63" 
-  },
-  { 
-    label: "Sweet", 
-    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FSweet.png?alt=media&token=1a0039bd-06d8-45b8-8bfa-acbfd52889b6" 
-  },
-  { 
-    label: "Warm", 
-    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FWarm.png?alt=media&token=4c10fc6f-7e31-416c-8f30-782beb9ef182" 
-  },
-  { 
-    label: "Woody & Earthy", 
-    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FWody%20%26%20Earthy.png?alt=media&token=ac374cf6-69b8-4018-9cce-ae5d49358803" 
-  },
+  { label: "100% Natural", url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2F100%25%20Natural.png?alt=media&token=3f92bafb-c684-4f3d-b1df-34537c4d514c" },
+  { label: "Citrus & Fresh", url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FCitrus%20%26%20Fresh.png?alt=media&token=22127941-ea73-4669-aa21-63f5067918e4" },
+  { label: "Floral", url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FFloral.png?alt=media&token=baa5f1cd-ecef-48b1-a725-ed886b6a92fc" },
+  { label: "Fresh & Herbal", url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FFresh%20%26%20Herbal.png?alt=media&token=feea45c5-dd26-4f9c-8a1d-2dd302593363" },
+  { label: "Fruity", url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FFruity.png?alt=media&token=7575f2e9-14bc-4e00-aaaa-35ed159f7ba6" },
+  { label: "Resinous", url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FResinous.png?alt=media&token=fe89046d-e26c-4c28-84e2-28ebb7c9b4ac" },
+  { label: "Sweet & Warm", url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FSweet%20%26%20Warm.png?alt=media&token=66372385-fb2b-49d2-a701-8cb1f0aa1a63" },
+  { label: "Sweet", url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FSweet.png?alt=media&token=1a0039bd-06d8-45b8-8bfa-acbfd52889b6" },
+  { label: "Warm", url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FWarm.png?alt=media&token=4c10fc6f-7e31-416c-8f30-782beb9ef182" },
+  { label: "Woody & Earthy", url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FWody%20%26%20Earthy.png?alt=media&token=ac374cf6-69b8-4018-9cce-ae5d49358803" },
 ];
 
 export function ScentDiscoveryScene() {
@@ -58,22 +29,23 @@ export function ScentDiscoveryScene() {
   const targetScrollOffset = useRef(0);
   const isDragging = useRef(false);
   const lastPointerX = useRef(0);
-  const autoScrollSpeed = 0.0045; // Energetic drift speed
+  const autoScrollSpeed = 0.003; 
 
   useEffect(() => {
     if (!containerRef.current) return;
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0xf9f5ed);
-    scene.fog = new THREE.Fog(0xf9f5ed, 600, 2500);
+    // Atmospheric depth fog
+    scene.fog = new THREE.Fog(0xf9f5ed, 500, 2000);
 
     const camera = new THREE.PerspectiveCamera(
       50,
       containerRef.current.clientWidth / containerRef.current.clientHeight,
       0.1,
-      7000
+      5000
     );
-    camera.position.z = 1100;
+    camera.position.z = 900;
 
     const renderer = new THREE.WebGLRenderer({ 
       antialias: true, 
@@ -83,7 +55,16 @@ export function ScentDiscoveryScene() {
     renderer.setSize(containerRef.current.clientWidth, containerRef.current.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.2;
     containerRef.current.appendChild(renderer.domElement);
+
+    // Studio Lighting
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+    scene.add(ambientLight);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.2);
+    keyLight.position.set(1, 2, 3);
+    scene.add(keyLight);
 
     const textureLoader = new THREE.TextureLoader();
     textureLoader.setCrossOrigin('anonymous');
@@ -91,7 +72,7 @@ export function ScentDiscoveryScene() {
     const tileGroups: THREE.Group[] = [];
     const radius = 1000;
     const spacing = (Math.PI * 2) / SCENT_NOTES.length;
-    const tileWidth = 350; // 2:1 Ratio Height/Width
+    const tileWidth = 350; 
     const tileHeight = 700;
 
     const createRoundedRectShape = (width: number, height: number, radius: number) => {
@@ -138,20 +119,20 @@ export function ScentDiscoveryScene() {
       const group = new THREE.Group();
       group.userData = { note: note.label, initialIndex: i };
 
-      // 1. Image Background Plane
-      const texture = textureLoader.load(note.url, (t) => {
-        t.needsUpdate = true;
-      });
+      // Olfactory Graphic Layer
+      const texture = textureLoader.load(note.url);
       texture.colorSpace = THREE.SRGBColorSpace;
-      const bgMaterial = new THREE.MeshBasicMaterial({
+      const bgMaterial = new THREE.MeshStandardMaterial({
         map: texture,
         transparent: true,
+        roughness: 0.75,
+        metalness: 0.05,
         side: THREE.DoubleSide,
       });
       const bgMesh = new THREE.Mesh(bgGeometry, bgMaterial);
       group.add(bgMesh);
 
-      // 2. Horizontal Label (Layered Forward)
+      // Label Layer (Separated to prevent Z-fighting)
       const textTexture = createTextTexture(note.label);
       if (textTexture) {
         const textMaterial = new THREE.MeshBasicMaterial({
@@ -164,7 +145,7 @@ export function ScentDiscoveryScene() {
         });
         const textGeometry = new THREE.PlaneGeometry(tileWidth, tileWidth);
         const textMesh = new THREE.Mesh(textGeometry, textMaterial);
-        textMesh.position.z = 10; // Prevent Z-fighting
+        textMesh.position.z = 5; 
         group.add(textMesh);
       }
 
@@ -229,7 +210,8 @@ export function ScentDiscoveryScene() {
       }
       scrollOffset.current = THREE.MathUtils.lerp(scrollOffset.current, targetScrollOffset.current, 0.08);
 
-      camera.position.x += (mouse.current.x * 100 - camera.position.x) * 0.02;
+      // Parallax Drift
+      camera.position.x += (mouse.current.x * 120 - camera.position.x) * 0.02;
       camera.position.y += (mouse.current.y * 50 - camera.position.y) * 0.02;
       camera.lookAt(0, 0, 0);
 
@@ -237,12 +219,14 @@ export function ScentDiscoveryScene() {
         const i = group.userData.initialIndex;
         const angle = (i * spacing) + scrollOffset.current;
         
+        // Circular Arc Positioning
         group.position.x = Math.sin(angle) * radius;
         group.position.z = Math.cos(angle) * radius - radius;
         group.rotation.y = -angle;
 
+        // Depth-based scaling and opacity
         const depth = Math.max(0, 1 - Math.abs(group.position.z) / 2000);
-        group.scale.setScalar(0.7 + depth * 0.4);
+        group.scale.setScalar(0.6 + depth * 0.6);
 
         group.children.forEach(child => {
           const mesh = child as THREE.Mesh;

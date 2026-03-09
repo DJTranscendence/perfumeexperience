@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -23,7 +24,7 @@ export function PerfumeCard({ perfume }: PerfumeCardProps) {
   return (
     <div className="group flex flex-col items-center text-center">
       <div className="relative aspect-[3/4] w-full overflow-hidden mb-6 bg-muted rounded-2xl shadow-lg border border-primary/5">
-        <Link href={`/perfumes/${perfume.id}`} className="block h-full w-full">
+        <Link href={`/perfumes/${perfume.id}`} className="block h-full w-full relative">
           <Image
             src={imageUrl}
             alt={perfume.name || "Maroma Perfume"}
