@@ -38,7 +38,7 @@ const BOTTLE_IMAGE_URL = "https://firebasestorage.googleapis.com/v0/b/studio-737
 
 export function ScentExperienceHero() {
   return (
-    <section className="relative w-full min-h-screen flex flex-col items-center bg-[#F9F5ED] pt-32 pb-16 overflow-hidden [perspective:2000px]">
+    <section className="relative w-full min-h-screen flex flex-col items-center bg-[#F9F5ED] pt-32 pb-16 overflow-hidden [perspective:2500px]">
       {/* 1. Header Text - League Spartan */}
       <div className="container mx-auto px-4 z-40 text-center mb-16 animate-in fade-in slide-in-from-top-4 duration-1000">
         <h1 className="font-spartan text-lg md:text-xl uppercase tracking-[0.6em] text-foreground/80 mb-4 font-bold">
@@ -50,10 +50,10 @@ export function ScentExperienceHero() {
       {/* 2. Main Sensory Visual Area - Perspective Container */}
       <div className="relative w-full max-w-7xl mx-auto flex items-center justify-center flex-1 min-h-[600px] [transform-style:preserve-3d]">
         
-        {/* Interactive Auto-Scrolling Carousel Layer - Refined 3D Cylinder Effect */}
+        {/* Interactive Auto-Scrolling Carousel Layer - Aggressive 3D Loop Effect */}
         <div className="absolute inset-0 flex items-center z-10 [mask-image:linear-gradient(to_right,transparent,black_20%,black_80%,transparent)] [transform-style:preserve-3d]">
           <Carousel 
-            className="w-full [transform-style:preserve-3d]" 
+            className="w-full [transform-style:preserve-3d] [&>div]:overflow-visible" 
             opts={{ 
               align: "center",
               loop: true,
@@ -69,11 +69,11 @@ export function ScentExperienceHero() {
           >
             <CarouselContent className="flex gap-0 [transform-style:preserve-3d]">
               {repeatedScentNotes.map((note, index) => (
-                <CarouselItem key={`${note.id}-${index}`} className="basis-auto flex-none px-6 [transform-style:preserve-3d]">
+                <CarouselItem key={`${note.id}-${index}`} className="basis-auto flex-none px-4 [transform-style:preserve-3d]">
                   <Dialog>
                     <DialogTrigger asChild>
                       <div 
-                        className="relative w-[280px] md:w-[450px] h-[350px] md:h-[480px] flex-shrink-0 overflow-hidden rounded-2xl shadow-[0_40px_80px_-15px_rgba(0,0,0,0.3)] bg-white/40 border border-primary/10 cursor-pointer transition-all duration-700 hover:scale-105 active:scale-95 [transform:translateZ(-250px)_rotateY(25deg)]"
+                        className="relative w-[340px] md:w-[550px] h-[350px] md:h-[480px] flex-shrink-0 overflow-hidden rounded-2xl shadow-[0_40px_80px_-15px_rgba(0,0,0,0.3)] bg-white/40 border border-primary/10 cursor-pointer transition-all duration-700 hover:scale-105 active:scale-95 [transform:translateZ(-400px)_rotateY(30deg)]"
                       >
                         {note.url && (
                           <Image
@@ -113,8 +113,8 @@ export function ScentExperienceHero() {
           </Carousel>
         </div>
 
-        {/* Central Perfume Bottle Overlay - Perfectly Centered & Offset */}
-        <div className="relative z-30 transform translate-y-36 transition-all duration-1000 animate-in zoom-in-95 fade-in duration-1000 delay-500 pointer-events-none [transform:translateZ(100px)]">
+        {/* Central Perfume Bottle Overlay - Perfectly Centered & Lowered */}
+        <div className="relative z-30 transform translate-y-36 transition-all duration-1000 animate-in zoom-in-95 fade-in duration-1000 delay-500 pointer-events-none [transform:translateZ(150px)]">
           <div className="absolute inset-0 bg-primary/10 blur-[150px] -z-10 rounded-full"></div>
           
           <div className="relative w-[308px] h-[484px] md:w-[462px] md:h-[605px] opacity-70">
