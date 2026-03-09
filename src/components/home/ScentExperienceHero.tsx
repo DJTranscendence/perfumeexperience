@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -17,7 +18,7 @@ const scentNotes = [
 ];
 
 export function ScentExperienceHero() {
-  const bottleImage = placeholderData.placeholderImages.find(img => img.id === "maroma-you-bottle");
+  const heroImage = placeholderData.placeholderImages.find(img => img.id === "hero-city-view");
 
   return (
     <section className="relative w-full min-h-[90vh] flex flex-col items-center justify-center overflow-hidden bg-[#F9F5ED] pt-24 pb-16">
@@ -59,17 +60,17 @@ export function ScentExperienceHero() {
           </div>
         </div>
 
-        {/* Central Hero Bottle with Romantic Glow */}
+        {/* Central Overlay Image with Transparency */}
         <div className="relative z-30 transform transition-all duration-1000 hover:scale-105 animate-in zoom-in-95 fade-in duration-1000 delay-300">
           <div className="absolute inset-0 bg-primary/25 blur-[100px] -z-10 rounded-full scale-90"></div>
-          <div className="relative w-[300px] h-[450px] md:w-[400px] md:h-[550px]">
+          <div className="relative w-[300px] h-[450px] md:w-[450px] md:h-[550px]">
             <Image
-              src={bottleImage?.imageUrl || "https://picsum.photos/seed/maroma-you/600/800"}
-              alt="Maroma You Perfume Bottle"
+              src={heroImage?.imageUrl || "https://picsum.photos/seed/cityview1/800/1000"}
+              alt="Experience Visual"
               fill
-              className="object-contain drop-shadow-[0_45px_45px_rgba(0,0,0,0.4)]"
+              className="object-cover opacity-80 shadow-2xl"
               priority
-              data-ai-hint={bottleImage?.imageHint || "luxury perfume bottle"}
+              data-ai-hint={heroImage?.imageHint || "city view"}
             />
           </div>
         </div>

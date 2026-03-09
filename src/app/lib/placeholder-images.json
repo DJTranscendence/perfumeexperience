@@ -48,6 +48,12 @@
       "description": "Maroma You Eau de Toilette signature bottle",
       "imageUrl": "https://picsum.photos/seed/maroma-you/600/800",
       "imageHint": "perfume bottle"
+    },
+    {
+      "id": "hero-city-view",
+      "description": "Black and white city view from a building",
+      "imageUrl": "https://picsum.photos/seed/cityview1/800/1000",
+      "imageHint": "city view"
     }
   ]
 }
