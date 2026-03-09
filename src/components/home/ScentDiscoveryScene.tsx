@@ -58,7 +58,7 @@ export function ScentDiscoveryScene() {
   const targetScrollOffset = useRef(0);
   const isDragging = useRef(false);
   const lastPointerX = useRef(0);
-  const autoScrollSpeed = 0.003; 
+  const autoScrollSpeed = 0.0045; // 50% increase from 0.003
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -101,7 +101,7 @@ export function ScentDiscoveryScene() {
     const radius = 1000;
     const spacing = (Math.PI * 2) / SCENT_NOTES.length;
     const tileWidth = 300;
-    const tileHeight = 900; 
+    const tileHeight = 900; // 3:1 Height Ratio
 
     const createRoundedRectShape = (width: number, height: number, radius: number) => {
       const shape = new THREE.Shape();
@@ -149,6 +149,7 @@ export function ScentDiscoveryScene() {
       const group = new THREE.Group();
       group.userData = { note: note.label, initialIndex: i };
 
+      // 1. Olfactory Graphic Background
       const bgMaterial = new THREE.MeshStandardMaterial({
         map: textureLoader.load(note.url),
         transparent: true,
@@ -159,6 +160,7 @@ export function ScentDiscoveryScene() {
       const bgMesh = new THREE.Mesh(bgGeometry, bgMaterial);
       group.add(bgMesh);
 
+      // 2. Horizontal Label (Layered Forward to prevent flickering)
       const textTexture = createTextTexture(note.label);
       const textMaterial = new THREE.MeshBasicMaterial({
         map: textTexture,
@@ -168,7 +170,7 @@ export function ScentDiscoveryScene() {
       });
       const textGeometry = new THREE.PlaneGeometry(tileWidth, tileWidth);
       const textMesh = new THREE.Mesh(textGeometry, textMaterial);
-      textMesh.position.z = 15; 
+      textMesh.position.z = 15; // Z-Offset to prevent flickering
       group.add(textMesh);
 
       scene.add(group);
@@ -227,11 +229,13 @@ export function ScentDiscoveryScene() {
     const animate = () => {
       requestRef.current = requestAnimationFrame(animate);
 
+      // Auto-drift (50% faster)
       if (!isDragging.current) {
         targetScrollOffset.current -= autoScrollSpeed; 
       }
       scrollOffset.current = THREE.MathUtils.lerp(scrollOffset.current, targetScrollOffset.current, 0.08);
 
+      // Cinematic Parallax
       camera.position.x += (mouse.current.x * 100 - camera.position.x) * 0.02;
       camera.position.y += (mouse.current.y * 50 - camera.position.y) * 0.02;
       camera.lookAt(0, 0, 0);
@@ -245,6 +249,7 @@ export function ScentDiscoveryScene() {
         
         group.rotation.y = -angle;
 
+        // Depth-based scaling and opacity
         const depth = Math.max(0, 1 - Math.abs(group.position.z) / 2000);
         group.scale.setScalar(0.7 + depth * 0.4);
 
