@@ -50,8 +50,8 @@ export function ScentExperienceHero() {
       {/* 2. Main Sensory Visual Area */}
       <div className="relative w-full max-w-7xl mx-auto flex items-center justify-center flex-1 min-h-[500px]">
         
-        {/* Interactive Auto-Scrolling Carousel Layer - Infinite Loop */}
-        <div className="absolute inset-0 flex items-center z-10">
+        {/* Interactive Auto-Scrolling Carousel Layer - 3D Wheel Effect */}
+        <div className="absolute inset-0 flex items-center z-10 [perspective:1200px] [mask-image:linear-gradient(to_right,transparent,black_20%,black_80%,transparent)]">
           <Carousel 
             className="w-full" 
             opts={{ 
@@ -61,31 +61,31 @@ export function ScentExperienceHero() {
             }}
             plugins={[
               AutoScroll({
-                speed: 0.6,
+                speed: 0.36, // Reduced speed by 40% (0.6 * 0.6)
                 stopOnInteraction: false,
                 stopOnMouseEnter: true,
               })
             ]}
           >
-            <CarouselContent className="-ml-8">
+            <CarouselContent className="-ml-12 [transform-style:preserve-3d]">
               {repeatedScentNotes.map((note, index) => (
-                <CarouselItem key={`${note.id}-${index}`} className="pl-8 basis-auto">
+                <CarouselItem key={`${note.id}-${index}`} className="pl-12 basis-auto [transform-style:preserve-3d]">
                   <Dialog>
                     <DialogTrigger asChild>
                       <div 
-                        className="relative w-[99px] md:w-[140px] h-[240px] md:h-[302px] flex-shrink-0 overflow-hidden rounded-2xl shadow-xl bg-muted/20 border border-primary/5 cursor-pointer transition-all hover:scale-105 active:scale-95"
+                        className="relative w-[125px] md:w-[177px] h-[288px] md:h-[362px] flex-shrink-0 overflow-hidden rounded-2xl shadow-2xl bg-muted/20 border border-primary/5 cursor-pointer transition-all duration-700 hover:scale-105 active:scale-95 [transform:translateZ(-100px)_rotateY(0deg)]"
                       >
                         {note.url && (
                           <Image
                             src={note.url}
                             alt={note.name}
                             fill
-                            className="object-cover grayscale-[0.3] brightness-90"
+                            className="object-cover grayscale-[0.2] brightness-90"
                           />
                         )}
-                        <div className="absolute inset-0 bg-gradient-to-b from-black/5 via-transparent to-black/20"></div>
-                        <div className="absolute bottom-4 left-0 w-full text-center px-1">
-                          <span className="text-[9px] md:text-[11px] uppercase tracking-[0.2em] text-foreground/60 font-spartan font-bold leading-tight block">
+                        <div className="absolute inset-0 bg-gradient-to-b from-black/5 via-transparent to-black/30"></div>
+                        <div className="absolute bottom-6 left-0 w-full text-center px-2">
+                          <span className="text-[10px] md:text-[12px] uppercase tracking-[0.25em] text-foreground/70 font-spartan font-bold leading-tight block">
                             {note.name}
                           </span>
                         </div>
@@ -114,15 +114,15 @@ export function ScentExperienceHero() {
         </div>
 
         {/* Central Perfume Bottle Overlay - 70% opacity, lowered, increased size */}
-        <div className="relative z-30 transform translate-y-28 transition-all duration-1000 animate-in zoom-in-95 fade-in duration-1000 delay-500 pointer-events-none">
-          <div className="absolute inset-0 bg-primary/5 blur-[100px] -z-10 rounded-full"></div>
+        <div className="relative z-30 transform translate-y-32 transition-all duration-1000 animate-in zoom-in-95 fade-in duration-1000 delay-500 pointer-events-none">
+          <div className="absolute inset-0 bg-primary/5 blur-[120px] -z-10 rounded-full"></div>
           
-          <div className="relative w-[210px] h-[322px] md:w-[308px] md:h-[400px] opacity-70">
+          <div className="relative w-[231px] h-[354px] md:w-[339px] md:h-[440px] opacity-70">
             <Image 
               src={BOTTLE_IMAGE_URL} 
               alt="Maroma Essence" 
               fill 
-              className="object-contain drop-shadow-[0_15px_30px_rgba(0,0,0,0.1)]" 
+              className="object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.15)]" 
               priority 
             />
           </div>
