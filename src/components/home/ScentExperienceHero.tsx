@@ -19,14 +19,16 @@ import {
 import AutoScroll from "embla-carousel-auto-scroll";
 
 const scentNotes = [
-  { id: 1, name: "Rose", url: "", description: "A classic floral heart, symbolizing grace and deep affection." },
-  { id: 2, name: "Sandalwood", url: "", description: "A creamy, woody base that provides a grounded and meditative anchor." },
-  { id: 3, name: "Bergamot", url: "", description: "The sparkling citrus top note that provides an immediate sense of clarity." },
-  { id: 4, name: "Jasmine", url: "", description: "An intoxicating white floral that blooms with sensual intensity." },
-  { id: 5, name: "Amber", url: "", description: "A warm, resinous glow that evokes golden sunsets and timeless comfort." },
-  { id: 6, name: "Oud", url: "", description: "A complex, dark, and prestigious wood noted for its powerful earthiness." },
-  { id: 7, name: "Musk", url: "", description: "A soft, skin-like finish that creates a lingering, intimate trail." },
-  { id: 8, name: "Vanilla", url: "", description: "A sweet, comforting embrace that rounds out the composition with warmth." },
+  { id: 1, name: "100% Natural", url: "", description: "Pure botanical essences harvested with respect for the earth, offering an unadulterated olfactory connection to nature." },
+  { id: 2, name: "Citrus & Fresh", url: "", description: "Bright, zesty accords that awaken the senses with sparkling clarity and a vibrant, energetic opening." },
+  { id: 3, name: "Floral", url: "", description: "A sophisticated bouquet of delicate blooms, from velvet roses to heady jasmine, capturing the heart of romance." },
+  { id: 4, name: "Fresh & Herbal", url: "", description: "Crisp, green notes reminiscent of dew-kissed gardens and wild herbs, providing a sense of revitalization." },
+  { id: 5, name: "Fruity", url: "", description: "Succulent, sun-ripened notes that add a playful and vibrant energy to the fragrance's complexity." },
+  { id: 6, name: "Spicy & Resinous", url: "", description: "Deep, exotic warmth with hints of ancient spices and golden resins that create a mysterious and rich trail." },
+  { id: 7, name: "Sweet", url: "", description: "A gentle, gourmand touch that provides a comforting and soft embrace, adding layers of approachable elegance." },
+  { id: 8, name: "Sweet & Warm", url: "", description: "The cozy intersection of honeyed sweetness and solar warmth, evoking the feeling of golden afternoon light." },
+  { id: 9, name: "Warm", url: "", description: "Enveloping and solar notes that evoke the sun's gentle glow on bare skin, radiating comfort and depth." },
+  { id: 10, name: "Woody & Earthy", url: "https://picsum.photos/seed/woody-earthy/600/600", description: "Grounded, noble woods and rich forest floors that anchor the spirit with an enduring and powerful resonance." },
 ];
 
 // Duplicate tiles to ensure a seamless infinite loop
@@ -59,7 +61,7 @@ export function ScentExperienceHero() {
             }}
             plugins={[
               AutoScroll({
-                speed: 0.6, // Slowed by 40% (previously 1)
+                speed: 0.6,
                 stopOnInteraction: false,
                 stopOnMouseEnter: true,
               })
@@ -71,7 +73,7 @@ export function ScentExperienceHero() {
                   <Dialog>
                     <DialogTrigger asChild>
                       <div 
-                        className="relative w-[65px] md:w-[91px] h-[200px] md:h-[252px] flex-shrink-0 overflow-hidden rounded-2xl shadow-xl bg-muted/20 border border-primary/5 cursor-pointer transition-all hover:scale-105 active:scale-95"
+                        className="relative w-[78px] md:w-[110px] h-[240px] md:h-[302px] flex-shrink-0 overflow-hidden rounded-2xl shadow-xl bg-muted/20 border border-primary/5 cursor-pointer transition-all hover:scale-105 active:scale-95"
                       >
                         {note.url && (
                           <Image
@@ -83,7 +85,7 @@ export function ScentExperienceHero() {
                         )}
                         <div className="absolute inset-0 bg-gradient-to-b from-black/5 via-transparent to-black/20"></div>
                         <div className="absolute bottom-4 left-0 w-full text-center px-1">
-                          <span className="text-[10px] md:text-[12px] uppercase tracking-[0.2em] text-foreground/60 font-spartan font-bold">
+                          <span className="text-[9px] md:text-[11px] uppercase tracking-[0.2em] text-foreground/60 font-spartan font-bold leading-tight block">
                             {note.name}
                           </span>
                         </div>
@@ -91,7 +93,7 @@ export function ScentExperienceHero() {
                     </DialogTrigger>
                     <DialogContent className="rounded-none border-primary/20 bg-background/95 backdrop-blur-md">
                       <DialogHeader>
-                        <span className="text-xs uppercase tracking-[0.3em] text-secondary mb-2 block">Olfactory Note</span>
+                        <span className="text-xs uppercase tracking-[0.3em] text-secondary mb-2 block">Olfactory Character</span>
                         <DialogTitle className="font-headline text-3xl mb-4">{note.name}</DialogTitle>
                       </DialogHeader>
                       <div className="space-y-4">
