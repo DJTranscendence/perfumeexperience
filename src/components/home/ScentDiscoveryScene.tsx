@@ -29,7 +29,8 @@ export function ScentDiscoveryScene() {
   const targetScrollOffset = useRef(0);
   const isDragging = useRef(false);
   const lastPointerX = useRef(0);
-  const autoScrollSpeed = useRef(0.4); // Slower, more luxury-grade drift
+  // Speed increased by 50% (from 0.4 to 0.6)
+  const autoScrollSpeed = useRef(0.6); 
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -44,7 +45,7 @@ export function ScentDiscoveryScene() {
       0.1,
       5000
     );
-    camera.position.z = 900;
+    camera.position.z = 1100; // Adjusted for taller tiles
 
     const renderer = new THREE.WebGLRenderer({ 
       antialias: true, 
@@ -58,7 +59,7 @@ export function ScentDiscoveryScene() {
     // --- Tiles Construction ---
     const tiles: THREE.Mesh[] = [];
     const tileCount = SCENT_NOTES.length;
-    const spacing = 550; // Increased for better spacing
+    const spacing = 500; 
     const totalWidth = spacing * tileCount;
 
     const createTextTexture = (text: string) => {
@@ -66,8 +67,9 @@ export function ScentDiscoveryScene() {
       const ctx = canvas.getContext('2d');
       if (!ctx) return null;
 
-      canvas.width = 1024;
-      canvas.height = 512;
+      // Vertical aspect ratio: 3:1 height to width
+      canvas.width = 512;
+      canvas.height = 1536;
 
       // Semi-transparent panel
       ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
@@ -75,23 +77,30 @@ export function ScentDiscoveryScene() {
       
       // Subtle border
       ctx.strokeStyle = 'rgba(209, 140, 38, 0.2)';
-      ctx.lineWidth = 10;
-      ctx.strokeRect(5, 5, canvas.width - 10, canvas.height - 10);
+      ctx.lineWidth = 15;
+      ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
 
-      // Typography
+      // Typography - Rotated for vertical elegance or kept centered? 
+      // Keeping centered but adjusting size for vertical space
+      ctx.save();
+      ctx.translate(canvas.width / 2, canvas.height / 2);
+      ctx.rotate(-Math.PI / 2); // Rotate text to read vertically upwards
+      
       ctx.fillStyle = '#111111';
-      ctx.font = 'bold 58px "League Spartan", sans-serif';
+      ctx.font = 'bold 72px "League Spartan", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.letterSpacing = '14px';
-      ctx.fillText(text.toUpperCase(), canvas.width / 2, canvas.height / 2);
+      ctx.letterSpacing = '18px';
+      ctx.fillText(text.toUpperCase(), 0, 0);
+      ctx.restore();
 
       const texture = new THREE.CanvasTexture(canvas);
       texture.anisotropy = 16;
       return texture;
     };
 
-    const geometry = new THREE.PlaneGeometry(420, 240);
+    // New 3:1 ratio geometry (Height 900 x Width 300)
+    const geometry = new THREE.PlaneGeometry(300, 900);
 
     SCENT_NOTES.forEach((note, i) => {
       const texture = createTextTexture(note);
@@ -159,7 +168,7 @@ export function ScentDiscoveryScene() {
 
       // 1. Smoothly Lerp Scroll Position
       if (!isDragging.current) {
-        targetScrollOffset.current -= autoScrollSpeed.current; // Auto-drift
+        targetScrollOffset.current -= autoScrollSpeed.current; 
       }
       scrollOffset.current = THREE.MathUtils.lerp(scrollOffset.current, targetScrollOffset.current, 0.08);
 
@@ -174,10 +183,8 @@ export function ScentDiscoveryScene() {
       // 3. Update Tile Positions with Infinite Loop Logic
       tiles.forEach((tile) => {
         const i = tile.userData.initialIndex;
-        // Calculate raw X with scroll
         let x = (i * spacing + scrollOffset.current);
         
-        // Wrap around logic
         const halfWidth = totalWidth / 2;
         x = ((x + halfWidth) % totalWidth);
         if (x < 0) x += totalWidth;
@@ -187,17 +194,16 @@ export function ScentDiscoveryScene() {
 
         // Perspective Curvature Math
         const limit = totalWidth / 2;
-        const normalizedX = x / limit; // -1 to 1
+        const normalizedX = x / limit;
 
-        // Curve tiles back into distance
-        tile.position.z = -Math.abs(x) * 0.8;
-        tile.rotation.y = normalizedX * -0.6; // Slant as it moves out
+        tile.position.z = -Math.abs(x) * 1.2; // Pronounced depth for taller tiles
+        tile.rotation.y = normalizedX * -0.7; 
 
         // Depth Fading & Hover Highlighting
         const isHovered = !isDragging.current && intersects.length > 0 && intersects[0].object === tile;
-        const distanceFactor = Math.abs(normalizedX); // 0 to 1
+        const distanceFactor = Math.abs(normalizedX);
         
-        const targetOpacity = isHovered ? 1.0 : 0.8 * (1 - distanceFactor * 0.8);
+        const targetOpacity = isHovered ? 1.0 : 0.8 * (1 - distanceFactor * 0.9);
         
         (tile.material as THREE.MeshBasicMaterial).opacity = THREE.MathUtils.lerp(
           (tile.material as THREE.MeshBasicMaterial).opacity,
