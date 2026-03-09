@@ -43,7 +43,7 @@ export function ScentDiscoveryScene() {
       0.1,
       5000
     );
-    camera.position.z = 1000;
+    camera.position.z = 900;
 
     const renderer = new THREE.WebGLRenderer({ 
       antialias: true, 
