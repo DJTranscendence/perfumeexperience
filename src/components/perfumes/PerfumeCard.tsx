@@ -13,7 +13,7 @@ export function PerfumeCard({ perfume }: PerfumeCardProps) {
     <div className="group w-full max-w-[280px] mx-auto">
       <Link href={`/perfumes/${perfume.id}`}>
         {/* IMAGE CONTAINER - Wrapped in relative div with defined layout box to resolve Next.js violations */}
-        <div className="relative w-full h-[360px] rounded-2xl overflow-hidden bg-neutral-200 shadow-sm border border-primary/5">
+        <div className="relative w-full h-[360px] rounded-2xl overflow-hidden bg-neutral-100 shadow-sm border border-primary/5">
           <Image
             src={perfume.imageUrl}
             alt={perfume.name}
@@ -23,7 +23,7 @@ export function PerfumeCard({ perfume }: PerfumeCardProps) {
             priority
           />
           {/* Luxury overlay */}
-          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500"></div>
+          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors duration-500"></div>
         </div>
 
         {/* TITLE SECTION */}

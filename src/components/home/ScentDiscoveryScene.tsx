@@ -67,17 +67,17 @@ export function ScentDiscoveryScene() {
 
     camera.position.z = 900;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(container.current.clientWidth, container.current.clientHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     container.current.appendChild(renderer.domElement);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+    scene.add(new THREE.AmbientLight(0xffffff, 1.0));
 
-    const light = new THREE.DirectionalLight(0xffffff, 1.2);
-    light.position.set(2, 3, 4);
+    const light = new THREE.DirectionalLight(0xffffff, 1.5);
+    light.position.set(2, 5, 10);
     scene.add(light);
 
     const loader = new THREE.TextureLoader();
@@ -90,8 +90,9 @@ export function ScentDiscoveryScene() {
     const tileW = 350;
     const tileH = 700;
 
+    // Create Architectural Rounded Geometry (2:1 Ratio)
     const shape = new THREE.Shape();
-    const r = 40;
+    const r = 60; // Softer rounded corners
     const x = -tileW / 2;
     const y = -tileH / 2;
 
@@ -117,9 +118,10 @@ export function ScentDiscoveryScene() {
 
       const mat = new THREE.MeshStandardMaterial({
         map: tex,
-        roughness: 0.75,
-        metalness: 0.05,
-        transparent: true
+        roughness: 0.5,
+        metalness: 0.1,
+        transparent: true,
+        side: THREE.DoubleSide
       });
 
       const mesh = new THREE.Mesh(geo, mat);
@@ -137,16 +139,16 @@ export function ScentDiscoveryScene() {
     let dragging = false;
     let lastX = 0;
 
-    container.current.addEventListener("pointerdown", (e) => {
+    const handlePointerDown = (e: PointerEvent) => {
       dragging = true;
       lastX = e.clientX;
-    });
+    };
 
-    window.addEventListener("pointerup", () => {
+    const handlePointerUp = () => {
       dragging = false;
-    });
+    };
 
-    window.addEventListener("pointermove", (e) => {
+    const handlePointerMove = (e: PointerEvent) => {
       if (!container.current) return;
       
       if (dragging) {
@@ -156,15 +158,17 @@ export function ScentDiscoveryScene() {
       }
 
       const rect = container.current.getBoundingClientRect();
-      mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-    });
+      if (rect) {
+        mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      }
+    };
 
-    container.current.addEventListener("wheel", (e) => {
+    const handleWheel = (e: WheelEvent) => {
       velocity += -e.deltaY * 0.0002;
-    });
+    };
 
-    container.current.addEventListener("click", () => {
+    const handleClick = () => {
       ray.setFromCamera(mouse, camera);
       const hits = ray.intersectObjects(scene.children, true);
 
@@ -175,32 +179,39 @@ export function ScentDiscoveryScene() {
         if (obj instanceof THREE.Group)
           router.push(`/perfumes?search=${encodeURIComponent(obj.userData.note)}`);
       }
-    });
+    };
+
+    container.current.addEventListener("pointerdown", handlePointerDown);
+    window.addEventListener("pointerup", handlePointerUp);
+    window.addEventListener("pointermove", handlePointerMove);
+    container.current.addEventListener("wheel", handleWheel);
+    container.current.addEventListener("click", handleClick);
 
     function animate() {
       requestAnimationFrame(animate);
 
-      velocity *= 0.92;
+      velocity *= 0.95;
       scroll += velocity;
-      scroll -= 0.003;
+      scroll -= 0.003; // Gentle auto-drift
 
       tiles.forEach((t) => {
         const i = t.userData.index;
         const angle = i * spacing + scroll;
 
+        // Circular Arc Math
         t.position.x = Math.sin(angle) * radius;
         t.position.z = Math.cos(angle) * radius - radius;
         t.rotation.y = -angle;
 
+        // Depth Effects
         const depth = Math.max(0, 1 - Math.abs(t.position.z) / 2000);
-        const scale = 0.5 + depth * 0.7;
-
+        const scale = 0.5 + depth * 0.8;
         t.scale.setScalar(scale);
 
         t.traverse((o) => {
           if (o instanceof THREE.Mesh) {
             const m = o.material as THREE.MeshStandardMaterial;
-            m.opacity = Math.max(0.15, depth);
+            m.opacity = Math.max(0.1, depth);
           }
         });
       });
@@ -222,6 +233,8 @@ export function ScentDiscoveryScene() {
 
     return () => {
       window.removeEventListener("resize", resize);
+      window.removeEventListener("pointerup", handlePointerUp);
+      window.removeEventListener("pointermove", handlePointerMove);
       renderer.dispose();
       if (container.current?.contains(renderer.domElement))
         container.current.removeChild(renderer.domElement);
