@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useRef, useEffect } from 'react';
@@ -35,8 +34,8 @@ export function ScentDiscoveryScene() {
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0xf9f5ed);
-    // Depth fog for atmospheric "retreating" effect
-    scene.fog = new THREE.Fog(0xf9f5ed, 500, 2000);
+    // Atmospheric depth fog to melt tiles into distance
+    scene.fog = new THREE.Fog(0xf9f5ed, 500, 1800);
 
     const camera = new THREE.PerspectiveCamera(
       50,
@@ -118,12 +117,7 @@ export function ScentDiscoveryScene() {
       group.userData = { note: note.label, initialIndex: i };
 
       // Background Layer (Olfactory Graphic)
-      const texture = textureLoader.load(
-        note.url, 
-        undefined, 
-        undefined, 
-        (err) => console.error("Texture loading failed for", note.label, err)
-      );
+      const texture = textureLoader.load(note.url);
       texture.colorSpace = THREE.SRGBColorSpace;
       
       const bgMaterial = new THREE.MeshStandardMaterial({
@@ -136,7 +130,7 @@ export function ScentDiscoveryScene() {
       const bgMesh = new THREE.Mesh(bgGeometry, bgMaterial);
       group.add(bgMesh);
 
-      // Label Layer (High Contrast)
+      // Label Layer (High Contrast Horizontal)
       const textTexture = createTextTexture(note.label);
       if (textTexture) {
         const textMaterial = new THREE.MeshBasicMaterial({
@@ -149,7 +143,7 @@ export function ScentDiscoveryScene() {
         });
         const textGeometry = new THREE.PlaneGeometry(tileWidth, tileWidth);
         const textMesh = new THREE.Mesh(textGeometry, textMaterial);
-        textMesh.position.z = 8; // Stable Z-offset to prevent flickering
+        textMesh.position.z = 8; // Prevent flickering with stable Z-offset
         group.add(textMesh);
       }
 
@@ -224,7 +218,7 @@ export function ScentDiscoveryScene() {
         const i = group.userData.initialIndex;
         const angle = (i * spacing) + scrollOffset.current;
         
-        // Circular Arc Positioning (sin/cos depth ribbon)
+        // Circular Arc Positioning (sin/cos track)
         group.position.x = Math.sin(angle) * radius;
         group.position.z = Math.cos(angle) * radius - radius;
         group.rotation.y = -angle;
