@@ -13,7 +13,7 @@ export function PerfumeCard({ perfume }: PerfumeCardProps) {
   return (
     <div className="group w-full max-w-[280px] mx-auto">
       <Link href={`/perfumes/${perfume.id}`}>
-        {/* IMAGE CONTAINER with relative position and defined layout box */}
+        {/* IMAGE CONTAINER - Strict Next.js layout rules applied */}
         <div className="relative w-full h-[360px] rounded-2xl overflow-hidden bg-neutral-200 shadow-sm border border-primary/5">
           <Image
             src={perfume.imageUrl}

@@ -33,7 +33,7 @@ export function ScentExperienceHero() {
           {/* Subtle Ambient Glow */}
           <div className="absolute inset-0 bg-primary/10 blur-[200px] -z-10 rounded-full scale-125"></div>
           
-          {/* Bottle Dimensions (10% Enlarged) */}
+          {/* Bottle Dimensions (Strict Layout Box) */}
           <div className="relative w-[320px] h-[500px] md:w-[462px] md:h-[605px]">
             <Image 
               src={BOTTLE_IMAGE_URL} 
