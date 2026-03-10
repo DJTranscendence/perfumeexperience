@@ -1,4 +1,3 @@
-
 "use client";
 
 import * as React from "react";
@@ -26,6 +25,7 @@ export function HeroCarousel() {
                   src={perfume.imageUrl}
                   alt={perfume.name}
                   fill
+                  sizes="100vw"
                   className="object-cover brightness-[0.7]"
                   priority={index === 0}
                 />

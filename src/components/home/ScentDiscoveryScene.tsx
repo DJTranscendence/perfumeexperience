@@ -14,7 +14,7 @@ const SCENT_NOTES = [
   { label: "Sweet & Warm", url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FSweet%20%26%20Warm.png?alt=media&token=66372385-fb2b-49d2-a701-8cb1f0aa1a63" },
   { label: "Sweet", url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FSweet.png?alt=media&token=1a0039bd-06d8-45b8-8bfa-acbfd52889b6" },
   { label: "Warm", url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FWarm.png?alt=media&token=4c10fc6f-7e31-416c-8f30-782beb9ef182" },
-  { label: "Woody & Earthy", url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FWoody%20%26%20Earthy.png?alt=media&token=ac374cf6-69b8-4018-9cce-ae5d49358803" },
+  { label: "Woody & Earthy", url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FWoody%20%26%20Earthy.png?alt=media&token=84b79ecf-108b-4d97-9745-9b7e5bcee0ef" },
 ];
 
 export function ScentDiscoveryScene() {
@@ -34,7 +34,7 @@ export function ScentDiscoveryScene() {
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0xf9f5ed);
-    // Atmospheric depth fog to melt tiles into distance
+    // Deep atmospheric fog to reinforce the "retreat into distance" effect
     scene.fog = new THREE.Fog(0xf9f5ed, 500, 1800);
 
     const camera = new THREE.PerspectiveCamera(
@@ -143,7 +143,7 @@ export function ScentDiscoveryScene() {
         });
         const textGeometry = new THREE.PlaneGeometry(tileWidth, tileWidth);
         const textMesh = new THREE.Mesh(textGeometry, textMaterial);
-        textMesh.position.z = 8; // Prevent flickering with stable Z-offset
+        textMesh.position.z = 8; // Stable Z-offset to prevent Z-fighting
         group.add(textMesh);
       }
 
@@ -218,12 +218,12 @@ export function ScentDiscoveryScene() {
         const i = group.userData.initialIndex;
         const angle = (i * spacing) + scrollOffset.current;
         
-        // Circular Arc Positioning (sin/cos track)
+        // Circular Arc Positioning (sin/cos track for "retreat into distance")
         group.position.x = Math.sin(angle) * radius;
         group.position.z = Math.cos(angle) * radius - radius;
         group.rotation.y = -angle;
 
-        // Depth-based scaling and opacity
+        // Depth-based scaling and opacity for the "melting" effect
         const distFromCenter = Math.abs(group.position.z);
         const depth = Math.max(0, 1 - distFromCenter / 2000);
         group.scale.setScalar(0.5 + depth * 0.7);
