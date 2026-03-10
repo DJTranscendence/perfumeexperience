@@ -34,8 +34,8 @@ export function ScentDiscoveryScene() {
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0xf9f5ed);
-    // Deep atmospheric fog to reinforce the "retreat into distance" effect
-    scene.fog = new THREE.Fog(0xf9f5ed, 500, 1800);
+    // Depth fog for sensory atmosphere
+    scene.fog = new THREE.Fog(0xf9f5ed, 400, 1800);
 
     const camera = new THREE.PerspectiveCamera(
       50,
@@ -130,7 +130,7 @@ export function ScentDiscoveryScene() {
       const bgMesh = new THREE.Mesh(bgGeometry, bgMaterial);
       group.add(bgMesh);
 
-      // Label Layer (High Contrast Horizontal)
+      // Label Layer (Horizontal High Contrast)
       const textTexture = createTextTexture(note.label);
       if (textTexture) {
         const textMaterial = new THREE.MeshBasicMaterial({
@@ -143,7 +143,7 @@ export function ScentDiscoveryScene() {
         });
         const textGeometry = new THREE.PlaneGeometry(tileWidth, tileWidth);
         const textMesh = new THREE.Mesh(textGeometry, textMaterial);
-        textMesh.position.z = 8; // Stable Z-offset to prevent Z-fighting
+        textMesh.position.z = 8;
         group.add(textMesh);
       }
 
@@ -203,13 +203,13 @@ export function ScentDiscoveryScene() {
     const animate = () => {
       requestRef.current = requestAnimationFrame(animate);
 
-      // Energetic auto-drift
+      // Auto-drift for energetic sensory feel
       if (!isDragging.current) {
         targetScrollOffset.current -= 0.0045; 
       }
       scrollOffset.current = THREE.MathUtils.lerp(scrollOffset.current, targetScrollOffset.current, 0.08);
 
-      // Mouse Parallax drift
+      // Mouse Parallax
       camera.position.x += (mouse.current.x * 120 - camera.position.x) * 0.02;
       camera.position.y += (mouse.current.y * 60 - camera.position.y) * 0.02;
       camera.lookAt(0, 0, 0);
@@ -218,12 +218,12 @@ export function ScentDiscoveryScene() {
         const i = group.userData.initialIndex;
         const angle = (i * spacing) + scrollOffset.current;
         
-        // Circular Arc Positioning (sin/cos track for "retreat into distance")
+        // Circular Arc Track
         group.position.x = Math.sin(angle) * radius;
         group.position.z = Math.cos(angle) * radius - radius;
         group.rotation.y = -angle;
 
-        // Depth-based scaling and opacity for the "melting" effect
+        // Depth-based scaling and fade (Apple luxury style)
         const distFromCenter = Math.abs(group.position.z);
         const depth = Math.max(0, 1 - distFromCenter / 2000);
         group.scale.setScalar(0.5 + depth * 0.7);

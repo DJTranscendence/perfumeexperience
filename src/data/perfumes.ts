@@ -75,7 +75,7 @@ export const perfumes: Perfume[] = [
     heartNotes: ["Cedarwood", "Vetiver"],
     baseNotes: ["Patchouli", "Amber", "Oakmoss"],
     imageUrl:
-      "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FWoody%20%26%20Earthy.png?alt=media&token=ac374cf6-69b8-4018-9cce-ae5d49358803",
+      "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FWoody%20%26%20Earthy.png?alt=media&token=84b79ecf-108b-4d97-9745-9b7e5bcee0ef",
     price: "$78.00",
   },
   {

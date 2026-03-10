@@ -12,7 +12,7 @@ export function PerfumeCard({ perfume }: PerfumeCardProps) {
   return (
     <div className="group w-full max-w-[280px] mx-auto">
       <Link href={`/perfumes/${perfume.id}`}>
-        {/* IMAGE CONTAINER - Fixed Next.js layout box with relative positioning and defined aspect ratio */}
+        {/* IMAGE CONTAINER - Fixed layout box with explicit relative positioning to resolve Next.js violations */}
         <div className="relative w-full h-[360px] rounded-2xl overflow-hidden bg-neutral-200 shadow-sm border border-primary/5">
           <Image
             src={perfume.imageUrl}
@@ -22,7 +22,7 @@ export function PerfumeCard({ perfume }: PerfumeCardProps) {
             className="object-cover transition-transform duration-700 group-hover:scale-110"
             priority
           />
-          {/* Subtle luxury overlay */}
+          {/* Luxury overlay */}
           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500"></div>
         </div>
 
