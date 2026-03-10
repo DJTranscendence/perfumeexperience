@@ -13,6 +13,8 @@ export interface Perfume {
   price: string;
 }
 
+const STORAGE_DOMAIN = "studio-7371164780-d8b87.firebasestorage.app";
+
 export const perfumes: Perfume[] = [
   {
     id: "m-001",
@@ -27,7 +29,7 @@ export const perfumes: Perfume[] = [
     heartNotes: ["Olibanum", "Frankincense", "Cinnamon"],
     baseNotes: ["Myrrh", "Patchouli", "Sandalwood"],
     imageUrl:
-      "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FResinous.png?alt=media&token=fe89046d-e26c-4c28-84e2-28ebb7c9b4ac",
+      `https://firebasestorage.googleapis.com/v0/b/${STORAGE_DOMAIN}/o/Notes%2FResinous.png?alt=media&token=fe89046d-e26c-4c28-84e2-28ebb7c9b4ac`,
     price: "$85.00",
   },
   {
@@ -43,7 +45,7 @@ export const perfumes: Perfume[] = [
     heartNotes: ["Rosemary", "Sage"],
     baseNotes: ["Pine", "Cedarwood"],
     imageUrl:
-      "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FFresh%20%26%20Herbal.png?alt=media&token=feea45c5-dd26-4f9c-8a1d-2dd302593363",
+      `https://firebasestorage.googleapis.com/v0/b/${STORAGE_DOMAIN}/o/Notes%2FFresh%20%26%20Herbal.png?alt=media&token=feea45c5-dd26-4f9c-8a1d-2dd302593363`,
     price: "$72.00",
   },
   {
@@ -59,7 +61,7 @@ export const perfumes: Perfume[] = [
     heartNotes: ["Jasmine Sambac", "Tuberose"],
     baseNotes: ["Vanilla", "Musk"],
     imageUrl:
-      "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FFloral.png?alt=media&token=baa5f1cd-ecef-48b1-a725-ed886b6a92fc",
+      `https://firebasestorage.googleapis.com/v0/b/${STORAGE_DOMAIN}/o/Notes%2FFloral.png?alt=media&token=baa5f1cd-ecef-48b1-a725-ed886b6a92fc`,
     price: "$95.00",
   },
   {
@@ -75,7 +77,7 @@ export const perfumes: Perfume[] = [
     heartNotes: ["Cedarwood", "Vetiver"],
     baseNotes: ["Patchouli", "Amber", "Oakmoss"],
     imageUrl:
-      "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FWoody%20%26%20Earthy.png?alt=media&token=84b79ecf-108b-4d97-9745-9b7e5bcee0ef",
+      `https://firebasestorage.googleapis.com/v0/b/${STORAGE_DOMAIN}/o/Notes%2FWoody%20%26%20Earthy.png?alt=media&token=84b79ecf-108b-4d97-9745-9b7e5bcee0ef`,
     price: "$78.00",
   },
   {
@@ -91,7 +93,7 @@ export const perfumes: Perfume[] = [
     heartNotes: ["Orange Blossom", "Rose"],
     baseNotes: ["Honey", "White Musk"],
     imageUrl:
-      "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FCitrus%20%26%20Fresh.png?alt=media&token=22127941-ea73-4669-aa21-63f5067918e4",
+      `https://firebasestorage.googleapis.com/v0/b/${STORAGE_DOMAIN}/o/Notes%2FCitrus%20%26%20Fresh.png?alt=media&token=22127941-ea73-4669-aa21-63f5067918e4`,
     price: "$80.00",
   },
 ];
