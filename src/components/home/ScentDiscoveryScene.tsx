@@ -4,48 +4,46 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { useRouter } from "next/navigation";
 
-const STORAGE_DOMAIN = "studio-7371164780-d8b87.firebasestorage.app";
-
 const NOTES = [
   {
     label: "100% Natural",
-    url: `https://firebasestorage.googleapis.com/v0/b/${STORAGE_DOMAIN}/o/Notes%2F100%25%20Natural.png?alt=media&token=3f92bafb-c684-4f3d-b1df-34537c4d514c`
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2F100%25%20Natural.png?alt=media&token=3f92bafb-c684-4f3d-b1df-34537c4d514c"
   },
   {
     label: "Citrus & Fresh",
-    url: `https://firebasestorage.googleapis.com/v0/b/${STORAGE_DOMAIN}/o/Notes%2FCitrus%20%26%20Fresh.png?alt=media&token=22127941-ea73-4669-aa21-63f5067918e4`
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FCitrus%20%26%20Fresh.png?alt=media&token=22127941-ea73-4669-aa21-63f5067918e4"
   },
   {
     label: "Floral",
-    url: `https://firebasestorage.googleapis.com/v0/b/${STORAGE_DOMAIN}/o/Notes%2FFloral.png?alt=media&token=baa5f1cd-ecef-48b1-a725-ed886b6a92fc`
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FFloral.png?alt=media&token=baa5f1cd-ecef-48b1-a725-ed886b6a92fc"
   },
   {
     label: "Fresh & Herbal",
-    url: `https://firebasestorage.googleapis.com/v0/b/${STORAGE_DOMAIN}/o/Notes%2FFresh%20%26%20Herbal.png?alt=media&token=feea45c5-dd26-4f9c-8a1d-2dd302593363`
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FFresh%20%26%20Herbal.png?alt=media&token=feea45c5-dd26-4f9c-8a1d-2dd302593363"
   },
   {
     label: "Fruity",
-    url: `https://firebasestorage.googleapis.com/v0/b/${STORAGE_DOMAIN}/o/Notes%2FFruity.png?alt=media&token=7575f2e9-14bc-4e00-aaaa-35ed159f7ba6`
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FFruity.png?alt=media&token=7575f2e9-14bc-4e00-aaaa-35ed159f7ba6"
   },
   {
     label: "Resinous",
-    url: `https://firebasestorage.googleapis.com/v0/b/${STORAGE_DOMAIN}/o/Notes%2FResinous.png?alt=media&token=fe89046d-e26c-4c28-84e2-28ebb7c9b4ac`
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FResinous.png?alt=media&token=fe89046d-e26c-4c28-84e2-28ebb7c9b4ac"
   },
   {
     label: "Sweet & Warm",
-    url: `https://firebasestorage.googleapis.com/v0/b/${STORAGE_DOMAIN}/o/Notes%2FSweet%20%26%20Warm.png?alt=media&token=66372385-fb2b-49d2-a701-8cb1f0aa1a63`
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FSweet%20%26%20Warm.png?alt=media&token=66372385-fb2b-49d2-a701-8cb1f0aa1a63"
   },
   {
     label: "Sweet",
-    url: `https://firebasestorage.googleapis.com/v0/b/${STORAGE_DOMAIN}/o/Notes%2FSweet.png?alt=media&token=1a0039bd-06d8-45b8-8bfa-acbfd52889b6`
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FSweet.png?alt=media&token=1a0039bd-06d8-45b8-8bfa-acbfd52889b6"
   },
   {
     label: "Warm",
-    url: `https://firebasestorage.googleapis.com/v0/b/${STORAGE_DOMAIN}/o/Notes%2FWarm.png?alt=media&token=4c10fc6f-7e31-416c-8f30-782beb9ef182`
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FWarm.png?alt=media&token=4c10fc6f-7e31-416c-8f30-782beb9ef182"
   },
   {
     label: "Woody & Earthy",
-    url: `https://firebasestorage.googleapis.com/v0/b/${STORAGE_DOMAIN}/o/Notes%2FWoody%20%26%20Earthy.png?alt=media&token=84b79ecf-108b-4d97-9745-9b7e5bcee0ef`
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FWoody%20%26%20Earthy.png?alt=media&token=84b79ecf-108b-4d97-9745-9b7e5bcee0ef"
   }
 ];
 

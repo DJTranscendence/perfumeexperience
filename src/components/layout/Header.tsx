@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -25,6 +24,7 @@ export function Header() {
             Maroma
           </Link>
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium tracking-widest uppercase">
+            <Link href="/" className="hover:text-primary transition-colors">Home</Link>
             <Link href="/perfumes" className="hover:text-primary transition-colors">Discovery</Link>
             <Link href="/profile" className="hover:text-primary transition-colors">Your DNA</Link>
             <Link href="/recommendations" className="hover:text-primary transition-colors">Recommendations</Link>
@@ -56,6 +56,7 @@ export function Header() {
       
       {isMenuOpen && (
         <div className="md:hidden absolute top-20 left-0 w-full bg-background border-b p-4 flex flex-col gap-4 text-center uppercase tracking-widest text-sm font-medium">
+          <Link href="/" onClick={() => setIsMenuOpen(false)}>Home</Link>
           <Link href="/perfumes" onClick={() => setIsMenuOpen(false)}>Discovery</Link>
           <Link href="/profile" onClick={() => setIsMenuOpen(false)}>Your DNA</Link>
           <Link href="/recommendations" onClick={() => setIsMenuOpen(false)}>Recommendations</Link>
