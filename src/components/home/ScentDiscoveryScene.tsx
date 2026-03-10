@@ -1,260 +1,252 @@
+
 "use client";
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { useRouter } from "next/navigation";
 
+const STORAGE_DOMAIN = "studio-7371164780-d8b87.firebasestorage.app";
+
 const NOTES = [
-{
-label:"100% Natural",
-url:"https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.appspot.com/o/Notes%2F100%25%20Natural.png?alt=media&token=3f92bafb-c684-4f3d-b1df-34537c4d514c"
-},
-{
-label:"Citrus & Fresh",
-url:"https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.appspot.com/o/Notes%2FCitrus%20%26%20Fresh.png?alt=media&token=22127941-ea73-4669-aa21-63f5067918e4"
-},
-{
-label:"Floral",
-url:"https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.appspot.com/o/Notes%2FFloral.png?alt=media&token=baa5f1cd-ecef-48b1-a725-ed886b6a92fc"
-},
-{
-label:"Fresh & Herbal",
-url:"https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.appspot.com/o/Notes%2FFresh%20%26%20Herbal.png?alt=media&token=feea45c5-dd26-4f9c-8a1d-2dd302593363"
-},
-{
-label:"Fruity",
-url:"https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.appspot.com/o/Notes%2FFruity.png?alt=media&token=7575f2e9-14bc-4e00-aaaa-35ed159f7ba6"
-},
-{
-label:"Resinous",
-url:"https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.appspot.com/o/Notes%2FResinous.png?alt=media&token=fe89046d-e26c-4c28-84e2-28ebb7c9b4ac"
-},
-{
-label:"Sweet & Warm",
-url:"https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.appspot.com/o/Notes%2FSweet%20%26%20Warm.png?alt=media&token=66372385-fb2b-49d2-a701-8cb1f0aa1a63"
-},
-{
-label:"Sweet",
-url:"https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.appspot.com/o/Notes%2FSweet.png?alt=media&token=1a0039bd-06d8-45b8-8bfa-acbfd52889b6"
-},
-{
-label:"Warm",
-url:"https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.appspot.com/o/Notes%2FWarm.png?alt=media&token=4c10fc6f-7e31-416c-8f30-782beb9ef182"
-},
-{
-label:"Woody & Earthy",
-url:"https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.appspot.com/o/Notes%2FWoody%20%26%20Earthy.png?alt=media&token=84b79ecf-108b-4d97-9745-9b7e5bcee0ef"
-}
+  {
+    label: "100% Natural",
+    url: `https://firebasestorage.googleapis.com/v0/b/${STORAGE_DOMAIN}/o/Notes%2F100%25%20Natural.png?alt=media&token=3f92bafb-c684-4f3d-b1df-34537c4d514c`
+  },
+  {
+    label: "Citrus & Fresh",
+    url: `https://firebasestorage.googleapis.com/v0/b/${STORAGE_DOMAIN}/o/Notes%2FCitrus%20%26%20Fresh.png?alt=media&token=22127941-ea73-4669-aa21-63f5067918e4`
+  },
+  {
+    label: "Floral",
+    url: `https://firebasestorage.googleapis.com/v0/b/${STORAGE_DOMAIN}/o/Notes%2FFloral.png?alt=media&token=baa5f1cd-ecef-48b1-a725-ed886b6a92fc`
+  },
+  {
+    label: "Fresh & Herbal",
+    url: `https://firebasestorage.googleapis.com/v0/b/${STORAGE_DOMAIN}/o/Notes%2FFresh%20%26%20Herbal.png?alt=media&token=feea45c5-dd26-4f9c-8a1d-2dd302593363`
+  },
+  {
+    label: "Fruity",
+    url: `https://firebasestorage.googleapis.com/v0/b/${STORAGE_DOMAIN}/o/Notes%2FFruity.png?alt=media&token=7575f2e9-14bc-4e00-aaaa-35ed159f7ba6`
+  },
+  {
+    label: "Resinous",
+    url: `https://firebasestorage.googleapis.com/v0/b/${STORAGE_DOMAIN}/o/Notes%2FResinous.png?alt=media&token=fe89046d-e26c-4c28-84e2-28ebb7c9b4ac`
+  },
+  {
+    label: "Sweet & Warm",
+    url: `https://firebasestorage.googleapis.com/v0/b/${STORAGE_DOMAIN}/o/Notes%2FSweet%20%26%20Warm.png?alt=media&token=66372385-fb2b-49d2-a701-8cb1f0aa1a63`
+  },
+  {
+    label: "Sweet",
+    url: `https://firebasestorage.googleapis.com/v0/b/${STORAGE_DOMAIN}/o/Notes%2FSweet.png?alt=media&token=1a0039bd-06d8-45b8-8bfa-acbfd52889b6`
+  },
+  {
+    label: "Warm",
+    url: `https://firebasestorage.googleapis.com/v0/b/${STORAGE_DOMAIN}/o/Notes%2FWarm.png?alt=media&token=4c10fc6f-7e31-416c-8f30-782beb9ef182`
+  },
+  {
+    label: "Woody & Earthy",
+    url: `https://firebasestorage.googleapis.com/v0/b/${STORAGE_DOMAIN}/o/Notes%2FWoody%20%26%20Earthy.png?alt=media&token=84b79ecf-108b-4d97-9745-9b7e5bcee0ef`
+  }
 ];
 
-export function ScentDiscoveryScene(){
-
-const container = useRef<HTMLDivElement>(null)
-const router = useRouter()
-
-useEffect(()=>{
-
-if(!container.current) return
-
-const scene = new THREE.Scene()
-scene.background = new THREE.Color(0xf9f5ed)
-scene.fog = new THREE.Fog(0xf9f5ed,400,2000)
-
-const camera = new THREE.PerspectiveCamera(
-50,
-container.current.clientWidth/container.current.clientHeight,
-0.1,
-5000
-)
-
-camera.position.z = 900
-
-const renderer = new THREE.WebGLRenderer({antialias:true})
-renderer.setPixelRatio(Math.min(window.devicePixelRatio,2))
-renderer.setSize(container.current.clientWidth,container.current.clientHeight)
-renderer.outputColorSpace = THREE.SRGBColorSpace
-
-container.current.appendChild(renderer.domElement)
-
-scene.add(new THREE.AmbientLight(0xffffff,.9))
-
-const light = new THREE.DirectionalLight(0xffffff,1.2)
-light.position.set(2,3,4)
-scene.add(light)
-
-const loader = new THREE.TextureLoader()
-loader.setCrossOrigin("anonymous")
-
-const tiles:THREE.Group[]=[]
-
-const radius = 950
-const spacing = .55
-const tileW = 350
-const tileH = 700
-
-const shape = new THREE.Shape()
-
-const r=40
-const x=-tileW/2
-const y=-tileH/2
-
-shape.moveTo(x,y+r)
-shape.lineTo(x,y+tileH-r)
-shape.quadraticCurveTo(x,y+tileH,x+r,y+tileH)
-shape.lineTo(x+tileW-r,y+tileH)
-shape.quadraticCurveTo(x+tileW,y+tileH,x+tileW,y+tileH-r)
-shape.lineTo(x+tileW,y+r)
-shape.quadraticCurveTo(x+tileW,y,x+tileW-r,y)
-shape.lineTo(x+r,y)
-shape.quadraticCurveTo(x,y,x,y+r)
-
-const geo = new THREE.ShapeGeometry(shape)
-
-NOTES.forEach((note,i)=>{
-
-const group = new THREE.Group()
-group.userData.note = note.label
-group.userData.index = i
-
-const tex = loader.load(note.url)
-tex.colorSpace = THREE.SRGBColorSpace
-
-const mat = new THREE.MeshStandardMaterial({
-map:tex,
-roughness:.75,
-metalness:.05,
-transparent:true
-})
-
-const mesh = new THREE.Mesh(geo,mat)
-group.add(mesh)
-
-scene.add(group)
-tiles.push(group)
-
-})
-
-const mouse = new THREE.Vector2()
-const ray = new THREE.Raycaster()
-
-let scroll=0
-let velocity=0
-let dragging=false
-let lastX=0
-
-container.current.addEventListener("pointerdown",e=>{
-dragging=true
-lastX=e.clientX
-})
-
-window.addEventListener("pointerup",()=>{
-dragging=false
-})
-
-window.addEventListener("pointermove",e=>{
-
-if(dragging){
-const dx=e.clientX-lastX
-velocity+=dx*.0008
-lastX=e.clientX
-}
-
-if(!container.current) return
-const rect = container.current.getBoundingClientRect()
-
-mouse.x=((e.clientX-rect.left)/rect.width)*2-1
-mouse.y=-((e.clientY-rect.top)/rect.height)*2+1
-
-})
-
-container.current.addEventListener("wheel",e=>{
-velocity+=-e.deltaY*.0002
-})
-
-container.current.addEventListener("click",()=>{
-
-ray.setFromCamera(mouse,camera)
-
-const hits = ray.intersectObjects(scene.children,true)
-
-if(hits.length){
-
-let obj:any = hits[0].object
-
-while(obj.parent && !(obj instanceof THREE.Group))
-obj=obj.parent
-
-if(obj instanceof THREE.Group)
-router.push(`/perfumes?search=${encodeURIComponent(obj.userData.note)}`)
-
-}
-
-})
-
-function animate(){
-
-requestAnimationFrame(animate)
-
-velocity*=.92
-scroll+=velocity
-scroll-=.003
-
-tiles.forEach(t=>{
-
-const i=t.userData.index
-const angle=i*spacing+scroll
-
-t.position.x=Math.sin(angle)*radius
-t.position.z=Math.cos(angle)*radius-radius
-t.rotation.y=-angle
-
-const depth=Math.max(0,1-Math.abs(t.position.z)/2000)
-const scale=.5+depth*.7
-
-t.scale.setScalar(scale)
-
-t.traverse(o=>{
-if(o instanceof THREE.Mesh){
-const m=o.material as THREE.MeshStandardMaterial
-m.opacity=Math.max(.15,depth)
-}
-})
-
-})
-
-camera.lookAt(0,0,0)
-
-renderer.render(scene,camera)
-
-}
-
-animate()
-
-function resize(){
-
-if(!container.current) return
-
-camera.aspect=container.current.clientWidth/container.current.clientHeight
-camera.updateProjectionMatrix()
-
-renderer.setSize(container.current.clientWidth,container.current.clientHeight)
-
-}
-
-window.addEventListener("resize",resize)
-
-return ()=>{
-
-window.removeEventListener("resize",resize)
-renderer.dispose()
-
-if(container.current?.contains(renderer.domElement))
-container.current.removeChild(renderer.domElement)
-
-}
-
-},[router])
-
-return <div ref={container} className="absolute inset-0 w-full h-full"/>
-
+export function ScentDiscoveryScene() {
+  const container = useRef<HTMLDivElement>(null);
+  const router = useRouter();
+  const requestRef = useRef<number>(null);
+
+  useEffect(() => {
+    if (!container.current) return;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xf9f5ed);
+    scene.fog = new THREE.Fog(0xf9f5ed, 400, 2000);
+
+    const camera = new THREE.PerspectiveCamera(
+      50,
+      container.current.clientWidth / container.current.clientHeight || 1,
+      0.1,
+      5000
+    );
+    camera.position.z = 900;
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(container.current.clientWidth, container.current.clientHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    container.current.appendChild(renderer.domElement);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+    const light = new THREE.DirectionalLight(0xffffff, 1.2);
+    light.position.set(2, 3, 4);
+    scene.add(light);
+
+    const loader = new THREE.TextureLoader();
+    loader.setCrossOrigin("anonymous");
+
+    const tiles: THREE.Group[] = [];
+    const radius = 950;
+    const spacing = 0.55;
+    const tileW = 350;
+    const tileH = 700;
+
+    const shape = new THREE.Shape();
+    const r = 40;
+    const x = -tileW / 2;
+    const y = -tileH / 2;
+    shape.moveTo(x, y + r);
+    shape.lineTo(x, y + tileH - r);
+    shape.quadraticCurveTo(x, y + tileH, x + r, y + tileH);
+    shape.lineTo(x + tileW - r, y + tileH);
+    shape.quadraticCurveTo(x + tileW, y + tileH, x + tileW, y + tileH - r);
+    shape.lineTo(x + tileW, y + r);
+    shape.quadraticCurveTo(x + tileW, y, x + tileW - r, y);
+    shape.lineTo(x + r, y);
+    shape.quadraticCurveTo(x, y, x, y + r);
+
+    const geo = new THREE.ShapeGeometry(shape);
+
+    NOTES.forEach((note, i) => {
+      const group = new THREE.Group();
+      group.userData.note = note.label;
+      group.userData.index = i;
+
+      const tex = loader.load(note.url);
+      tex.colorSpace = THREE.SRGBColorSpace;
+
+      const mat = new THREE.MeshStandardMaterial({
+        map: tex,
+        roughness: 0.75,
+        metalness: 0.05,
+        transparent: true
+      });
+
+      const mesh = new THREE.Mesh(geo, mat);
+      group.add(mesh);
+      scene.add(group);
+      tiles.push(group);
+    });
+
+    const mouse = new THREE.Vector2();
+    const ray = new THREE.Raycaster();
+
+    let scroll = 0;
+    let velocity = 0;
+    let dragging = false;
+    let lastX = 0;
+
+    const handlePointerDown = (e: PointerEvent) => {
+      dragging = true;
+      lastX = e.clientX;
+    };
+
+    const handlePointerUp = () => {
+      dragging = false;
+    };
+
+    const handlePointerMove = (e: PointerEvent) => {
+      if (dragging) {
+        const dx = e.clientX - lastX;
+        velocity += dx * 0.0008;
+        lastX = e.clientX;
+      }
+      if (!container.current) return;
+      const rect = container.current.getBoundingClientRect();
+      mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    };
+
+    const handleWheel = (e: WheelEvent) => {
+      velocity += -e.deltaY * 0.0002;
+    };
+
+    const handleClick = () => {
+      ray.setFromCamera(mouse, camera);
+      const hits = ray.intersectObjects(scene.children, true);
+      if (hits.length) {
+        let obj: any = hits[0].object;
+        while (obj.parent && !(obj instanceof THREE.Group)) obj = obj.parent;
+        if (obj instanceof THREE.Group) {
+          router.push(`/perfumes?search=${encodeURIComponent(obj.userData.note)}`);
+        }
+      }
+    };
+
+    container.current.addEventListener("pointerdown", handlePointerDown);
+    window.addEventListener("pointerup", handlePointerUp);
+    window.addEventListener("pointermove", handlePointerMove);
+    container.current.addEventListener("wheel", handleWheel, { passive: true });
+    container.current.addEventListener("click", handleClick);
+
+    const animate = () => {
+      requestRef.current = requestAnimationFrame(animate);
+      velocity *= 0.92;
+      scroll += velocity;
+      scroll -= 0.003;
+
+      tiles.forEach((t) => {
+        const i = t.userData.index;
+        const angle = i * spacing + scroll;
+        t.position.x = Math.sin(angle) * radius;
+        t.position.z = Math.cos(angle) * radius - radius;
+        t.rotation.y = -angle;
+
+        const depth = Math.max(0, 1 - Math.abs(t.position.z) / 2000);
+        const scale = 0.5 + depth * 0.7;
+        t.scale.setScalar(scale);
+
+        t.traverse((o) => {
+          if (o instanceof THREE.Mesh) {
+            const m = o.material as THREE.MeshStandardMaterial;
+            m.opacity = Math.max(0.15, depth);
+          }
+        });
+      });
+
+      camera.lookAt(0, 0, 0);
+      renderer.render(scene, camera);
+    };
+
+    animate();
+
+    const handleResize = () => {
+      if (!container.current) return;
+      const width = container.current.clientWidth;
+      const height = container.current.clientHeight;
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      renderer.setSize(width, height);
+    };
+
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      if (requestRef.current) cancelAnimationFrame(requestRef.current);
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("pointerup", handlePointerUp);
+      window.removeEventListener("pointermove", handlePointerMove);
+      
+      if (container.current) {
+        container.current.removeEventListener("pointerdown", handlePointerDown);
+        container.current.removeEventListener("wheel", handleWheel);
+        container.current.removeEventListener("click", handleClick);
+        if (container.current.contains(renderer.domElement)) {
+          container.current.removeChild(renderer.domElement);
+        }
+      }
+      renderer.dispose();
+      geo.dispose();
+      tiles.forEach(t => {
+        t.traverse(o => {
+          if (o instanceof THREE.Mesh) {
+            o.geometry.dispose();
+            (o.material as THREE.Material).dispose();
+          }
+        });
+      });
+    };
+  }, [router]);
+
+  return <div ref={container} className="absolute inset-0 w-full h-full" />;
 }

@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -10,31 +11,31 @@ type PerfumeCardProps = {
 
 export function PerfumeCard({ perfume }: PerfumeCardProps) {
   return (
-    <div className="group w-full max-w-[280px] mx-auto">
-      <Link href={`/perfumes/${perfume.id}`}>
-        {/* IMAGE CONTAINER - Wrapped in relative div with defined layout box to resolve Next.js violations */}
-        <div className="relative w-full h-[360px] rounded-2xl overflow-hidden bg-neutral-100 shadow-sm border border-primary/5">
+    <div className="group w-full max-w-[280px] mx-auto animate-in fade-in duration-700">
+      <Link href={`/perfumes/${perfume.id}`} className="block">
+        {/* IMAGE CONTAINER - Explicit relative parent for next/image fill */}
+        <div className="relative w-full h-[360px] rounded-2xl overflow-hidden bg-neutral-100 shadow-sm border border-primary/5 transition-all duration-500 group-hover:shadow-xl group-hover:-translate-y-1">
           <Image
             src={perfume.imageUrl}
             alt={perfume.name}
             fill
             sizes="(max-width: 768px) 100vw, 280px"
-            className="object-cover transition-transform duration-700 group-hover:scale-110"
+            className="object-cover transition-transform duration-1000 group-hover:scale-110"
             priority
           />
-          {/* Luxury overlay */}
+          {/* Luxury soft overlay */}
           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors duration-500"></div>
         </div>
 
         {/* TITLE SECTION */}
-        <div className="mt-4 text-center">
-          <span className="text-[10px] uppercase tracking-[0.2em] text-secondary font-bold mb-1 block">
-            {perfume.noteFamilies.slice(0, 1)}
+        <div className="mt-5 text-center">
+          <span className="text-[10px] uppercase tracking-[0.25em] text-secondary font-bold mb-1.5 block">
+            {perfume.noteFamilies[0]}
           </span>
-          <h3 className="text-sm font-headline tracking-widest text-neutral-800 group-hover:text-primary transition-colors uppercase">
+          <h3 className="text-sm font-headline tracking-widest text-neutral-800 group-hover:text-primary transition-colors uppercase font-bold">
             {perfume.name}
           </h3>
-          <p className="text-xs italic text-muted-foreground mt-1">
+          <p className="text-xs italic text-muted-foreground mt-1.5">
             {perfume.price}
           </p>
         </div>
