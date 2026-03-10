@@ -1,269 +1,232 @@
-'use client';
+"use client";
 
-import React, { useRef, useEffect } from 'react';
-import * as THREE from 'three';
-import { useRouter } from 'next/navigation';
+import { useEffect, useRef } from "react";
+import * as THREE from "three";
+import { useRouter } from "next/navigation";
 
-const SCENT_NOTES = [
-  { label: "100% Natural", url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2F100%25%20Natural.png?alt=media&token=3f92bafb-c684-4f3d-b1df-34537c4d514c" },
-  { label: "Citrus & Fresh", url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FCitrus%20%26%20Fresh.png?alt=media&token=22127941-ea73-4669-aa21-63f5067918e4" },
-  { label: "Floral", url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FFloral.png?alt=media&token=baa5f1cd-ecef-48b1-a725-ed886b6a92fc" },
-  { label: "Fresh & Herbal", url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FFresh%20%26%20Herbal.png?alt=media&token=feea45c5-dd26-4f9c-8a1d-2dd302593363" },
-  { label: "Fruity", url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FFruity.png?alt=media&token=7575f2e9-14bc-4e00-aaaa-35ed159f7ba6" },
-  { label: "Resinous", url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FResinous.png?alt=media&token=fe89046d-e26c-4c28-84e2-28ebb7c9b4ac" },
-  { label: "Sweet & Warm", url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FSweet%20%26%20Warm.png?alt=media&token=66372385-fb2b-49d2-a701-8cb1f0aa1a63" },
-  { label: "Sweet", url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FSweet.png?alt=media&token=1a0039bd-06d8-45b8-8bfa-acbfd52889b6" },
-  { label: "Warm", url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FWarm.png?alt=media&token=4c10fc6f-7e31-416c-8f30-782beb9ef182" },
-  { label: "Woody & Earthy", url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FWoody%20%26%20Earthy.png?alt=media&token=84b79ecf-108b-4d97-9745-9b7e5bcee0ef" },
+const NOTES = [
+  { 
+    label: "100% Natural", 
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2F100%25%20Natural.png?alt=media&token=3f92bafb-c684-4f3d-b1df-34537c4d514c" 
+  },
+  { 
+    label: "Citrus & Fresh", 
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FCitrus%20%26%20Fresh.png?alt=media&token=22127941-ea73-4669-aa21-63f5067918e4" 
+  },
+  { 
+    label: "Floral", 
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FFloral.png?alt=media&token=baa5f1cd-ecef-48b1-a725-ed886b6a92fc" 
+  },
+  { 
+    label: "Fresh & Herbal", 
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FFresh%20%26%20Herbal.png?alt=media&token=feea45c5-dd26-4f9c-8a1d-2dd302593363" 
+  },
+  { 
+    label: "Fruity", 
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FFruity.png?alt=media&token=7575f2e9-14bc-4e00-aaaa-35ed159f7ba6" 
+  },
+  { 
+    label: "Resinous", 
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FResinous.png?alt=media&token=fe89046d-e26c-4c28-84e2-28ebb7c9b4ac" 
+  },
+  { 
+    label: "Sweet & Warm", 
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FSweet%20%26%20Warm.png?alt=media&token=66372385-fb2b-49d2-a701-8cb1f0aa1a63" 
+  },
+  { 
+    label: "Sweet", 
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FSweet.png?alt=media&token=1a0039bd-06d8-45b8-8bfa-acbfd52889b6" 
+  },
+  { 
+    label: "Warm", 
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FWarm.png?alt=media&token=4c10fc6f-7e31-416c-8f30-782beb9ef182" 
+  },
+  { 
+    label: "Woody & Earthy", 
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FWoody%20%26%20Earthy.png?alt=media&token=84b79ecf-108b-4d97-9745-9b7e5bcee0ef" 
+  },
 ];
 
 export function ScentDiscoveryScene() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const requestRef = useRef<number>(null);
-  const mouse = useRef(new THREE.Vector2());
-  const raycaster = useRef(new THREE.Raycaster());
+  const container = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
-  const scrollOffset = useRef(0);
-  const targetScrollOffset = useRef(0);
-  const isDragging = useRef(false);
-  const lastPointerX = useRef(0);
-
   useEffect(() => {
-    if (!containerRef.current) return;
+    if (!container.current) return;
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0xf9f5ed);
-    // Depth fog for sensory atmosphere
-    scene.fog = new THREE.Fog(0xf9f5ed, 400, 1800);
+    scene.fog = new THREE.Fog(0xf9f5ed, 400, 2000);
 
     const camera = new THREE.PerspectiveCamera(
       50,
-      containerRef.current.clientWidth / containerRef.current.clientHeight,
+      container.current.clientWidth / container.current.clientHeight,
       0.1,
       5000
     );
+
     camera.position.z = 900;
 
-    const renderer = new THREE.WebGLRenderer({ 
-      antialias: true, 
-      alpha: true,
-      powerPreference: "high-performance"
-    });
-    renderer.setSize(containerRef.current.clientWidth, containerRef.current.clientHeight);
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(container.current.clientWidth, container.current.clientHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.2;
-    containerRef.current.appendChild(renderer.domElement);
 
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
-    scene.add(ambientLight);
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.2);
-    keyLight.position.set(1, 2, 3);
-    scene.add(keyLight);
+    container.current.appendChild(renderer.domElement);
 
-    const textureLoader = new THREE.TextureLoader();
-    textureLoader.setCrossOrigin('anonymous');
+    scene.add(new THREE.AmbientLight(0xffffff, 0.9));
 
-    const tileGroups: THREE.Group[] = [];
+    const light = new THREE.DirectionalLight(0xffffff, 1.2);
+    light.position.set(2, 3, 4);
+    scene.add(light);
+
+    const loader = new THREE.TextureLoader();
+    loader.setCrossOrigin("anonymous");
+
+    const tiles: THREE.Group[] = [];
+
     const radius = 950;
-    const spacing = 0.55; 
-    const tileWidth = 350; 
-    const tileHeight = 700; // 2:1 vertical ratio
+    const spacing = 0.55;
+    const tileW = 350;
+    const tileH = 700;
 
-    const createRoundedRectShape = (width: number, height: number, radius: number) => {
-      const shape = new THREE.Shape();
-      const x = -width / 2;
-      const y = -height / 2;
-      shape.moveTo(x, y + radius);
-      shape.lineTo(x, y + height - radius);
-      shape.quadraticCurveTo(x, y + height, x + radius, y + height);
-      shape.lineTo(x + width - radius, y + height);
-      shape.quadraticCurveTo(x + width, y + height, x + width, y + height - radius);
-      shape.lineTo(x + width, y + radius);
-      shape.quadraticCurveTo(x + width, y, x + width - radius, y);
-      shape.lineTo(x + radius, y);
-      shape.quadraticCurveTo(x, y, x, y + radius);
-      return shape;
-    };
+    const shape = new THREE.Shape();
+    const r = 40;
+    const x = -tileW / 2;
+    const y = -tileH / 2;
 
-    const createTextTexture = (text: string) => {
-      const canvas = document.createElement('canvas');
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return null;
-      canvas.width = 1024;
-      canvas.height = 1024;
+    shape.moveTo(x, y + r);
+    shape.lineTo(x, y + tileH - r);
+    shape.quadraticCurveTo(x, y + tileH, x + r, y + tileH);
+    shape.lineTo(x + tileW - r, y + tileH);
+    shape.quadraticCurveTo(x + tileW, y + tileH, x + tileW, y + tileH - r);
+    shape.lineTo(x + tileW, y + r);
+    shape.quadraticCurveTo(x + tileW, y, x + tileW - r, y);
+    shape.lineTo(x + r, y);
+    shape.quadraticCurveTo(x, y, x, y + r);
 
-      ctx.save();
-      ctx.fillStyle = '#111111';
-      ctx.font = 'bold 54px "League Spartan", sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.letterSpacing = '10px';
-      ctx.fillText(text.toUpperCase(), canvas.width / 2, canvas.height / 2);
-      ctx.restore();
+    const geo = new THREE.ShapeGeometry(shape);
 
-      const texture = new THREE.CanvasTexture(canvas);
-      texture.colorSpace = THREE.SRGBColorSpace;
-      return texture;
-    };
-
-    const tileShape = createRoundedRectShape(tileWidth, tileHeight, 40);
-    const bgGeometry = new THREE.ShapeGeometry(tileShape);
-
-    SCENT_NOTES.forEach((note, i) => {
+    NOTES.forEach((note, i) => {
       const group = new THREE.Group();
-      group.userData = { note: note.label, initialIndex: i };
+      group.userData.note = note.label;
+      group.userData.index = i;
 
-      // Background Layer (Olfactory Graphic)
-      const texture = textureLoader.load(note.url);
-      texture.colorSpace = THREE.SRGBColorSpace;
-      
-      const bgMaterial = new THREE.MeshStandardMaterial({
-        map: texture,
-        transparent: true,
+      const tex = loader.load(note.url);
+      tex.colorSpace = THREE.SRGBColorSpace;
+
+      const mat = new THREE.MeshStandardMaterial({
+        map: tex,
         roughness: 0.75,
         metalness: 0.05,
-        side: THREE.DoubleSide,
+        transparent: true
       });
-      const bgMesh = new THREE.Mesh(bgGeometry, bgMaterial);
-      group.add(bgMesh);
 
-      // Label Layer (Horizontal High Contrast)
-      const textTexture = createTextTexture(note.label);
-      if (textTexture) {
-        const textMaterial = new THREE.MeshBasicMaterial({
-          map: textTexture,
-          transparent: true,
-          side: THREE.DoubleSide,
-          polygonOffset: true,
-          polygonOffsetFactor: -1,
-          polygonOffsetUnits: -1,
-        });
-        const textGeometry = new THREE.PlaneGeometry(tileWidth, tileWidth);
-        const textMesh = new THREE.Mesh(textGeometry, textMaterial);
-        textMesh.position.z = 8;
-        group.add(textMesh);
-      }
+      const mesh = new THREE.Mesh(geo, mat);
+      group.add(mesh);
 
       scene.add(group);
-      tileGroups.push(group);
+      tiles.push(group);
     });
 
-    const handlePointerDown = (event: PointerEvent) => {
-      isDragging.current = true;
-      lastPointerX.current = event.clientX;
-      if (containerRef.current) containerRef.current.style.cursor = 'grabbing';
-    };
+    const mouse = new THREE.Vector2();
+    const ray = new THREE.Raycaster();
 
-    const handlePointerMove = (event: PointerEvent) => {
-      if (!containerRef.current) return;
-      const rect = containerRef.current.getBoundingClientRect();
-      mouse.current.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-      mouse.current.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+    let scroll = 0;
+    let velocity = 0;
+    let dragging = false;
+    let lastX = 0;
 
-      if (isDragging.current) {
-        const deltaX = event.clientX - lastPointerX.current;
-        targetScrollOffset.current += deltaX * 0.005;
-        lastPointerX.current = event.clientX;
+    container.current.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      lastX = e.clientX;
+    });
+
+    window.addEventListener("pointerup", () => {
+      dragging = false;
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!container.current) return;
+      
+      if (dragging) {
+        const dx = e.clientX - lastX;
+        velocity += dx * 0.0008;
+        lastX = e.clientX;
       }
-    };
 
-    const handlePointerUp = () => {
-      isDragging.current = false;
-      if (containerRef.current) containerRef.current.style.cursor = 'default';
-    };
+      const rect = container.current.getBoundingClientRect();
+      mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    });
 
-    const handleWheel = (event: WheelEvent) => {
-      targetScrollOffset.current -= event.deltaY * 0.001;
-    };
+    container.current.addEventListener("wheel", (e) => {
+      velocity += -e.deltaY * 0.0002;
+    });
 
-    const handleClick = () => {
-      if (isDragging.current) return;
-      raycaster.current.setFromCamera(mouse.current, camera);
-      const intersects = raycaster.current.intersectObjects(scene.children, true);
-      if (intersects.length > 0) {
-        let obj = intersects[0].object;
-        while (obj.parent && !(obj instanceof THREE.Group)) {
-          obj = obj.parent;
-        }
-        if (obj instanceof THREE.Group && obj.userData.note) {
+    container.current.addEventListener("click", () => {
+      ray.setFromCamera(mouse, camera);
+      const hits = ray.intersectObjects(scene.children, true);
+
+      if (hits.length) {
+        let obj: any = hits[0].object;
+        while (obj.parent && !(obj instanceof THREE.Group)) obj = obj.parent;
+
+        if (obj instanceof THREE.Group)
           router.push(`/perfumes?search=${encodeURIComponent(obj.userData.note)}`);
-        }
       }
-    };
+    });
 
-    containerRef.current.addEventListener('pointerdown', handlePointerDown);
-    window.addEventListener('pointermove', handlePointerMove);
-    window.addEventListener('pointerup', handlePointerUp);
-    containerRef.current.addEventListener('wheel', handleWheel, { passive: true });
-    containerRef.current.addEventListener('click', handleClick);
+    function animate() {
+      requestAnimationFrame(animate);
 
-    const animate = () => {
-      requestRef.current = requestAnimationFrame(animate);
+      velocity *= 0.92;
+      scroll += velocity;
+      scroll -= 0.003;
 
-      // Auto-drift for energetic sensory feel
-      if (!isDragging.current) {
-        targetScrollOffset.current -= 0.0045; 
-      }
-      scrollOffset.current = THREE.MathUtils.lerp(scrollOffset.current, targetScrollOffset.current, 0.08);
+      tiles.forEach((t) => {
+        const i = t.userData.index;
+        const angle = i * spacing + scroll;
 
-      // Mouse Parallax
-      camera.position.x += (mouse.current.x * 120 - camera.position.x) * 0.02;
-      camera.position.y += (mouse.current.y * 60 - camera.position.y) * 0.02;
-      camera.lookAt(0, 0, 0);
+        t.position.x = Math.sin(angle) * radius;
+        t.position.z = Math.cos(angle) * radius - radius;
+        t.rotation.y = -angle;
 
-      tileGroups.forEach((group) => {
-        const i = group.userData.initialIndex;
-        const angle = (i * spacing) + scrollOffset.current;
-        
-        // Circular Arc Track
-        group.position.x = Math.sin(angle) * radius;
-        group.position.z = Math.cos(angle) * radius - radius;
-        group.rotation.y = -angle;
+        const depth = Math.max(0, 1 - Math.abs(t.position.z) / 2000);
+        const scale = 0.5 + depth * 0.7;
 
-        // Depth-based scaling and fade (Apple luxury style)
-        const distFromCenter = Math.abs(group.position.z);
-        const depth = Math.max(0, 1 - distFromCenter / 2000);
-        group.scale.setScalar(0.5 + depth * 0.7);
+        t.scale.setScalar(scale);
 
-        group.children.forEach(child => {
-          const mesh = child as THREE.Mesh;
-          if (mesh.material) {
-            const mat = mesh.material as THREE.Material;
-            mat.opacity = THREE.MathUtils.lerp(mat.opacity, depth, 0.05);
+        t.traverse((o) => {
+          if (o instanceof THREE.Mesh) {
+            const m = o.material as THREE.MeshStandardMaterial;
+            m.opacity = Math.max(0.15, depth);
           }
         });
       });
 
+      camera.lookAt(0, 0, 0);
       renderer.render(scene, camera);
-    };
+    }
 
     animate();
 
-    const handleResize = () => {
-      if (!containerRef.current) return;
-      camera.aspect = containerRef.current.clientWidth / containerRef.current.clientHeight;
+    function resize() {
+      if (!container.current) return;
+      camera.aspect = container.current.clientWidth / container.current.clientHeight;
       camera.updateProjectionMatrix();
-      renderer.setSize(containerRef.current.clientWidth, containerRef.current.clientHeight);
-    };
+      renderer.setSize(container.current.clientWidth, container.current.clientHeight);
+    }
 
-    window.addEventListener('resize', handleResize);
+    window.addEventListener("resize", resize);
 
     return () => {
-      window.removeEventListener('resize', handleResize);
-      window.removeEventListener('pointermove', handlePointerMove);
-      window.removeEventListener('pointerup', handlePointerUp);
-      if (requestRef.current) cancelAnimationFrame(requestRef.current);
-      if (containerRef.current) {
-        containerRef.current.removeChild(renderer.domElement);
-        containerRef.current.removeEventListener('pointerdown', handlePointerDown);
-        containerRef.current.removeEventListener('wheel', handleWheel);
-        containerRef.current.removeEventListener('click', handleClick);
-      }
+      window.removeEventListener("resize", resize);
+      renderer.dispose();
+      if (container.current?.contains(renderer.domElement))
+        container.current.removeChild(renderer.domElement);
     };
   }, [router]);
 
-  return <div ref={containerRef} className="absolute inset-0 z-10 w-full h-full touch-none" />;
+  return <div ref={container} className="absolute inset-0 w-full h-full" />;
 }
