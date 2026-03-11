@@ -154,7 +154,7 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
       ctx.fillStyle = bgColor;
       ctx.fill();
 
-      // Elegant, Upper-case, Luxury Typography (Unbolded and smaller as per user request)
+      // Elegant, Upper-case, Luxury Typography
       ctx.font = `400 48px League Spartan, sans-serif`;
       ctx.fillStyle = color;
       ctx.textAlign = 'center';
@@ -237,6 +237,7 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
         const ctaGeo = new THREE.PlaneGeometry(320, 80);
         const ctaMat = new THREE.MeshBasicMaterial({ map: ctaTex, transparent: true });
         const ctaMesh = new THREE.Mesh(ctaGeo, ctaMat);
+        ctaMesh.userData = { isButton: true }; // Tag for hit testing
         ctaMesh.position.y = 280;
         ctaMesh.position.z = 2;
         group.add(ctaMesh);
@@ -283,13 +284,18 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
       ray.setFromCamera(mouse, camera);
       const hits = ray.intersectObjects(scene.children, true);
       if (hits.length) {
-        let obj: any = hits[0].object;
-        while (obj.parent && !(obj instanceof THREE.Group)) obj = obj.parent;
-        if (obj instanceof THREE.Group) {
-          onSelectNote({
-            label: obj.userData.label,
-            description: obj.userData.description
-          });
+        const hitObject = hits[0].object;
+        
+        // ONLY trigger if the specific "Begin Discovery" button was clicked
+        if (hitObject.userData.isButton) {
+          let obj: any = hitObject;
+          while (obj.parent && !(obj instanceof THREE.Group)) obj = obj.parent;
+          if (obj instanceof THREE.Group) {
+            onSelectNote({
+              label: obj.userData.label,
+              description: obj.userData.description
+            });
+          }
         }
       }
     };
