@@ -26,7 +26,10 @@ export function Header() {
           </Link>
           
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium tracking-widest uppercase">
-            <Link href="/" className="hover:text-primary transition-colors">Home</Link>
+            <Link href="/" className="hover:text-primary transition-colors flex items-center gap-2">
+              <Home className="w-4 h-4" />
+              <span>Home</span>
+            </Link>
             <Link href="/perfumes" className="hover:text-primary transition-colors">Discovery</Link>
             <Link href="/profile" className="hover:text-primary transition-colors">Your DNA</Link>
             <Link href="/recommendations" className="hover:text-primary transition-colors">Recommendations</Link>

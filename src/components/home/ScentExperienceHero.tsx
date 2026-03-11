@@ -25,11 +25,12 @@ export function ScentExperienceHero() {
         {/* Three.js Background Engine */}
         <ScentDiscoveryScene />
 
-        {/* Central Perfume Bottle */}
+        {/* Central Perfume Bottle Container */}
         <div 
           className="relative z-30 transition-all duration-1000 animate-in zoom-in-95 fade-in duration-1000 pointer-events-none flex items-center justify-center"
           style={{ 
-            transform: 'translateY(110px)'
+            transform: 'translateY(110px)',
+            filter: 'drop-shadow(0 80px 160px rgba(0,0,0,0.25))'
           }}
         >
           {/* Subtle Ambient Glow */}
@@ -46,7 +47,6 @@ export function ScentExperienceHero() {
               style={{
                 WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 32%, rgba(0,0,0,0.7) 32%, rgba(0,0,0,0.7) 100%)',
                 maskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 32%, rgba(0,0,0,0.7) 32%, rgba(0,0,0,0.7) 100%)',
-                filter: 'drop-shadow(0 80px 160px rgba(0,0,0,0.25))'
               }}
               priority 
             />
