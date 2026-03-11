@@ -45,8 +45,9 @@ export function ScentExperienceHero() {
               sizes="(max-width: 768px) 320px, 462px"
               className="object-contain"
               style={{
-                WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 32%, rgba(0,0,0,0.7) 32%, rgba(0,0,0,0.7) 100%)',
-                maskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 32%, rgba(0,0,0,0.7) 32%, rgba(0,0,0,0.7) 100%)',
+                // Increased threshold to 38% to ensure the entire black cap is 100% opaque
+                WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 38%, rgba(0,0,0,0.7) 38%, rgba(0,0,0,0.7) 100%)',
+                maskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 38%, rgba(0,0,0,0.7) 38%, rgba(0,0,0,0.7) 100%)',
               }}
               priority 
             />

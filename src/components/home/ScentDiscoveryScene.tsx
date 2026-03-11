@@ -40,7 +40,7 @@ const NOTES = [
   },
   {
     label: "Warm",
-    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.appspot.com/o/Notes%2FWarm.png?alt=media&token=4c10fc6f-7e31-416c-8f30-782beb9ef182"
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FWarm.png?alt=media&token=4c10fc6f-7e31-416c-8f30-782beb9ef182"
   },
   {
     label: "Woody & Earthy",
@@ -75,8 +75,8 @@ export function ScentDiscoveryScene() {
 
     container.current.appendChild(renderer.domElement);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 1.2));
-    const light = new THREE.DirectionalLight(0xffffff, 1.5);
+    scene.add(new THREE.AmbientLight(0xffffff, 1.8));
+    const light = new THREE.DirectionalLight(0xffffff, 2.0);
     light.position.set(5, 5, 5);
     scene.add(light);
 
@@ -97,10 +97,10 @@ export function ScentDiscoveryScene() {
       ctx.textBaseline = 'middle';
       ctx.letterSpacing = '3px';
       
-      ctx.shadowColor = 'rgba(0,0,0,0.5)';
-      ctx.shadowBlur = 12;
-      ctx.shadowOffsetX = 2;
-      ctx.shadowOffsetY = 2;
+      ctx.shadowColor = 'rgba(0,0,0,0.8)';
+      ctx.shadowBlur = 15;
+      ctx.shadowOffsetX = 3;
+      ctx.shadowOffsetY = 3;
       
       ctx.fillText(text.toUpperCase(), canvas.width / 2, canvas.height / 2);
 
@@ -138,11 +138,11 @@ export function ScentDiscoveryScene() {
       ctx.fillStyle = bgColor;
       ctx.fill();
 
-      ctx.font = `700 42px League Spartan, sans-serif`;
+      ctx.font = `700 52px League Spartan, sans-serif`;
       ctx.fillStyle = color;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.letterSpacing = '5px';
+      ctx.letterSpacing = '6px';
       ctx.fillText(text.toUpperCase(), canvas.width / 2, canvas.height / 2);
 
       const tex = new THREE.CanvasTexture(canvas);
