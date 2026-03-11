@@ -58,104 +58,120 @@ export default function SignatureFragranceWorkshop() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F9F5ED]">
+    <div className="min-h-screen bg-background">
       <Header />
       
-      <main className="container mx-auto px-4 py-16 max-w-6xl">
-        <div className="text-center mb-16">
-          <span className="text-sm uppercase tracking-[0.4em] text-secondary/60 mb-2 block">Olfactory Workshop</span>
-          <h1 className="text-5xl md:text-7xl font-headline">Create Your Signature</h1>
-          <p className="mt-4 text-muted-foreground uppercase tracking-widest text-xs font-bold">A Guided Sensory Experience</p>
+      <main className="container mx-auto px-4 py-24 max-w-4xl">
+        <div className="text-center mb-20 animate-in fade-in slide-in-from-top-4 duration-700">
+          <h1 className="text-6xl md:text-8xl font-headline mb-4 tracking-tight">Create Your Signature</h1>
+          <p className="text-xs uppercase tracking-[0.5em] text-muted-foreground font-bold">A Guided Sensory Experience</p>
         </div>
 
-        {/* Progress Bar */}
-        <div className="flex justify-between items-center max-w-2xl mx-auto mb-16 relative">
-          <div className="absolute top-1/2 left-0 w-full h-[1px] bg-primary/20 -z-10"></div>
-          {STAGES.map((s, idx) => (
-            <div 
-              key={s.id}
-              className={cn(
-                "w-10 h-10 rounded-full flex items-center justify-center border transition-all duration-500",
-                idx <= currentStage ? "bg-primary border-primary text-white" : "bg-white border-primary/20 text-primary/30"
-              )}
-            >
-              <s.icon className="w-5 h-5" />
-            </div>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          {/* Instructions Column */}
-          <div className="animate-in fade-in slide-in-from-left-8 duration-700">
-            <span className="text-primary font-spartan text-xs uppercase tracking-[0.3em] font-bold mb-4 block">Stage 0{currentStage + 1}</span>
-            <h2 className="text-4xl md:text-5xl font-headline mb-2">{stage.title}</h2>
-            <h3 className="text-xl italic text-muted-foreground font-headline mb-8">{stage.subtitle}</h3>
+        {/* Progress Navigation */}
+        <div className="flex justify-center items-center gap-8 md:gap-16 mb-24 relative">
+          <div className="absolute top-1/2 left-1/4 right-1/4 h-[1px] bg-primary/20 -z-10"></div>
+          {STAGES.map((s, idx) => {
+            const Icon = s.icon;
+            const isActive = idx === currentStage;
+            const isCompleted = idx < currentStage;
             
-            <p className="text-lg leading-relaxed text-muted-foreground mb-10">
-              {stage.description}
-            </p>
-
-            <Card className="p-8 bg-white/40 border-primary/10 rounded-none mb-10">
-              <h4 className="text-xs uppercase tracking-widest font-bold text-secondary mb-4 flex items-center gap-2">
-                < FlaskConical className="w-4 h-4 text-primary" />
-                Workshop Instructions
-              </h4>
-              <p className="italic text-muted-foreground">
-                {stage.instructions}
-              </p>
-            </Card>
-
-            <div className="flex gap-4">
-              <Button 
-                variant="outline"
-                disabled={currentStage === 0}
-                onClick={() => setCurrentStage(prev => prev - 1)}
-                className="flex-1 h-14 rounded-full border-primary/20 hover:border-primary text-primary"
+            return (
+              <div 
+                key={s.id}
+                className="flex flex-col items-center gap-4 group cursor-pointer"
+                onClick={() => idx <= currentStage && setCurrentStage(idx)}
               >
-                <ChevronLeft className="w-4 h-4 mr-2" />
-                Previous
-              </Button>
-              <Button 
-                disabled={currentStage === STAGES.length - 1}
-                onClick={() => setCurrentStage(prev => prev + 1)}
-                className="flex-1 h-14 rounded-full bg-primary hover:bg-primary/90 text-secondary font-bold uppercase tracking-widest text-xs"
-              >
-                Next Stage
-                <ChevronRight className="w-4 h-4 ml-2" />
-              </Button>
-            </div>
+                <div 
+                  className={cn(
+                    "w-14 h-14 rounded-full flex items-center justify-center border-2 transition-all duration-500 shadow-sm",
+                    isActive ? "bg-primary border-primary text-white scale-110 shadow-lg" : 
+                    isCompleted ? "bg-secondary border-secondary text-white" : 
+                    "bg-white border-primary/10 text-primary/30"
+                  )}
+                >
+                  <Icon className="w-6 h-6" />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Stage Content */}
+        <div className="flex flex-col items-center text-center max-w-3xl mx-auto space-y-12">
+          <div className="animate-in fade-in slide-in-from-bottom-4 duration-700">
+            <span className="text-primary font-spartan text-xs uppercase tracking-[0.4em] font-bold mb-4 block">Stage 0{currentStage + 1}</span>
+            <h2 className="text-5xl md:text-7xl font-headline mb-2">{stage.title}</h2>
+            <h3 className="text-2xl italic text-muted-foreground font-headline">{stage.subtitle}</h3>
           </div>
 
-          {/* Selection Column */}
-          <div className="grid grid-cols-1 gap-4 animate-in fade-in slide-in-from-right-8 duration-700">
+          <p className="text-xl leading-relaxed text-muted-foreground max-w-2xl animate-in fade-in duration-1000 delay-200">
+            {stage.description}
+          </p>
+
+          <Card className="w-full p-10 bg-white/50 backdrop-blur-sm border-primary/10 rounded-none shadow-sm text-left relative overflow-hidden group animate-in zoom-in-95 duration-700">
+            <div className="absolute top-0 left-0 w-1 h-full bg-primary/40"></div>
+            <h4 className="text-[10px] uppercase tracking-[0.3em] font-bold text-primary mb-6 flex items-center gap-3">
+              <FlaskConical className="w-4 h-4" />
+              Workshop Instructions
+            </h4>
+            <p className="text-lg italic text-secondary leading-relaxed font-headline">
+              "{stage.instructions}"
+            </p>
+          </Card>
+
+          {/* Scent Selection Grid */}
+          <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-4 pt-8 animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-500">
             {stage.options.map((option) => (
               <button
                 key={option}
                 onClick={() => handleSelect(option)}
                 className={cn(
-                  "p-8 text-left border transition-all duration-300 group relative overflow-hidden",
+                  "p-8 text-center border transition-all duration-500 relative overflow-hidden group",
                   selections[stage.id] === option 
-                    ? "bg-secondary border-secondary text-white shadow-xl" 
-                    : "bg-white/50 border-primary/10 hover:border-primary text-foreground"
+                    ? "bg-secondary border-secondary text-white shadow-xl scale-[1.02]" 
+                    : "bg-white/40 border-primary/10 hover:border-primary/40 text-foreground"
                 )}
               >
-                <div className="relative z-10 flex justify-between items-center">
-                  <span className="font-headline text-2xl uppercase tracking-wider">{option}</span>
-                  {selections[stage.id] === option && <Sparkles className="w-5 h-5 text-primary" />}
+                <div className="relative z-10">
+                  <span className="font-headline text-2xl tracking-wider uppercase">{option}</span>
                 </div>
                 {selections[stage.id] === option && (
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full translate-x-16 -translate-y-16 blur-xl"></div>
+                  <Sparkles className="absolute top-4 right-4 w-4 h-4 text-primary animate-pulse" />
                 )}
               </button>
             ))}
           </div>
+
+          {/* Navigation Controls */}
+          <div className="flex flex-col sm:flex-row gap-6 w-full pt-16">
+            <Button 
+              variant="outline"
+              disabled={currentStage === 0}
+              onClick={() => setCurrentStage(prev => prev - 1)}
+              className="flex-1 h-16 rounded-none border-primary/20 hover:border-primary text-primary uppercase tracking-[0.3em] text-[10px] font-bold"
+            >
+              <ChevronLeft className="w-4 h-4 mr-2" />
+              Previous Stage
+            </Button>
+            <Button 
+              disabled={currentStage === STAGES.length - 1}
+              onClick={() => setCurrentStage(prev => prev + 1)}
+              className="flex-1 h-16 rounded-none bg-primary hover:bg-primary/90 text-white font-bold uppercase tracking-[0.3em] text-[10px] shadow-lg shadow-primary/20"
+            >
+              Next Stage
+              <ChevronRight className="w-4 h-4 ml-2" />
+            </Button>
+          </div>
         </div>
       </main>
 
-      <footer className="py-12 border-t border-primary/10 text-center">
-        <p className="text-[10px] uppercase tracking-[0.5em] text-muted-foreground">
-          Maroma Signature Workshop • Proprietary Alchemy Protocol
-        </p>
+      <footer className="py-24 border-t border-primary/5 text-center bg-white/20">
+        <div className="container mx-auto px-4">
+          <div className="w-12 h-[1px] bg-primary/30 mx-auto mb-8"></div>
+          <p className="text-[10px] uppercase tracking-[0.6em] text-muted-foreground font-bold">
+            Maroma Signature Workshop • Proprietary Alchemy Protocol
+          </p>
+        </div>
       </footer>
     </div>
   );
