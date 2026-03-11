@@ -98,11 +98,25 @@ export function ScentDiscoveryScene() {
     shape.lineTo(x + tileW - r, y + tileH);
     shape.quadraticCurveTo(x + tileW, y + tileH, x + tileW, y + tileH - r);
     shape.lineTo(x + tileW, y + r);
-    shape.quadraticCurveTo(x + tileW, y, x + tileW - r, y);
+    shape.quadraticCurveTo(x, y, x + tileW - r, y);
     shape.lineTo(x + r, y);
     shape.quadraticCurveTo(x, y, x, y + r);
 
+    // Calculate manual UVs for ShapeGeometry
     const geo = new THREE.ShapeGeometry(shape);
+    geo.computeBoundingBox();
+    const bb = geo.boundingBox!;
+    const size = new THREE.Vector2(bb.max.x - bb.min.x, bb.max.y - bb.min.y);
+    const posAttribute = geo.getAttribute('position');
+    const uvArray = new Float32Array(posAttribute.count * 2);
+
+    for (let i = 0; i < posAttribute.count; i++) {
+      const vx = posAttribute.getX(i);
+      const vy = posAttribute.getY(i);
+      uvArray[i * 2] = (vx - bb.min.x) / size.x;
+      uvArray[i * 2 + 1] = (vy - bb.min.y) / size.y;
+    }
+    geo.setAttribute('uv', new THREE.BufferAttribute(uvArray, 2));
 
     NOTES.forEach((note, i) => {
       const group = new THREE.Group();
@@ -118,7 +132,8 @@ export function ScentDiscoveryScene() {
         map: tex,
         roughness: 0.75,
         metalness: 0.05,
-        transparent: true
+        transparent: true,
+        side: THREE.DoubleSide
       });
 
       const mesh = new THREE.Mesh(geo, mat);
