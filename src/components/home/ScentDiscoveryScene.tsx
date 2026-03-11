@@ -154,7 +154,7 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
       ctx.fillStyle = bgColor;
       ctx.fill();
 
-      // Elegant, Upper-case, Luxury Typography
+      // Elegant, Upper-case, Luxury Typography - Unbolded and Reduced Size as requested
       ctx.font = `400 48px League Spartan, sans-serif`;
       ctx.fillStyle = color;
       ctx.textAlign = 'center';
@@ -169,7 +169,7 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
 
     const tiles: THREE.Group[] = [];
     const radius = 950;
-    // Spacing calculated to fill the full 360 degrees (2*PI) evenly across all notes
+    // Spacing calculated to fill the full 360 degrees (2*PI) evenly across all notes to remove the gap
     const spacing = (Math.PI * 2) / NOTES.length;
     const tileW = 350;
     const tileH = 700;
@@ -238,7 +238,7 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
         const ctaGeo = new THREE.PlaneGeometry(320, 80);
         const ctaMat = new THREE.MeshBasicMaterial({ map: ctaTex, transparent: true });
         const ctaMesh = new THREE.Mesh(ctaGeo, ctaMat);
-        ctaMesh.userData = { isButton: true }; // Tag for hit testing
+        ctaMesh.userData = { isButton: true }; // Tag for hit testing - making other elements unclickable
         ctaMesh.position.y = 280;
         ctaMesh.position.z = 2;
         group.add(ctaMesh);
