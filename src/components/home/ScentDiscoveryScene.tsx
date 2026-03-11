@@ -134,34 +134,33 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
       canvas.width = 1024;
       canvas.height = 256;
 
-      const btnW = 860;
-      const btnH = 140;
+      const btnW = 820;
+      const btnH = 160;
       const x = (canvas.width - btnW) / 2;
       const y = (canvas.height - btnH) / 2;
       const r = btnH / 2;
 
+      // Draw Capsule Pill Shape
       ctx.beginPath();
       ctx.moveTo(x + r, y);
       ctx.lineTo(x + btnW - r, y);
-      ctx.quadraticCurveTo(x + btnW, y, x + btnW, y + r);
-      ctx.lineTo(x + btnW, y + btnH - r);
-      ctx.quadraticCurveTo(x + btnW, y + btnH, x + btnW - r, y + btnH);
+      ctx.arcTo(x + btnW, y, x + btnW, y + r, r);
+      ctx.arcTo(x + btnW, y + btnH, x + btnW - r, y + btnH, r);
       ctx.lineTo(x + r, y + btnH);
-      ctx.quadraticCurveTo(x, y + btnH, x, y + btnH - r);
-      ctx.lineTo(x, y + r);
-      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.arcTo(x, y + btnH, x, y + btnH - r, r);
+      ctx.arcTo(x, y, x + r, y, r);
       ctx.closePath();
 
       ctx.fillStyle = bgColor;
       ctx.fill();
 
-      // Premium styling: Bold, upper-case, wider spacing
-      ctx.font = `700 64px League Spartan, sans-serif`;
+      // Bold, Upper-case, Luxury Typography
+      ctx.font = `700 72px League Spartan, sans-serif`;
       ctx.fillStyle = color;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.letterSpacing = '8px';
-      ctx.fillText(text.toUpperCase(), canvas.width / 2, canvas.height / 2);
+      ctx.letterSpacing = '10px';
+      ctx.fillText(text.toUpperCase(), canvas.width / 2, canvas.height / 2 + 5);
 
       const tex = new THREE.CanvasTexture(canvas);
       tex.colorSpace = THREE.SRGBColorSpace;
@@ -232,7 +231,7 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
         group.add(labelMesh);
       }
 
-      // Premium Sexy Charcoal Button Background
+      // Premium Sexy Charcoal Pill Button
       const ctaTex = createButtonTexture("Begin Discovery", '#FFFFFF', '#3A3A38');
       if (ctaTex) {
         const ctaGeo = new THREE.PlaneGeometry(320, 80);

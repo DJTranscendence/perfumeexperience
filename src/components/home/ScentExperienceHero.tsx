@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from "react";
@@ -77,7 +76,7 @@ export function ScentExperienceHero() {
         
         <div className="pt-4">
           <Link href="/perfumes">
-            <Button size="lg" className="bg-secondary hover:bg-secondary/90 text-white rounded-none px-20 h-16 uppercase tracking-[0.4em] text-[10px] font-bold shadow-2xl transition-all hover:scale-105 active:scale-95">
+            <Button size="lg" className="bg-secondary hover:bg-secondary/90 text-white rounded-full px-20 h-16 uppercase tracking-[0.4em] text-[10px] font-bold shadow-2xl transition-all hover:scale-105 active:scale-95">
               Begin The Discovery
             </Button>
           </Link>
@@ -104,13 +103,13 @@ export function ScentExperienceHero() {
           <DialogFooter className="flex flex-col sm:flex-row gap-4 justify-center sm:justify-center border-t border-primary/10 pt-8">
             <Button 
               variant="outline" 
-              className="rounded-none border-primary text-primary hover:bg-primary/5 uppercase tracking-widest text-xs px-8 h-12"
+              className="rounded-full border-primary text-primary hover:bg-primary/5 uppercase tracking-widest text-xs px-8 h-12"
               onClick={() => setSelectedNote(null)}
             >
               Keep Exploring
             </Button>
             <Button 
-              className="rounded-none bg-secondary hover:bg-secondary/90 text-white uppercase tracking-widest text-xs px-8 h-12"
+              className="rounded-full bg-secondary hover:bg-secondary/90 text-white uppercase tracking-widest text-xs px-8 h-12"
               onClick={() => {
                 if (selectedNote) {
                   router.push(`/perfumes?search=${encodeURIComponent(selectedNote.label)}`);
