@@ -3,54 +3,72 @@
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
-import { useRouter } from "next/navigation";
 
-const NOTES = [
+interface NoteInfo {
+  label: string;
+  description: string;
+  url: string;
+}
+
+const NOTES: NoteInfo[] = [
   {
     label: "100% Natural",
+    description: "Pure, botanical essences crafted without synthetic compromise for a truly organic sensory experience.",
     url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2F100%25%20Natural.png?alt=media&token=3f92bafb-c684-4f3d-b1df-34537c4d514c"
   },
   {
     label: "Citrus & Fresh",
+    description: "Zesty, vibrant notes that capture the essence of Mediterranean sunlight and morning dew.",
     url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FCitrus%20%26%20Fresh.png?alt=media&token=22127941-ea73-4669-aa21-63f5067918e4"
   },
   {
     label: "Floral",
+    description: "Elegant blooms that evoke the romantic mystery of a garden at twilight, unfolding layer by layer.",
     url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FFloral.png?alt=media&token=baa5f1cd-ecef-48b1-a725-ed886b6a92fc"
   },
   {
     label: "Fresh & Herbal",
+    description: "Aromatic herbs and crisp mountain air designed for clarity, rejuvenation, and natural focus.",
     url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FFresh%20%26%20Herbal.png?alt=media&token=feea45c5-dd26-4f9c-8a1d-2dd302593363"
   },
   {
     label: "Fruity",
+    description: "Succulent, sun-ripened fruits that add a playful, modern sparkle to your individual fragrance DNA.",
     url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FFruity.png?alt=media&token=7575f2e9-14bc-4e00-aaaa-35ed159f7ba6"
   },
   {
     label: "Resinous",
+    description: "Sacred, warm resins that ground the spirit with ancient wisdom and deep, meditative comfort.",
     url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FResinous.png?alt=media&token=fe89046d-e26c-4c28-84e2-28ebb7c9b4ac"
   },
   {
     label: "Sweet & Warm",
+    description: "Comforting, honeyed notes that wrap the senses in a golden, solar embrace of pure luxury.",
     url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FSweet%20%26%20Warm.png?alt=media&token=66372385-fb2b-49d2-a701-8cb1f0aa1a63"
   },
   {
     label: "Sweet",
+    description: "Delicate, gourmand whispers that leave a trail of soft enchantment and refined sensory delight.",
     url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FSweet.png?alt=media&token=1a0039bd-06d8-45b8-8bfa-acbfd52889b6"
   },
   {
     label: "Warm",
+    description: "Solar, amber-rich accords that resonate with inner strength and the timeless energy of nature.",
     url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FWarm.png?alt=media&token=4c10fc6f-7e31-416c-8f30-782beb9ef182"
   },
   {
     label: "Woody & Earthy",
+    description: "Deep forest roots and ancient barks for a powerful, grounded presence that honors the earth's heritage.",
     url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FWoody%20%26%20Earthy.png?alt=media&token=84b79ecf-108b-4d97-9745-9b7e5bcee0ef"
   }
 ];
 
-export function ScentDiscoveryScene() {
+interface ScentDiscoverySceneProps {
+  onSelectNote: (note: { label: string; description: string }) => void;
+}
+
+export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) {
   const container = useRef<HTMLDivElement>(null);
-  const router = useRouter();
   const requestRef = useRef<number>(0);
 
   useEffect(() => {
@@ -75,9 +93,8 @@ export function ScentDiscoveryScene() {
 
     container.current.appendChild(renderer.domElement);
 
-    // Boosted lighting for vibrancy
-    scene.add(new THREE.AmbientLight(0xffffff, 2.2));
-    const light = new THREE.DirectionalLight(0xffffff, 2.5);
+    scene.add(new THREE.AmbientLight(0xffffff, 2.5));
+    const light = new THREE.DirectionalLight(0xffffff, 3.0);
     light.position.set(5, 5, 5);
     scene.add(light);
 
@@ -187,8 +204,7 @@ export function ScentDiscoveryScene() {
 
     NOTES.forEach((note, i) => {
       const group = new THREE.Group();
-      group.userData.note = note.label;
-      group.userData.index = i;
+      group.userData = { label: note.label, description: note.description, index: i };
 
       const tex = loader.load(note.url, (t) => {
         t.colorSpace = THREE.SRGBColorSpace;
@@ -197,7 +213,7 @@ export function ScentDiscoveryScene() {
 
       const mat = new THREE.MeshStandardMaterial({
         map: tex,
-        roughness: 0.3, // Glossy premium finish
+        roughness: 0.2, 
         metalness: 0.1,
         transparent: true,
         side: THREE.DoubleSide
@@ -216,7 +232,6 @@ export function ScentDiscoveryScene() {
         group.add(labelMesh);
       }
 
-      // Premium Black Button for "Sexy" look
       const ctaTex = createButtonTexture("Begin Discovery", '#FFFFFF', '#1A1A1A');
       if (ctaTex) {
         const ctaGeo = new THREE.PlaneGeometry(320, 80);
@@ -271,7 +286,10 @@ export function ScentDiscoveryScene() {
         let obj: any = hits[0].object;
         while (obj.parent && !(obj instanceof THREE.Group)) obj = obj.parent;
         if (obj instanceof THREE.Group) {
-          router.push(`/perfumes?search=${encodeURIComponent(obj.userData.note)}`);
+          onSelectNote({
+            label: obj.userData.label,
+            description: obj.userData.description
+          });
         }
       }
     };
@@ -302,7 +320,7 @@ export function ScentDiscoveryScene() {
         t.traverse((o) => {
           if (o instanceof THREE.Mesh) {
             const m = o.material as THREE.MeshStandardMaterial | THREE.MeshBasicMaterial;
-            m.opacity = Math.max(0.4, depth); // Increased presence for background tiles
+            m.opacity = Math.max(0.4, depth); 
           }
         });
       });
@@ -349,7 +367,7 @@ export function ScentDiscoveryScene() {
         });
       });
     };
-  }, [router]);
+  }, [onSelectNote]);
 
   return <div ref={container} className="absolute inset-0 w-full h-full" />;
 }
