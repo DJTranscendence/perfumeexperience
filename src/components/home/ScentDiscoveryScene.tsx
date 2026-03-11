@@ -140,7 +140,6 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
       const y = (canvas.height - btnH) / 2;
       const r = btnH / 2;
 
-      // Draw Capsule Pill Shape
       ctx.beginPath();
       ctx.moveTo(x + r, y);
       ctx.lineTo(x + btnW - r, y);
@@ -154,7 +153,6 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
       ctx.fillStyle = bgColor;
       ctx.fill();
 
-      // Elegant, Upper-case, Luxury Typography - Unbolded and Reduced Size as requested
       ctx.font = `400 48px League Spartan, sans-serif`;
       ctx.fillStyle = color;
       ctx.textAlign = 'center';
@@ -169,7 +167,6 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
 
     const tiles: THREE.Group[] = [];
     const radius = 950;
-    // Spacing calculated to fill the full 360 degrees (2*PI) evenly across all notes to remove the gap
     const spacing = (Math.PI * 2) / NOTES.length;
     const tileW = 350;
     const tileH = 700;
@@ -232,13 +229,12 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
         group.add(labelMesh);
       }
 
-      // Premium Luminous Gold Pill Button with High-Contrast Charcoal Text
       const ctaTex = createButtonTexture("Begin Discovery", '#1A1A1A', '#DDB450');
       if (ctaTex) {
         const ctaGeo = new THREE.PlaneGeometry(320, 80);
         const ctaMat = new THREE.MeshBasicMaterial({ map: ctaTex, transparent: true });
         const ctaMesh = new THREE.Mesh(ctaGeo, ctaMat);
-        ctaMesh.userData = { isButton: true }; // Tag for hit testing - making other elements unclickable
+        ctaMesh.userData = { isButton: true };
         ctaMesh.position.y = 280;
         ctaMesh.position.z = 2;
         group.add(ctaMesh);
@@ -286,8 +282,6 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
       const hits = ray.intersectObjects(scene.children, true);
       if (hits.length) {
         const hitObject = hits[0].object;
-        
-        // ONLY trigger if the specific "Begin Discovery" button was clicked
         if (hitObject.userData.isButton) {
           let obj: any = hitObject;
           while (obj.parent && !(obj instanceof THREE.Group)) obj = obj.parent;
@@ -365,14 +359,6 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
       }
       renderer.dispose();
       geo.dispose();
-      tiles.forEach(t => {
-        t.traverse(o => {
-          if (o instanceof THREE.Mesh) {
-            o.geometry.dispose();
-            (o.material as THREE.Material).dispose();
-          }
-        });
-      });
     };
   }, [onSelectNote]);
 
