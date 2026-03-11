@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef } from "react";
@@ -50,7 +51,7 @@ const NOTES = [
 export function ScentDiscoveryScene() {
   const container = useRef<HTMLDivElement>(null);
   const router = useRouter();
-  const requestRef = useRef<number>(null);
+  const requestRef = useRef<number>(0);
 
   useEffect(() => {
     if (!container.current) return;
@@ -74,7 +75,6 @@ export function ScentDiscoveryScene() {
 
     container.current.appendChild(renderer.domElement);
 
-    // Boosted lighting for more vibrancy
     scene.add(new THREE.AmbientLight(0xffffff, 1.2));
     const light = new THREE.DirectionalLight(0xffffff, 1.5);
     light.position.set(5, 5, 5);
@@ -83,7 +83,6 @@ export function ScentDiscoveryScene() {
     const loader = new THREE.TextureLoader();
     loader.setCrossOrigin("anonymous");
 
-    // Helper for labels with high visibility
     function createTextTexture(text: string, fontSize: number, bold: boolean = false, color: string = '#FFFFFF') {
       const canvas = document.createElement('canvas');
       const ctx = canvas.getContext('2d');
@@ -98,7 +97,6 @@ export function ScentDiscoveryScene() {
       ctx.textBaseline = 'middle';
       ctx.letterSpacing = '3px';
       
-      // Added subtle shadow for readability
       ctx.shadowColor = 'rgba(0,0,0,0.5)';
       ctx.shadowBlur = 12;
       ctx.shadowOffsetX = 2;
@@ -111,7 +109,6 @@ export function ScentDiscoveryScene() {
       return tex;
     }
 
-    // Helper for attractive brand buttons
     function createButtonTexture(text: string, color: string, bgColor: string) {
       const canvas = document.createElement('canvas');
       const ctx = canvas.getContext('2d');
@@ -175,7 +172,6 @@ export function ScentDiscoveryScene() {
     shape.quadraticCurveTo(sx, sy, sx, sy + cornerR);
 
     const geo = new THREE.ShapeGeometry(shape);
-    // Explicit UV calculation for ShapeGeometry
     geo.computeBoundingBox();
     const bb = geo.boundingBox!;
     const size = new THREE.Vector2(bb.max.x - bb.min.x, bb.max.y - bb.min.y);
@@ -198,10 +194,9 @@ export function ScentDiscoveryScene() {
         t.needsUpdate = true;
       });
 
-      // Glossier material properties
       const mat = new THREE.MeshStandardMaterial({
         map: tex,
-        roughness: 0.3, // Shinier/more glossy
+        roughness: 0.3,
         metalness: 0.1,
         transparent: true,
         side: THREE.DoubleSide
@@ -210,7 +205,6 @@ export function ScentDiscoveryScene() {
       const mesh = new THREE.Mesh(geo, mat);
       group.add(mesh);
 
-      // Scent Name at bottom
       const labelTex = createTextTexture(note.label, 62, true, '#FFFFFF');
       if (labelTex) {
         const labelGeo = new THREE.PlaneGeometry(320, 100);
@@ -221,7 +215,6 @@ export function ScentDiscoveryScene() {
         group.add(labelMesh);
       }
 
-      // "Begin" Button at top
       const ctaTex = createButtonTexture("Begin Discovery", '#FFFFFF', '#D18C26');
       if (ctaTex) {
         const ctaGeo = new THREE.PlaneGeometry(320, 80);
@@ -291,7 +284,7 @@ export function ScentDiscoveryScene() {
       requestRef.current = requestAnimationFrame(animate);
       velocity *= 0.92;
       scroll += velocity;
-      scroll -= 0.003; // Gentle auto-scroll
+      scroll -= 0.003; 
 
       tiles.forEach((t) => {
         const i = t.userData.index;
@@ -307,7 +300,6 @@ export function ScentDiscoveryScene() {
         t.traverse((o) => {
           if (o instanceof THREE.Mesh) {
             const m = o.material as THREE.MeshStandardMaterial | THREE.MeshBasicMaterial;
-            // Increased minimum opacity to prevent background from looking "dull"
             m.opacity = Math.max(0.4, depth);
           }
         });
