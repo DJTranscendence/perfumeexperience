@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef } from "react";
@@ -93,8 +92,8 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
 
     container.current.appendChild(renderer.domElement);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 2.5));
-    const light = new THREE.DirectionalLight(0xffffff, 3.0);
+    scene.add(new THREE.AmbientLight(0xffffff, 3.5)); // Boosted for vibrancy
+    const light = new THREE.DirectionalLight(0xffffff, 4.0); // Boosted for vibrancy
     light.position.set(5, 5, 5);
     scene.add(light);
 
@@ -213,7 +212,7 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
 
       const mat = new THREE.MeshStandardMaterial({
         map: tex,
-        roughness: 0.2, 
+        roughness: 0.3, // Glossy finish
         metalness: 0.1,
         transparent: true,
         side: THREE.DoubleSide
@@ -320,7 +319,7 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
         t.traverse((o) => {
           if (o instanceof THREE.Mesh) {
             const m = o.material as THREE.MeshStandardMaterial | THREE.MeshBasicMaterial;
-            m.opacity = Math.max(0.4, depth); 
+            m.opacity = Math.max(0.4, depth); // High minimum opacity for vibrancy
           }
         });
       });
