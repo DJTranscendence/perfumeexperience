@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef } from "react";
@@ -84,7 +83,7 @@ export function ScentDiscoveryScene() {
     loader.setCrossOrigin("anonymous");
 
     // Helper for canvas text textures
-    function createTextTexture(text: string, fontSize: number, bold: boolean = false, color: string = '#D18C26') {
+    function createTextTexture(text: string, fontSize: number, bold: boolean = false, color: string = '#FFFFFF') {
       const canvas = document.createElement('canvas');
       const ctx = canvas.getContext('2d');
       if (!ctx) return null;
@@ -99,7 +98,14 @@ export function ScentDiscoveryScene() {
       ctx.fillStyle = color;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.letterSpacing = '2px';
+      ctx.letterSpacing = '3px';
+      
+      // Add subtle shadow for legibility
+      ctx.shadowColor = 'rgba(0,0,0,0.5)';
+      ctx.shadowBlur = 8;
+      ctx.shadowOffsetX = 2;
+      ctx.shadowOffsetY = 2;
+      
       ctx.fillText(text.toUpperCase(), canvas.width / 2, canvas.height / 2);
 
       const tex = new THREE.CanvasTexture(canvas);
@@ -125,7 +131,7 @@ export function ScentDiscoveryScene() {
     shape.lineTo(x + tileW - r, y + tileH);
     shape.quadraticCurveTo(x + tileW, y + tileH, x + tileW, y + tileH - r);
     shape.lineTo(x + tileW, y + r);
-    shape.quadraticCurveTo(x + tileW, y, x + tileW - r, y); // Fixed artefact
+    shape.quadraticCurveTo(x + tileW, y, x + tileW - r, y);
     shape.lineTo(x + r, y);
     shape.quadraticCurveTo(x, y, x, y + r);
 
@@ -167,24 +173,24 @@ export function ScentDiscoveryScene() {
       const mesh = new THREE.Mesh(geo, mat);
       group.add(mesh);
 
-      // Label Texture (Note Name)
-      const labelTex = createTextTexture(note.label, 48, true, '#1A1412');
+      // Label Texture (Note Name) - Using White for contrast
+      const labelTex = createTextTexture(note.label, 54, true, '#FFFFFF');
       if (labelTex) {
-        const labelGeo = new THREE.PlaneGeometry(300, 75);
+        const labelGeo = new THREE.PlaneGeometry(320, 80);
         const labelMat = new THREE.MeshBasicMaterial({ map: labelTex, transparent: true });
         const labelMesh = new THREE.Mesh(labelGeo, labelMat);
-        labelMesh.position.y = -tileH / 2 + 100;
-        labelMesh.position.z = 2; // Slight offset to prevent z-fighting
+        labelMesh.position.y = -tileH / 2 + 150;
+        labelMesh.position.z = 2;
         group.add(labelMesh);
       }
 
-      // CTA Texture ("Touch here to follow this note")
-      const ctaTex = createTextTexture("Touch here to follow this note", 28, false, '#B8390A');
+      // CTA Texture ("Touch here to follow this note") - Larger and Amber Gold
+      const ctaTex = createTextTexture("Touch here to follow this note", 42, true, '#D18C26');
       if (ctaTex) {
-        const ctaGeo = new THREE.PlaneGeometry(300, 40);
+        const ctaGeo = new THREE.PlaneGeometry(320, 60);
         const ctaMat = new THREE.MeshBasicMaterial({ map: ctaTex, transparent: true });
         const ctaMesh = new THREE.Mesh(ctaGeo, ctaMat);
-        ctaMesh.position.y = -tileH / 2 + 40;
+        ctaMesh.position.y = -tileH / 2 + 60;
         ctaMesh.position.z = 2;
         group.add(ctaMesh);
       }
