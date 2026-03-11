@@ -39,7 +39,7 @@ const NOTES = [
   },
   {
     label: "Warm",
-    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FWarm.png?alt=media&token=4c10fc6f-7e31-416c-8f30-782beb9ef182"
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.appspot.com/o/Notes%2FWarm.png?alt=media&token=4c10fc6f-7e31-416c-8f30-782beb9ef182"
   },
   {
     label: "Woody & Earthy",
@@ -82,7 +82,7 @@ export function ScentDiscoveryScene() {
     const loader = new THREE.TextureLoader();
     loader.setCrossOrigin("anonymous");
 
-    // Helper for canvas text textures
+    // Helper for labels
     function createTextTexture(text: string, fontSize: number, bold: boolean = false, color: string = '#FFFFFF') {
       const canvas = document.createElement('canvas');
       const ctx = canvas.getContext('2d');
@@ -91,21 +91,59 @@ export function ScentDiscoveryScene() {
       canvas.width = 1024;
       canvas.height = 256;
 
-      ctx.fillStyle = 'rgba(255, 255, 255, 0)';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
       ctx.font = `${bold ? '700' : '400'} ${fontSize}px Playfair Display, serif`;
       ctx.fillStyle = color;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.letterSpacing = '3px';
       
-      // Add subtle shadow for legibility
-      ctx.shadowColor = 'rgba(0,0,0,0.5)';
-      ctx.shadowBlur = 8;
+      ctx.shadowColor = 'rgba(0,0,0,0.4)';
+      ctx.shadowBlur = 10;
       ctx.shadowOffsetX = 2;
       ctx.shadowOffsetY = 2;
       
+      ctx.fillText(text.toUpperCase(), canvas.width / 2, canvas.height / 2);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    // Helper for buttons
+    function createButtonTexture(text: string, color: string, bgColor: string) {
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return null;
+
+      canvas.width = 1024;
+      canvas.height = 256;
+
+      const btnW = 860;
+      const btnH = 140;
+      const x = (canvas.width - btnW) / 2;
+      const y = (canvas.height - btnH) / 2;
+      const r = btnH / 2;
+
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + btnW - r, y);
+      ctx.quadraticCurveTo(x + btnW, y, x + btnW, y + r);
+      ctx.lineTo(x + btnW, y + btnH - r);
+      ctx.quadraticCurveTo(x + btnW, y + btnH, x + btnW - r, y + btnH);
+      ctx.lineTo(x + r, y + btnH);
+      ctx.quadraticCurveTo(x, y + btnH, x, y + btnH - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+
+      ctx.fillStyle = bgColor;
+      ctx.fill();
+
+      ctx.font = `700 42px League Spartan, sans-serif`;
+      ctx.fillStyle = color;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.letterSpacing = '5px';
       ctx.fillText(text.toUpperCase(), canvas.width / 2, canvas.height / 2);
 
       const tex = new THREE.CanvasTexture(canvas);
@@ -119,23 +157,21 @@ export function ScentDiscoveryScene() {
     const tileW = 350;
     const tileH = 700;
 
-    // Rounded shape definition
     const shape = new THREE.Shape();
-    const r = 40;
-    const x = -tileW / 2;
-    const y = -tileH / 2;
+    const cornerR = 40;
+    const sx = -tileW / 2;
+    const sy = -tileH / 2;
     
-    shape.moveTo(x, y + r);
-    shape.lineTo(x, y + tileH - r);
-    shape.quadraticCurveTo(x, y + tileH, x + r, y + tileH);
-    shape.lineTo(x + tileW - r, y + tileH);
-    shape.quadraticCurveTo(x + tileW, y + tileH, x + tileW, y + tileH - r);
-    shape.lineTo(x + tileW, y + r);
-    shape.quadraticCurveTo(x + tileW, y, x + tileW - r, y);
-    shape.lineTo(x + r, y);
-    shape.quadraticCurveTo(x, y, x, y + r);
+    shape.moveTo(sx, sy + cornerR);
+    shape.lineTo(sx, sy + tileH - cornerR);
+    shape.quadraticCurveTo(sx, sy + tileH, sx + cornerR, sy + tileH);
+    shape.lineTo(sx + tileW - cornerR, sy + tileH);
+    shape.quadraticCurveTo(sx + tileW, sy + tileH, sx + tileW, sy + tileH - cornerR);
+    shape.lineTo(sx + tileW, sy + cornerR);
+    shape.quadraticCurveTo(sx + tileW, sy, sx + tileW - cornerR, sy);
+    shape.lineTo(sx + cornerR, sy);
+    shape.quadraticCurveTo(sx, sy, sx, sy + cornerR);
 
-    // Compute manual UVs for ShapeGeometry
     const geo = new THREE.ShapeGeometry(shape);
     geo.computeBoundingBox();
     const bb = geo.boundingBox!;
@@ -144,10 +180,8 @@ export function ScentDiscoveryScene() {
     const uvArray = new Float32Array(posAttribute.count * 2);
 
     for (let i = 0; i < posAttribute.count; i++) {
-      const vx = posAttribute.getX(i);
-      const vy = posAttribute.getY(i);
-      uvArray[i * 2] = (vx - bb.min.x) / size.x;
-      uvArray[i * 2 + 1] = (vy - bb.min.y) / size.y;
+      uvArray[i * 2] = (posAttribute.getX(i) - bb.min.x) / size.x;
+      uvArray[i * 2 + 1] = (posAttribute.getY(i) - bb.min.y) / size.y;
     }
     geo.setAttribute('uv', new THREE.BufferAttribute(uvArray, 2));
 
@@ -156,7 +190,6 @@ export function ScentDiscoveryScene() {
       group.userData.note = note.label;
       group.userData.index = i;
 
-      // Main image texture
       const tex = loader.load(note.url, (t) => {
         t.colorSpace = THREE.SRGBColorSpace;
         t.needsUpdate = true;
@@ -173,24 +206,24 @@ export function ScentDiscoveryScene() {
       const mesh = new THREE.Mesh(geo, mat);
       group.add(mesh);
 
-      // Label Texture (Note Name) - Using White for contrast
-      const labelTex = createTextTexture(note.label, 54, true, '#FFFFFF');
+      // Label at bottom
+      const labelTex = createTextTexture(note.label, 62, true, '#FFFFFF');
       if (labelTex) {
-        const labelGeo = new THREE.PlaneGeometry(320, 80);
+        const labelGeo = new THREE.PlaneGeometry(320, 100);
         const labelMat = new THREE.MeshBasicMaterial({ map: labelTex, transparent: true });
         const labelMesh = new THREE.Mesh(labelGeo, labelMat);
-        labelMesh.position.y = -tileH / 2 + 150;
+        labelMesh.position.y = -260;
         labelMesh.position.z = 2;
         group.add(labelMesh);
       }
 
-      // CTA Texture ("Touch here to follow this note") - Larger and Amber Gold
-      const ctaTex = createTextTexture("Touch here to follow this note", 42, true, '#D18C26');
+      // Button at top
+      const ctaTex = createButtonTexture("Begin Discovery", '#FFFFFF', '#D18C26');
       if (ctaTex) {
-        const ctaGeo = new THREE.PlaneGeometry(320, 60);
+        const ctaGeo = new THREE.PlaneGeometry(320, 80);
         const ctaMat = new THREE.MeshBasicMaterial({ map: ctaTex, transparent: true });
         const ctaMesh = new THREE.Mesh(ctaGeo, ctaMat);
-        ctaMesh.position.y = -tileH / 2 + 60;
+        ctaMesh.position.y = 280;
         ctaMesh.position.z = 2;
         group.add(ctaMesh);
       }
