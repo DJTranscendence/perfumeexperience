@@ -75,8 +75,9 @@ export function ScentDiscoveryScene() {
 
     container.current.appendChild(renderer.domElement);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 1.8));
-    const light = new THREE.DirectionalLight(0xffffff, 2.0);
+    // Boosted lighting for vibrancy
+    scene.add(new THREE.AmbientLight(0xffffff, 2.2));
+    const light = new THREE.DirectionalLight(0xffffff, 2.5);
     light.position.set(5, 5, 5);
     scene.add(light);
 
@@ -196,7 +197,7 @@ export function ScentDiscoveryScene() {
 
       const mat = new THREE.MeshStandardMaterial({
         map: tex,
-        roughness: 0.3,
+        roughness: 0.3, // Glossy premium finish
         metalness: 0.1,
         transparent: true,
         side: THREE.DoubleSide
@@ -215,7 +216,8 @@ export function ScentDiscoveryScene() {
         group.add(labelMesh);
       }
 
-      const ctaTex = createButtonTexture("Begin Discovery", '#FFFFFF', '#D18C26');
+      // Premium Black Button for "Sexy" look
+      const ctaTex = createButtonTexture("Begin Discovery", '#FFFFFF', '#1A1A1A');
       if (ctaTex) {
         const ctaGeo = new THREE.PlaneGeometry(320, 80);
         const ctaMat = new THREE.MeshBasicMaterial({ map: ctaTex, transparent: true });
@@ -300,7 +302,7 @@ export function ScentDiscoveryScene() {
         t.traverse((o) => {
           if (o instanceof THREE.Mesh) {
             const m = o.material as THREE.MeshStandardMaterial | THREE.MeshBasicMaterial;
-            m.opacity = Math.max(0.4, depth);
+            m.opacity = Math.max(0.4, depth); // Increased presence for background tiles
           }
         });
       });
