@@ -76,7 +76,7 @@ export function ScentExperienceHero() {
         
         <div className="pt-4">
           <Link href="/perfumes">
-            <Button size="lg" className="bg-secondary hover:bg-secondary/90 text-white rounded-full px-20 h-16 uppercase tracking-[0.4em] text-[10px] font-bold shadow-2xl transition-all hover:scale-105 active:scale-95">
+            <Button size="lg" className="bg-primary hover:bg-primary/90 text-secondary rounded-full px-20 h-16 uppercase tracking-[0.4em] text-[10px] font-bold shadow-2xl transition-all hover:scale-105 active:scale-95">
               Begin The Discovery
             </Button>
           </Link>
@@ -109,7 +109,7 @@ export function ScentExperienceHero() {
               Keep Exploring
             </Button>
             <Button 
-              className="rounded-full bg-secondary hover:bg-secondary/90 text-white uppercase tracking-widest text-xs px-8 h-12"
+              className="rounded-full bg-primary hover:bg-primary/90 text-secondary uppercase tracking-widest text-xs px-8 h-12 font-bold"
               onClick={() => {
                 if (selectedNote) {
                   router.push(`/perfumes?search=${encodeURIComponent(selectedNote.label)}`);

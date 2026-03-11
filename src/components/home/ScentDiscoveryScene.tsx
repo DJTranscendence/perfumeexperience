@@ -231,8 +231,8 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
         group.add(labelMesh);
       }
 
-      // Premium Sexy Charcoal Pill Button
-      const ctaTex = createButtonTexture("Begin Discovery", '#FFFFFF', '#3A3A38');
+      // Premium Luminous Gold Pill Button with High-Contrast Charcoal Text
+      const ctaTex = createButtonTexture("Begin Discovery", '#1A1A1A', '#DDB450');
       if (ctaTex) {
         const ctaGeo = new THREE.PlaneGeometry(320, 80);
         const ctaMat = new THREE.MeshBasicMaterial({ map: ctaTex, transparent: true });
