@@ -88,21 +88,32 @@ export function ScentDiscoveryScene() {
     const tileW = 350;
     const tileH = 700;
 
+    // Fixed Shape definition for perfectly rounded corners
     const shape = new THREE.Shape();
     const r = 40;
     const x = -tileW / 2;
     const y = -tileH / 2;
+    
+    // Start bottom-left (with offset)
     shape.moveTo(x, y + r);
+    // Line up to top-left
     shape.lineTo(x, y + tileH - r);
+    // Top-left curve
     shape.quadraticCurveTo(x, y + tileH, x + r, y + tileH);
+    // Line across to top-right
     shape.lineTo(x + tileW - r, y + tileH);
+    // Top-right curve
     shape.quadraticCurveTo(x + tileW, y + tileH, x + tileW, y + tileH - r);
+    // Line down to bottom-right
     shape.lineTo(x + tileW, y + r);
-    shape.quadraticCurveTo(x, y, x + tileW - r, y);
+    // Bottom-right curve (Fixed: control point was incorrectly x,y)
+    shape.quadraticCurveTo(x + tileW, y, x + tileW - r, y);
+    // Line across to bottom-left
     shape.lineTo(x + r, y);
+    // Bottom-left curve
     shape.quadraticCurveTo(x, y, x, y + r);
 
-    // Calculate manual UVs for ShapeGeometry
+    // Calculate manual UVs for ShapeGeometry to ensure textures map correctly
     const geo = new THREE.ShapeGeometry(shape);
     geo.computeBoundingBox();
     const bb = geo.boundingBox!;
