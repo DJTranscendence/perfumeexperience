@@ -154,8 +154,8 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
       ctx.fillStyle = bgColor;
       ctx.fill();
 
-      // Bold, Upper-case, Luxury Typography
-      ctx.font = `700 72px League Spartan, sans-serif`;
+      // Elegant, Upper-case, Luxury Typography (Unbolded and smaller as per user request)
+      ctx.font = `400 48px League Spartan, sans-serif`;
       ctx.fillStyle = color;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
