@@ -109,8 +109,10 @@ export function ScentDiscoveryScene() {
       group.userData.note = note.label;
       group.userData.index = i;
 
-      const tex = loader.load(note.url);
-      tex.colorSpace = THREE.SRGBColorSpace;
+      const tex = loader.load(note.url, (t) => {
+        t.colorSpace = THREE.SRGBColorSpace;
+        t.needsUpdate = true;
+      });
 
       const mat = new THREE.MeshStandardMaterial({
         map: tex,
