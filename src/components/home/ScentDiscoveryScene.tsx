@@ -169,7 +169,8 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
 
     const tiles: THREE.Group[] = [];
     const radius = 950;
-    const spacing = 0.55;
+    // Spacing calculated to fill the full 360 degrees (2*PI) evenly across all notes
+    const spacing = (Math.PI * 2) / NOTES.length;
     const tileW = 350;
     const tileH = 700;
 
