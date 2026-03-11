@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef } from "react";
@@ -82,38 +83,53 @@ export function ScentDiscoveryScene() {
     const loader = new THREE.TextureLoader();
     loader.setCrossOrigin("anonymous");
 
+    // Helper for canvas text textures
+    function createTextTexture(text: string, fontSize: number, bold: boolean = false, color: string = '#D18C26') {
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return null;
+
+      canvas.width = 1024;
+      canvas.height = 256;
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.font = `${bold ? '700' : '400'} ${fontSize}px Playfair Display, serif`;
+      ctx.fillStyle = color;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.letterSpacing = '2px';
+      ctx.fillText(text.toUpperCase(), canvas.width / 2, canvas.height / 2);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
     const tiles: THREE.Group[] = [];
     const radius = 950;
     const spacing = 0.55;
     const tileW = 350;
     const tileH = 700;
 
-    // Fixed Shape definition for perfectly rounded corners
+    // Rounded shape definition
     const shape = new THREE.Shape();
     const r = 40;
     const x = -tileW / 2;
     const y = -tileH / 2;
     
-    // Start bottom-left (with offset)
     shape.moveTo(x, y + r);
-    // Line up to top-left
     shape.lineTo(x, y + tileH - r);
-    // Top-left curve
     shape.quadraticCurveTo(x, y + tileH, x + r, y + tileH);
-    // Line across to top-right
     shape.lineTo(x + tileW - r, y + tileH);
-    // Top-right curve
     shape.quadraticCurveTo(x + tileW, y + tileH, x + tileW, y + tileH - r);
-    // Line down to bottom-right
     shape.lineTo(x + tileW, y + r);
-    // Bottom-right curve (Fixed: control point was incorrectly x,y)
-    shape.quadraticCurveTo(x + tileW, y, x + tileW - r, y);
-    // Line across to bottom-left
+    shape.quadraticCurveTo(x + tileW, y, x + tileW - r, y); // Fixed artefact
     shape.lineTo(x + r, y);
-    // Bottom-left curve
     shape.quadraticCurveTo(x, y, x, y + r);
 
-    // Calculate manual UVs for ShapeGeometry to ensure textures map correctly
+    // Compute manual UVs for ShapeGeometry
     const geo = new THREE.ShapeGeometry(shape);
     geo.computeBoundingBox();
     const bb = geo.boundingBox!;
@@ -134,6 +150,7 @@ export function ScentDiscoveryScene() {
       group.userData.note = note.label;
       group.userData.index = i;
 
+      // Main image texture
       const tex = loader.load(note.url, (t) => {
         t.colorSpace = THREE.SRGBColorSpace;
         t.needsUpdate = true;
@@ -149,6 +166,29 @@ export function ScentDiscoveryScene() {
 
       const mesh = new THREE.Mesh(geo, mat);
       group.add(mesh);
+
+      // Label Texture (Note Name)
+      const labelTex = createTextTexture(note.label, 48, true, '#1A1412');
+      if (labelTex) {
+        const labelGeo = new THREE.PlaneGeometry(300, 75);
+        const labelMat = new THREE.MeshBasicMaterial({ map: labelTex, transparent: true });
+        const labelMesh = new THREE.Mesh(labelGeo, labelMat);
+        labelMesh.position.y = -tileH / 2 + 100;
+        labelMesh.position.z = 2; // Slight offset to prevent z-fighting
+        group.add(labelMesh);
+      }
+
+      // CTA Texture ("Touch here to follow this note")
+      const ctaTex = createTextTexture("Touch here to follow this note", 28, false, '#B8390A');
+      if (ctaTex) {
+        const ctaGeo = new THREE.PlaneGeometry(300, 40);
+        const ctaMat = new THREE.MeshBasicMaterial({ map: ctaTex, transparent: true });
+        const ctaMesh = new THREE.Mesh(ctaGeo, ctaMat);
+        ctaMesh.position.y = -tileH / 2 + 40;
+        ctaMesh.position.z = 2;
+        group.add(ctaMesh);
+      }
+
       scene.add(group);
       tiles.push(group);
     });
@@ -223,7 +263,7 @@ export function ScentDiscoveryScene() {
 
         t.traverse((o) => {
           if (o instanceof THREE.Mesh) {
-            const m = o.material as THREE.MeshStandardMaterial;
+            const m = o.material as THREE.MeshStandardMaterial | THREE.MeshBasicMaterial;
             m.opacity = Math.max(0.15, depth);
           }
         });
