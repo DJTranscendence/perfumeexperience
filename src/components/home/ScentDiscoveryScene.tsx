@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef } from "react";
@@ -92,8 +93,8 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
 
     container.current.appendChild(renderer.domElement);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 3.5)); // Boosted for vibrancy
-    const light = new THREE.DirectionalLight(0xffffff, 4.0); // Boosted for vibrancy
+    scene.add(new THREE.AmbientLight(0xffffff, 3.5)); 
+    const light = new THREE.DirectionalLight(0xffffff, 4.0); 
     light.position.set(5, 5, 5);
     scene.add(light);
 
@@ -155,11 +156,12 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
       ctx.fillStyle = bgColor;
       ctx.fill();
 
-      ctx.font = `700 52px League Spartan, sans-serif`;
+      // Premium styling: Bold, upper-case, wider spacing
+      ctx.font = `700 64px League Spartan, sans-serif`;
       ctx.fillStyle = color;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.letterSpacing = '6px';
+      ctx.letterSpacing = '8px';
       ctx.fillText(text.toUpperCase(), canvas.width / 2, canvas.height / 2);
 
       const tex = new THREE.CanvasTexture(canvas);
@@ -212,7 +214,7 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
 
       const mat = new THREE.MeshStandardMaterial({
         map: tex,
-        roughness: 0.3, // Glossy finish
+        roughness: 0.3,
         metalness: 0.1,
         transparent: true,
         side: THREE.DoubleSide
@@ -231,7 +233,8 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
         group.add(labelMesh);
       }
 
-      const ctaTex = createButtonTexture("Begin Discovery", '#FFFFFF', '#1A1A1A');
+      // Premium Sexy Charcoal Button Background
+      const ctaTex = createButtonTexture("Begin Discovery", '#FFFFFF', '#3A3A38');
       if (ctaTex) {
         const ctaGeo = new THREE.PlaneGeometry(320, 80);
         const ctaMat = new THREE.MeshBasicMaterial({ map: ctaTex, transparent: true });
@@ -319,7 +322,7 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
         t.traverse((o) => {
           if (o instanceof THREE.Mesh) {
             const m = o.material as THREE.MeshStandardMaterial | THREE.MeshBasicMaterial;
-            m.opacity = Math.max(0.4, depth); // High minimum opacity for vibrancy
+            m.opacity = Math.max(0.4, depth); 
           }
         });
       });
@@ -345,7 +348,7 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
       if (requestRef.current) cancelAnimationFrame(requestRef.current);
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("pointerup", handlePointerUp);
-      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointermove", handlePointermove);
       
       if (container.current) {
         container.current.removeEventListener("pointerdown", handlePointerDown);

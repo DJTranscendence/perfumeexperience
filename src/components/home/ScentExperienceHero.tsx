@@ -59,7 +59,7 @@ export function ScentExperienceHero() {
                 sizes="(max-width: 768px) 320px, 462px"
                 className="object-contain"
                 style={{
-                  // Hard stop at 40% ensures entire lid is solid before glass begins
+                  // Hard cut at 40% ensures entire lid is solid before glass begins
                   WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 40%, rgba(0,0,0,0.7) 40%, rgba(0,0,0,0.7) 100%)',
                   maskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 40%, rgba(0,0,0,0.7) 40%, rgba(0,0,0,0.7) 100%)',
                 }}
@@ -77,7 +77,7 @@ export function ScentExperienceHero() {
         
         <div className="pt-4">
           <Link href="/perfumes">
-            <Button size="lg" className="bg-primary hover:bg-primary/90 text-white rounded-none px-20 h-16 uppercase tracking-[0.4em] text-[10px] font-bold shadow-2xl transition-all hover:scale-105 active:scale-95">
+            <Button size="lg" className="bg-secondary hover:bg-secondary/90 text-white rounded-none px-20 h-16 uppercase tracking-[0.4em] text-[10px] font-bold shadow-2xl transition-all hover:scale-105 active:scale-95">
               Begin The Discovery
             </Button>
           </Link>
@@ -110,7 +110,7 @@ export function ScentExperienceHero() {
               Keep Exploring
             </Button>
             <Button 
-              className="rounded-none bg-primary hover:bg-primary/90 text-white uppercase tracking-widest text-xs px-8 h-12"
+              className="rounded-none bg-secondary hover:bg-secondary/90 text-white uppercase tracking-widest text-xs px-8 h-12"
               onClick={() => {
                 if (selectedNote) {
                   router.push(`/perfumes?search=${encodeURIComponent(selectedNote.label)}`);
