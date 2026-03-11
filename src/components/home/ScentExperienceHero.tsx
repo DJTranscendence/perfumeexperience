@@ -24,28 +24,30 @@ export function ScentExperienceHero() {
         {/* Three.js Background Engine */}
         <ScentDiscoveryScene />
 
-        {/* Central Perfume Bottle - Explicitly layered in front with selective opacity */}
+        {/* Central Perfume Bottle */}
         <div 
-          className="relative z-30 transition-all duration-1000 animate-in zoom-in-95 fade-in duration-1000 pointer-events-none"
+          className="relative z-30 transition-all duration-1000 animate-in zoom-in-95 fade-in duration-1000 pointer-events-none flex items-center justify-center"
           style={{ transform: 'translateY(110px)' }}
         >
           {/* Subtle Ambient Glow */}
           <div className="absolute inset-0 bg-primary/10 blur-[200px] -z-10 rounded-full scale-125"></div>
           
-          {/* Bottle Dimensions with Mask for Selective Opacity */}
-          <div 
-            className="relative w-[320px] h-[500px] md:w-[462px] md:h-[605px]"
-            style={{
-              maskImage: 'linear-gradient(to bottom, black 0%, black 12%, rgba(0,0,0,0.7) 12%, rgba(0,0,0,0.7) 100%)',
-              WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 12%, rgba(0,0,0,0.7) 12%, rgba(0,0,0,0.7) 100%)'
-            }}
-          >
+          {/* Bottle Dimensions */}
+          <div className="relative w-[320px] h-[500px] md:w-[462px] md:h-[605px]">
             <Image 
               src={BOTTLE_IMAGE_URL} 
               alt="Maroma Essence" 
               fill 
               sizes="(max-width: 768px) 320px, 462px"
-              className="object-contain drop-shadow-[0_80px_160px_rgba(0,0,0,0.3)]" 
+              className="object-contain"
+              style={{
+                // Mask isolates the cap (opaque) from the body (70% translucent)
+                // We use a hard cut at 28% to prevent the "half-translucent lid" issue
+                WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 28%, rgba(0,0,0,0.7) 28%, rgba(0,0,0,0.7) 100%)',
+                maskImage: 'linear-gradient(to bottom, black 0%, black 28%, rgba(0,0,0,0.7) 28%, rgba(0,0,0,0.7) 100%)',
+                // Shadow moved here to ensure it aligns with the masked image bounds
+                filter: 'drop-shadow(0 80px 160px rgba(0,0,0,0.3))'
+              }}
               priority 
             />
           </div>
