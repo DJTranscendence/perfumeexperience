@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from "react";
@@ -53,12 +52,13 @@ export function ScentExperienceHero() {
         <div className="relative z-30 flex items-center justify-center pointer-events-none transition-all duration-1000">
           <div style={{ filter: 'drop-shadow(0 80px 160px rgba(0,0,0,0.1))' }}>
             <div className="absolute inset-0 bg-primary/5 blur-[200px] -z-10 rounded-full scale-125"></div>
-            <div className="relative w-[300px] h-[480px] md:w-[420px] md:h-[580px] animate-in zoom-in-95 fade-in duration-1000">
+            {/* Bottle size reduced to 65% (195x312 mobile, 273x377 desktop) */}
+            <div className="relative w-[195px] h-[312px] md:w-[273px] md:h-[377px] animate-in zoom-in-95 fade-in duration-1000">
               <Image 
                 src={BOTTLE_IMAGE_URL} 
                 alt="Maroma Essence" 
                 fill 
-                sizes="(max-width: 768px) 300px, 420px"
+                sizes="(max-width: 768px) 195px, 273px"
                 className="object-contain"
                 style={{
                   WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 40%, rgba(0,0,0,0.7) 40%, rgba(0,0,0,0.7) 100%)',
@@ -70,7 +70,7 @@ export function ScentExperienceHero() {
           </div>
         </div>
 
-        {/* Entry Buttons Overlay (As shown in the reference image) */}
+        {/* Entry Buttons Overlay */}
         {!isDiscoveryMode && (
           <div className="absolute inset-0 z-50 flex flex-col items-center justify-center gap-6 px-4 animate-in fade-in duration-1000">
             <Button 
