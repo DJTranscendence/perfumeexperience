@@ -24,7 +24,7 @@ export function ScentExperienceHero() {
         {/* Three.js Background Engine */}
         <ScentDiscoveryScene />
 
-        {/* Central Perfume Bottle - Explicitly layered in front */}
+        {/* Central Perfume Bottle - Explicitly layered in front with selective opacity */}
         <div 
           className="relative z-30 transition-all duration-1000 animate-in zoom-in-95 fade-in duration-1000 pointer-events-none"
           style={{ transform: 'translateY(110px)' }}
@@ -32,8 +32,14 @@ export function ScentExperienceHero() {
           {/* Subtle Ambient Glow */}
           <div className="absolute inset-0 bg-primary/10 blur-[200px] -z-10 rounded-full scale-125"></div>
           
-          {/* Bottle Dimensions (Fixed Relative Box for Next.js Image fill) */}
-          <div className="relative w-[320px] h-[500px] md:w-[462px] md:h-[605px]">
+          {/* Bottle Dimensions with Mask for Selective Opacity */}
+          <div 
+            className="relative w-[320px] h-[500px] md:w-[462px] md:h-[605px]"
+            style={{
+              maskImage: 'linear-gradient(to bottom, black 0%, black 12%, rgba(0,0,0,0.7) 12%, rgba(0,0,0,0.7) 100%)',
+              WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 12%, rgba(0,0,0,0.7) 12%, rgba(0,0,0,0.7) 100%)'
+            }}
+          >
             <Image 
               src={BOTTLE_IMAGE_URL} 
               alt="Maroma Essence" 
