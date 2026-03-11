@@ -25,23 +25,23 @@ export function ScentExperienceHero() {
   const router = useRouter();
 
   return (
-    <section className="relative w-full min-h-screen flex flex-col items-center bg-[#F9F5ED] pt-32 pb-16 overflow-hidden">
+    <section className="relative w-full h-screen flex flex-col items-center bg-[#F9F5ED] pt-32 pb-16 overflow-hidden">
       
-      {/* 1. Subtle Header Text (Visible in Discovery Mode) */}
+      {/* 1. Discovery Mode Branding */}
       <div className={cn(
         "container mx-auto px-4 z-40 text-center mb-8 transition-all duration-1000",
         isDiscoveryMode ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-8 pointer-events-none"
       )}>
-        <h1 className="font-spartan text-sm md:text-base uppercase tracking-[0.4em] text-foreground/60 mb-4 font-bold">
+        <h1 className="font-spartan text-[10px] md:text-xs uppercase tracking-[0.5em] text-foreground/60 mb-4 font-bold">
           Your Perfume Experience Starts Here
         </h1>
         <div className="w-16 h-[1px] bg-primary/30 mx-auto"></div>
       </div>
 
-      {/* 2. WebGL Discovery Area */}
-      <div className="relative w-full flex-1 flex items-center justify-center min-h-[600px]">
+      {/* 2. Main Visual Area */}
+      <div className="relative w-full flex-1 flex items-center justify-center min-h-[500px]">
         
-        {/* Three.js Background Engine (Fades in when Discovery Mode is active) */}
+        {/* Three.js Discovery Scene */}
         <div className={cn(
           "absolute inset-0 transition-opacity duration-1000",
           isDiscoveryMode ? "opacity-100" : "opacity-0 pointer-events-none"
@@ -49,21 +49,21 @@ export function ScentExperienceHero() {
           <ScentDiscoveryScene onSelectNote={(note) => setSelectedNote(note)} />
         </div>
 
-        {/* Central Perfume Bottle Container */}
+        {/* Central Perfume Bottle */}
         <div 
           className="relative z-30 transition-all duration-1000 animate-in zoom-in-95 fade-in duration-1000 pointer-events-none flex items-center justify-center"
           style={{ 
             transform: isDiscoveryMode ? 'translateY(110px)' : 'translateY(0)',
           }}
         >
-          <div style={{ filter: 'drop-shadow(0 80px 160px rgba(0,0,0,0.15))' }}>
+          <div style={{ filter: 'drop-shadow(0 80px 160px rgba(0,0,0,0.1))' }}>
             <div className="absolute inset-0 bg-primary/5 blur-[200px] -z-10 rounded-full scale-125"></div>
-            <div className="relative w-[320px] h-[500px] md:w-[462px] md:h-[605px]">
+            <div className="relative w-[300px] h-[480px] md:w-[420px] md:h-[580px]">
               <Image 
                 src={BOTTLE_IMAGE_URL} 
                 alt="Maroma Essence" 
                 fill 
-                sizes="(max-width: 768px) 320px, 462px"
+                sizes="(max-width: 768px) 300px, 420px"
                 className="object-contain"
                 style={{
                   WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 40%, rgba(0,0,0,0.7) 40%, rgba(0,0,0,0.7) 100%)',
@@ -75,18 +75,18 @@ export function ScentExperienceHero() {
           </div>
         </div>
 
-        {/* Initial Entry Buttons */}
+        {/* Initial Entry Buttons (Translucent Capsule Design) */}
         {!isDiscoveryMode && (
-          <div className="absolute inset-0 z-50 flex flex-col items-center justify-center gap-6 px-4">
+          <div className="absolute inset-0 z-50 flex flex-col items-center justify-center gap-8 px-4 animate-in fade-in duration-1000">
             <Button 
               onClick={() => setIsDiscoveryMode(true)}
-              className="w-full max-w-sm h-16 rounded-full bg-white/20 backdrop-blur-xl border border-white/40 text-foreground hover:bg-white/30 transition-all uppercase tracking-[0.3em] text-xs font-bold shadow-xl"
+              className="w-full max-w-sm h-16 rounded-full bg-white/30 backdrop-blur-2xl border border-white/40 text-secondary hover:bg-white/50 transition-all uppercase tracking-[0.4em] text-[10px] font-bold shadow-2xl"
             >
               Find Your Perfect Fragrance
             </Button>
             <Link href="/signature" className="w-full max-w-sm">
               <Button 
-                className="w-full h-16 rounded-full bg-secondary/80 backdrop-blur-xl border border-secondary/40 text-white hover:bg-secondary transition-all uppercase tracking-[0.3em] text-xs font-bold shadow-xl"
+                className="w-full h-16 rounded-full bg-secondary/70 backdrop-blur-2xl border border-secondary/40 text-white hover:bg-secondary/90 transition-all uppercase tracking-[0.4em] text-[10px] font-bold shadow-2xl"
               >
                 Create Your Signature Fragrance
               </Button>
@@ -95,24 +95,24 @@ export function ScentExperienceHero() {
         )}
       </div>
 
-      {/* 3. Hero CTA Content (Visible in Discovery Mode) */}
+      {/* 3. Discovery Callouts */}
       <div className={cn(
         "container mx-auto px-4 z-40 text-center mt-32 max-w-3xl transition-all duration-1000",
         isDiscoveryMode ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12 pointer-events-none"
       )}>
-        <h2 className="text-6xl md:text-8xl font-headline mb-4 tracking-tight">I am Sensual</h2>
-        <p className="text-xs md:text-sm uppercase tracking-[0.6em] text-secondary/80 mb-12 font-spartan font-bold italic">eau de parfum</p>
+        <h2 className="text-6xl md:text-8xl font-headline mb-4 tracking-tight text-secondary">I am Sensual</h2>
+        <p className="text-[10px] md:text-xs uppercase tracking-[0.6em] text-secondary/60 mb-12 font-spartan font-bold italic">eau de parfum</p>
         
         <div className="pt-4">
           <Link href="/perfumes">
-            <Button size="lg" className="bg-primary hover:bg-primary/90 text-secondary rounded-full px-20 h-16 uppercase tracking-[0.4em] text-[10px] font-bold shadow-2xl transition-all hover:scale-105 active:scale-95">
+            <Button size="lg" className="bg-primary hover:bg-primary/90 text-secondary rounded-full px-20 h-16 uppercase tracking-[0.4em] text-[10px] font-bold shadow-2xl transition-all hover:scale-105">
               Browse The Collection
             </Button>
           </Link>
         </div>
       </div>
 
-      {/* Discovery Modal */}
+      {/* Olfactory Discovery Modal */}
       <Dialog open={!!selectedNote} onOpenChange={(open) => !open && setSelectedNote(null)}>
         <DialogContent className="max-w-md rounded-none border-primary/20 bg-background/95 backdrop-blur-xl">
           <DialogHeader className="text-center pt-8">
@@ -123,13 +123,13 @@ export function ScentExperienceHero() {
             </DialogDescription>
           </DialogHeader>
           
-          <div className="py-8 text-center">
-            <p className="text-sm uppercase tracking-[0.2em] font-bold text-foreground">
-              Would you like to view perfumes with this note?
+          <div className="py-8 text-center border-t border-primary/10 mt-8">
+            <p className="text-xs uppercase tracking-[0.2em] font-bold text-foreground">
+              Explore fragrances with this essence?
             </p>
           </div>
 
-          <DialogFooter className="flex flex-col sm:flex-row gap-4 justify-center sm:justify-center border-t border-primary/10 pt-8">
+          <DialogFooter className="flex flex-col sm:flex-row gap-4 justify-center sm:justify-center pt-4">
             <Button 
               variant="outline" 
               className="rounded-full border-primary text-primary hover:bg-primary/5 uppercase tracking-widest text-xs px-8 h-12"
@@ -138,7 +138,7 @@ export function ScentExperienceHero() {
               Keep Exploring
             </Button>
             <Button 
-              className="rounded-full bg-primary hover:bg-primary/90 text-secondary uppercase tracking-widest text-xs px-8 h-12 font-bold"
+              className="rounded-full bg-secondary hover:bg-secondary/90 text-white uppercase tracking-widest text-xs px-8 h-12 font-bold"
               onClick={() => {
                 if (selectedNote) {
                   router.push(`/perfumes?search=${encodeURIComponent(selectedNote.label)}`);

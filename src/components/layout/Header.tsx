@@ -2,7 +2,7 @@
 "use client";
 
 import Link from "next/link";
-import { Search, User, ShoppingBag, Menu, LogOut, Home } from "lucide-react";
+import { Search, User, ShoppingBag, Menu, LogOut, Home, Sparkles, SearchCode } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { useUser, useAuth } from "@/firebase";
@@ -18,65 +18,66 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-md border-b">
+    <header className="fixed top-0 z-[100] w-full bg-background/40 backdrop-blur-xl border-b border-primary/10">
       <div className="container mx-auto px-4 h-20 flex items-center justify-between">
-        <div className="flex items-center gap-4 md:gap-8">
-          <Link href="/" className="text-2xl font-headline tracking-widest text-primary uppercase">
+        <div className="flex items-center gap-12">
+          <Link href="/" className="text-2xl font-headline tracking-[0.3em] text-secondary uppercase font-bold">
             Maroma
           </Link>
           
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium tracking-widest uppercase">
-            <Link href="/" className="hover:text-primary transition-colors flex items-center gap-2">
-              <Home className="w-4 h-4" />
-              <span>Home</span>
+          <nav className="hidden lg:flex items-center gap-8 text-[10px] font-bold tracking-[0.3em] uppercase text-secondary/70">
+            <Link href="/perfumes" className="hover:text-primary transition-colors flex items-center gap-2">
+              <SearchCode className="w-3 h-3" />
+              Find Your Fragrance
             </Link>
-            <Link href="/perfumes" className="hover:text-primary transition-colors">Discovery</Link>
+            <Link href="/signature" className="hover:text-primary transition-colors flex items-center gap-2">
+              <Sparkles className="w-3 h-3" />
+              Create Your Fragrance
+            </Link>
             <Link href="/profile" className="hover:text-primary transition-colors">Your DNA</Link>
-            <Link href="/recommendations" className="hover:text-primary transition-colors">Recommendations</Link>
           </nav>
         </div>
 
         <div className="flex items-center gap-2 sm:gap-4">
           <Link href="/">
-            <Button variant="ghost" size="sm" className="hidden sm:flex items-center gap-2 uppercase tracking-widest text-[10px] font-bold text-muted-foreground hover:text-primary">
+            <Button variant="ghost" size="sm" className="hidden sm:flex items-center gap-2 uppercase tracking-[0.2em] text-[10px] font-bold text-secondary/60 hover:text-primary">
               <Home className="w-4 h-4" />
               <span>Home</span>
             </Button>
           </Link>
           
-          <Button variant="ghost" size="icon" className="hidden sm:inline-flex">
+          <Button variant="ghost" size="icon" className="hidden sm:inline-flex text-secondary/60 hover:text-primary">
             <Search className="w-5 h-5" />
           </Button>
           
           <Link href="/profile">
-            <Button variant="ghost" size="icon" className={`hidden sm:inline-flex ${user ? 'text-primary' : ''}`}>
+            <Button variant="ghost" size="icon" className={`hidden sm:inline-flex ${user ? 'text-primary' : 'text-secondary/60'}`}>
               <User className="w-5 h-5" />
             </Button>
           </Link>
           
           {user && (
-             <Button variant="ghost" size="icon" onClick={handleLogout} className="hidden sm:inline-flex text-muted-foreground hover:text-destructive">
+             <Button variant="ghost" size="icon" onClick={handleLogout} className="hidden sm:inline-flex text-secondary/60 hover:text-destructive">
                <LogOut className="w-5 h-5" />
              </Button>
           )}
           
-          <Button variant="ghost" size="icon">
+          <Button variant="ghost" size="icon" className="text-secondary/60 hover:text-primary">
             <ShoppingBag className="w-5 h-5" />
           </Button>
           
-          <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+          <Button variant="ghost" size="icon" className="lg:hidden text-secondary" onClick={() => setIsMenuOpen(!isMenuOpen)}>
             <Menu className="w-5 h-5" />
           </Button>
         </div>
       </div>
       
       {isMenuOpen && (
-        <div className="md:hidden absolute top-20 left-0 w-full bg-background border-b p-4 flex flex-col gap-4 text-center uppercase tracking-widest text-sm font-medium animate-in slide-in-from-top-4 duration-300">
-          <Link href="/" onClick={() => setIsMenuOpen(false)}>Home</Link>
-          <Link href="/perfumes" onClick={() => setIsMenuOpen(false)}>Discovery</Link>
+        <div className="lg:hidden absolute top-20 left-0 w-full bg-background/95 backdrop-blur-2xl border-b border-primary/10 p-8 flex flex-col gap-6 text-center uppercase tracking-[0.3em] text-[10px] font-bold text-secondary animate-in slide-in-from-top-4 duration-300">
+          <Link href="/perfumes" onClick={() => setIsMenuOpen(false)}>Find Your Fragrance</Link>
+          <Link href="/signature" onClick={() => setIsMenuOpen(false)}>Create Your Fragrance</Link>
           <Link href="/profile" onClick={() => setIsMenuOpen(false)}>Your DNA</Link>
-          <Link href="/recommendations" onClick={() => setIsMenuOpen(false)}>Recommendations</Link>
-          {user && <button onClick={handleLogout} className="text-secondary py-2">Logout</button>}
+          {user && <button onClick={handleLogout} className="text-destructive py-2">Logout</button>}
         </div>
       )}
     </header>
