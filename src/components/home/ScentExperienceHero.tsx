@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from "react";
@@ -52,7 +53,7 @@ export function ScentExperienceHero() {
         <div className="relative z-30 flex items-center justify-center pointer-events-none transition-all duration-1000">
           <div style={{ filter: 'drop-shadow(0 80px 160px rgba(0,0,0,0.1))' }}>
             <div className="absolute inset-0 bg-primary/5 blur-[200px] -z-10 rounded-full scale-125"></div>
-            {/* Bottle size reduced to 65% as requested */}
+            {/* Bottle size reduced to 65% */}
             <div className="relative w-[195px] h-[312px] md:w-[273px] md:h-[440px] animate-in zoom-in-95 fade-in duration-1000">
               <Image 
                 src={BOTTLE_IMAGE_URL} 
@@ -70,20 +71,21 @@ export function ScentExperienceHero() {
           </div>
         </div>
 
-        {/* Entry Buttons Overlay - Standardized sizes and framing gaps */}
+        {/* Entry Buttons Overlay - Standardized sizes and Horizontal Framing */}
         {!isDiscoveryMode && (
-          <div className="absolute inset-0 z-50 flex flex-col items-center justify-center gap-[450px] md:gap-[580px] px-4 animate-in fade-in duration-1000">
+          <div className="absolute inset-0 z-50 flex flex-col md:flex-row items-center justify-center gap-8 md:gap-32 px-4 animate-in fade-in duration-1000">
             <Button 
               onClick={() => setIsDiscoveryMode(true)}
-              className="w-full max-w-[600px] h-24 rounded-full bg-[#F2EFE1]/90 backdrop-blur-xl border border-white/40 text-[#1A1A1A] hover:bg-[#F2EFE1] transition-all uppercase tracking-[0.5em] text-[10px] font-bold shadow-2xl"
+              className="w-full max-w-[320px] h-20 rounded-full bg-[#F2EFE1]/90 backdrop-blur-xl border border-white/40 text-[#1A1A1A] hover:bg-[#F2EFE1] transition-all uppercase tracking-[0.3em] text-[10px] font-bold shadow-2xl"
             >
-              Find Your Perfect Fragrance
+              Find Your Scent
             </Button>
-            <Link href="/signature" className="w-full max-w-[600px]">
+            <div className="w-px h-12 bg-primary/20 hidden md:block"></div>
+            <Link href="/signature" className="w-full max-w-[320px]">
               <Button 
-                className="w-full h-24 rounded-full bg-[#5E5E5A]/95 backdrop-blur-xl border border-white/10 text-white hover:bg-[#4A4A46] transition-all uppercase tracking-[0.5em] text-[10px] font-bold shadow-2xl"
+                className="w-full h-20 rounded-full bg-[#5E5E5A]/95 backdrop-blur-xl border border-white/10 text-white hover:bg-[#4A4A46] transition-all uppercase tracking-[0.3em] text-[10px] font-bold shadow-2xl"
               >
-                Create Your Signature Fragrance
+                Create Your Scent
               </Button>
             </Link>
           </div>
