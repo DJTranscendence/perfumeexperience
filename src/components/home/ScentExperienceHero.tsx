@@ -75,11 +75,11 @@ export function ScentExperienceHero() {
           <div className="absolute inset-0 z-50 flex flex-col items-center justify-center gap-[400px] md:gap-[520px] px-4 animate-in fade-in duration-1000">
             <Button 
               onClick={() => setIsDiscoveryMode(true)}
-              className="w-full max-w-[440px] h-20 rounded-full bg-[#F2EFE1]/90 backdrop-blur-xl border border-white/40 text-[#1A1A1A] hover:bg-[#F2EFE1] transition-all uppercase tracking-[0.4em] text-[10px] font-bold shadow-2xl"
+              className="w-full max-w-[480px] h-20 rounded-full bg-[#F2EFE1]/90 backdrop-blur-xl border border-white/40 text-[#1A1A1A] hover:bg-[#F2EFE1] transition-all uppercase tracking-[0.4em] text-[10px] font-bold shadow-2xl"
             >
               Find Your Perfect Fragrance
             </Button>
-            <Link href="/signature" className="w-full max-w-[440px]">
+            <Link href="/signature" className="w-full max-w-[480px]">
               <Button 
                 className="w-full h-20 rounded-full bg-[#5E5E5A]/95 backdrop-blur-xl border border-white/10 text-white hover:bg-[#4A4A46] transition-all uppercase tracking-[0.4em] text-[10px] font-bold shadow-2xl"
               >
