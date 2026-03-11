@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef } from "react";
@@ -348,7 +347,7 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
       if (requestRef.current) cancelAnimationFrame(requestRef.current);
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("pointerup", handlePointerUp);
-      window.removeEventListener("pointermove", handlePointermove);
+      window.removeEventListener("pointermove", handlePointerMove);
       
       if (container.current) {
         container.current.removeEventListener("pointerdown", handlePointerDown);
