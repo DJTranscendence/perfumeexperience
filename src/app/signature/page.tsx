@@ -19,8 +19,8 @@ const STAGES = [
     options: ["Patchouli & Cedar", "Warm Amber", "Sandalwood", "Deep Musk"],
     color: "bg-secondary",
     accent: "text-secondary",
-    bgAccent: "bg-secondary/5",
-    border: "border-secondary/20"
+    bgAccent: "bg-secondary/10",
+    border: "border-secondary/30"
   },
   {
     id: "heart",
@@ -32,8 +32,8 @@ const STAGES = [
     options: ["Night Jasmine", "Wild Rose", "Ylang Ylang", "Spicy Cardamom"],
     color: "bg-[#8B5E3C]", // Deep Warm Wood/Heart
     accent: "text-[#8B5E3C]",
-    bgAccent: "bg-[#8B5E3C]/5",
-    border: "border-[#8B5E3C]/20"
+    bgAccent: "bg-[#8B5E3C]/10",
+    border: "border-[#8B5E3C]/30"
   },
   {
     id: "top",
@@ -45,8 +45,8 @@ const STAGES = [
     options: ["Orange Blossom", "Zesty Bergamot", "Fresh Lavender", "Green Tea"],
     color: "bg-primary",
     accent: "text-primary",
-    bgAccent: "bg-primary/5",
-    border: "border-primary/20"
+    bgAccent: "bg-primary/10",
+    border: "border-primary/30"
   },
   {
     id: "finish",
@@ -58,8 +58,8 @@ const STAGES = [
     options: ["Labeling", "Packaging", "Registration"],
     color: "bg-neutral-800",
     accent: "text-neutral-800",
-    bgAccent: "bg-neutral-800/5",
-    border: "border-neutral-800/20"
+    bgAccent: "bg-neutral-800/10",
+    border: "border-neutral-800/30"
   }
 ];
 
@@ -153,7 +153,7 @@ export default function SignatureFragranceWorkshop() {
                     "p-8 text-center border transition-all duration-500 relative overflow-hidden group shadow-sm",
                     selections[stage.id] === option 
                       ? `${stage.color} border-transparent text-white shadow-xl scale-[1.02]` 
-                      : "bg-white/60 border-primary/10 hover:border-primary/40 text-foreground hover:shadow-md"
+                      : cn("bg-white/60 hover:bg-white border-primary/10 hover:border-primary/40 text-foreground hover:shadow-md", stage.bgAccent, stage.border)
                   )}
                 >
                   <div className="relative z-10">
