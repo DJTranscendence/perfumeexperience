@@ -38,9 +38,9 @@ export function Header() {
 
         <div className="flex items-center gap-2 sm:gap-4">
           <Link href="/">
-            <Button variant="ghost" size="sm" className="hidden sm:flex items-center gap-2 uppercase tracking-[0.2em] text-[10px] font-bold text-secondary/60 hover:text-primary hover:bg-transparent transition-colors">
+            <Button variant="ghost" size="sm" className="flex items-center gap-2 uppercase tracking-[0.2em] text-[10px] font-bold text-secondary/60 hover:text-primary hover:bg-transparent transition-colors">
               <Home className="w-4 h-4" />
-              <span>Home</span>
+              <span className="hidden sm:inline">Home</span>
             </Button>
           </Link>
           
@@ -72,6 +72,7 @@ export function Header() {
       
       {isMenuOpen && (
         <div className="lg:hidden absolute top-20 left-0 w-full bg-background/95 backdrop-blur-2xl border-b border-primary/10 p-8 flex flex-col gap-6 text-center uppercase tracking-[0.3em] text-[10px] font-bold text-secondary animate-in slide-in-from-top-4 duration-300">
+          <Link href="/" onClick={() => setIsMenuOpen(false)}>Home</Link>
           <Link href="/perfumes" onClick={() => setIsMenuOpen(false)}>Find Your Fragrance</Link>
           <Link href="/signature" onClick={() => setIsMenuOpen(false)}>Create Your Signature Fragrance</Link>
           {user && <button onClick={handleLogout} className="text-destructive py-2">Logout</button>}
