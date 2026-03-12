@@ -17,7 +17,7 @@ export function Header() {
   };
 
   return (
-    <header className="fixed top-0 z-[100] w-full bg-background/40 backdrop-blur-xl border-b border-primary/10">
+    <header className="fixed top-0 z-[100] w-full bg-background/40 backdrop-blur-xl border-b border-primary/20">
       <div className="container mx-auto px-4 h-20 flex items-center justify-between">
         <div className="flex items-center gap-12">
           <Link href="/" className="text-2xl font-headline tracking-[0.3em] text-secondary uppercase font-bold">
@@ -25,11 +25,11 @@ export function Header() {
           </Link>
           
           <nav className="hidden lg:flex items-center gap-8 text-[10px] font-bold tracking-[0.3em] uppercase text-secondary/70">
-            <Link href="/perfumes" className="hover:text-primary transition-colors flex items-center gap-2">
+            <Link href="/perfumes" className="hover:text-primary transition-colors hover:bg-transparent flex items-center gap-2">
               <SearchCode className="w-3 h-3" />
               Find Your Fragrance
             </Link>
-            <Link href="/signature" className="hover:text-primary transition-colors flex items-center gap-2">
+            <Link href="/signature" className="hover:text-primary transition-colors hover:bg-transparent flex items-center gap-2">
               <Sparkles className="w-3 h-3" />
               Create Your Signature Fragrance
             </Link>
@@ -71,7 +71,7 @@ export function Header() {
       </div>
       
       {isMenuOpen && (
-        <div className="lg:hidden absolute top-20 left-0 w-full bg-background/95 backdrop-blur-2xl border-b border-primary/10 p-8 flex flex-col gap-6 text-center uppercase tracking-[0.3em] text-[10px] font-bold text-secondary animate-in slide-in-from-top-4 duration-300">
+        <div className="lg:hidden absolute top-20 left-0 w-full bg-background/95 backdrop-blur-2xl border-b border-primary/20 p-8 flex flex-col gap-6 text-center uppercase tracking-[0.3em] text-[10px] font-bold text-secondary animate-in slide-in-from-top-4 duration-300">
           <Link href="/" onClick={() => setIsMenuOpen(false)}>Home</Link>
           <Link href="/perfumes" onClick={() => setIsMenuOpen(false)}>Find Your Fragrance</Link>
           <Link href="/signature" onClick={() => setIsMenuOpen(false)}>Create Your Signature Fragrance</Link>
