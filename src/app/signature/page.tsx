@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Header } from "@/components/layout/Header";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { ChevronRight, ChevronLeft, Droplets, Sparkles, FlaskConical, PenTool } from "lucide-react";
+import { ChevronRight, ChevronLeft, Droplets, Sparkles, FlaskConical, PenTool, CheckCircle2, RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Separator } from "@/components/ui/separator";
 
@@ -92,12 +92,74 @@ const STAGES = [
 export default function SignatureFragranceWorkshop() {
   const [currentStage, setCurrentStage] = useState(0);
   const [selections, setSelections] = useState<Record<string, string>>({});
+  const [isCompleted, setIsCompleted] = useState(false);
 
   const stage = STAGES[currentStage];
 
   const handleSelect = (option: string) => {
     setSelections(prev => ({ ...prev, [stage.id]: option }));
   };
+
+  const handleNext = () => {
+    if (currentStage === STAGES.length - 1) {
+      setIsCompleted(true);
+    } else {
+      setCurrentStage(prev => prev + 1);
+    }
+  };
+
+  const handleRestart = () => {
+    setCurrentStage(0);
+    setSelections({});
+    setIsCompleted(false);
+  };
+
+  if (isCompleted) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Header />
+        <main className="container mx-auto px-4 py-32 max-w-2xl text-center">
+          <div className="flex justify-center mb-8">
+            <div className="w-24 h-24 bg-[#2D5A27]/10 text-[#2D5A27] rounded-full flex items-center justify-center animate-in zoom-in-95 duration-500">
+              <CheckCircle2 className="w-12 h-12" />
+            </div>
+          </div>
+          <h1 className="text-6xl font-headline mb-6">Alchemy Complete</h1>
+          <p className="text-xl text-muted-foreground mb-12 italic leading-relaxed">
+            "Your signature blend is being recorded in our master archives. The molecules are currently bonding to create your unique sensory fingerprint."
+          </p>
+          
+          <Card className="p-8 mb-12 bg-white/60 border-primary/10 rounded-[2rem] text-left">
+            <h3 className="text-xs uppercase tracking-[0.3em] font-bold text-primary mb-6">Your Formula</h3>
+            <div className="space-y-4">
+              {STAGES.map(s => (
+                <div key={s.id} className="flex justify-between items-center border-b border-primary/5 pb-2">
+                  <span className="text-xs uppercase tracking-widest text-muted-foreground">{s.subtitle}</span>
+                  <span className="font-headline text-lg">{selections[s.id] || "Pure Essence"}</span>
+                </div>
+              ))}
+            </div>
+          </Card>
+
+          <div className="flex flex-col sm:flex-row gap-4">
+            <Button 
+              onClick={handleRestart}
+              variant="outline"
+              className="flex-1 h-16 rounded-full border-primary text-primary hover:bg-primary/5 uppercase tracking-[0.3em] text-[10px] font-bold"
+            >
+              <RotateCcw className="w-4 h-4 mr-2" />
+              New Blend
+            </Button>
+            <Button 
+              className="flex-1 h-16 rounded-full bg-[#2D5A27] hover:bg-[#23471E] text-white font-bold uppercase tracking-[0.3em] text-[10px] shadow-lg"
+            >
+              Request a Sample
+            </Button>
+          </div>
+        </main>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background">
@@ -114,12 +176,11 @@ export default function SignatureFragranceWorkshop() {
 
         {/* Progress Navigation */}
         <div className="flex justify-center items-start gap-6 md:gap-12 mb-16 relative">
-          {/* Tracking Line adjusted for labels above icons */}
           <div className="absolute top-[4.25rem] left-1/4 right-1/4 h-[1px] bg-primary/20 -z-10"></div>
           {STAGES.map((s, idx) => {
             const Icon = s.icon;
             const isActive = idx === currentStage;
-            const isCompleted = idx < currentStage;
+            const isCompletedStage = idx < currentStage;
             
             return (
               <div 
@@ -127,7 +188,6 @@ export default function SignatureFragranceWorkshop() {
                 className="flex flex-col items-center gap-3 group cursor-pointer w-20 md:w-24"
                 onClick={() => idx <= currentStage && setCurrentStage(idx)}
               >
-                {/* Stage Label above icon */}
                 <span className={cn(
                   "text-[9px] md:text-[10px] uppercase tracking-widest font-bold transition-colors duration-500",
                   isActive ? s.accent : "text-muted-foreground/30"
@@ -139,7 +199,7 @@ export default function SignatureFragranceWorkshop() {
                   className={cn(
                     "w-14 h-14 rounded-full flex items-center justify-center border transition-all duration-500 shadow-sm",
                     isActive ? `${s.color} border-transparent text-white scale-110 shadow-lg` : 
-                    isCompleted ? "bg-secondary border-secondary text-white" : 
+                    isCompletedStage ? "bg-secondary border-secondary text-white" : 
                     cn(s.iconBg, "border-primary/10", s.iconColor)
                   )}
                 >
@@ -165,7 +225,7 @@ export default function SignatureFragranceWorkshop() {
         <Card className="p-8 md:p-12 bg-white/40 backdrop-blur-md border-primary/10 rounded-[2rem] shadow-xl shadow-primary/5 animate-in fade-in slide-in-from-bottom-4 duration-700">
           <div className="flex flex-col items-center text-center space-y-8">
             <div className="space-y-2">
-              <span className={cn("text-2xl uppercase tracking-[0.4em] font-bold mb-4 block", stage.accent)}>Stage 0{currentStage + 1}</span>
+              <span className={cn("text-[10.5px] uppercase tracking-[0.4em] font-bold mb-4 block", stage.accent)}>Stage 0{currentStage + 1}</span>
               <h2 className="text-5xl md:text-7xl font-headline">{stage.title}</h2>
               <h3 className="text-2xl italic text-muted-foreground font-headline">{stage.subtitle}</h3>
             </div>
@@ -223,8 +283,7 @@ export default function SignatureFragranceWorkshop() {
                 Previous Stage
               </Button>
               <Button 
-                disabled={currentStage === STAGES.length - 1}
-                onClick={() => setCurrentStage(prev => prev + 1)}
+                onClick={handleNext}
                 className={cn(
                   "flex-1 h-16 rounded-full text-white font-bold uppercase tracking-[0.3em] text-[10px] shadow-lg transition-all active:scale-95",
                   "bg-[#2D5A27] hover:bg-[#23471E] shadow-[#2D5A27]/20"
