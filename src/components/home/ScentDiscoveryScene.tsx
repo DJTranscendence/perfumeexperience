@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef } from "react";
@@ -247,8 +248,9 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
     const mouse = new THREE.Vector2();
     const ray = new THREE.Raycaster();
 
-    let scroll = 0;
-    let velocity = 0;
+    // Initial kinetic entrance state
+    let scroll = -0.8; 
+    let velocity = 0.12; 
     let dragging = false;
     let lastX = 0;
 

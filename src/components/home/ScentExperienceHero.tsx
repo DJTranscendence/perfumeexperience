@@ -4,7 +4,6 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import Link from "next/link";
 import { ScentDiscoveryScene } from "./ScentDiscoveryScene";
 import {
   Dialog,
@@ -20,7 +19,7 @@ import { cn } from "@/lib/utils";
 const BOTTLE_IMAGE_URL = "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Perfume%20bottle%20%2B%20quantity.png?alt=media&token=a78e8217-29c3-4fcc-8003-a33b2e647d14";
 
 export function ScentExperienceHero() {
-  const [isDiscoveryMode, setIsDiscoveryMode] = useState(false);
+  const [isDiscoveryMode, setIsDiscoveryMode] = useState(true);
   const [selectedNote, setSelectedNote] = useState<{ label: string; description: string } | null>(null);
   const router = useRouter();
 
@@ -41,9 +40,9 @@ export function ScentExperienceHero() {
       {/* 2. Main Visual Area */}
       <div className="relative w-full flex-1 flex items-center justify-center min-h-[500px]">
         
-        {/* Three.js Discovery Scene */}
+        {/* Three.js Discovery Scene - Now scrolls in on load */}
         <div className={cn(
-          "absolute inset-0 transition-opacity duration-1000",
+          "absolute inset-0 transition-opacity duration-1000 animate-in fade-in slide-in-from-bottom-32",
           isDiscoveryMode ? "opacity-100" : "opacity-0 pointer-events-none"
         )}>
           <ScentDiscoveryScene onSelectNote={(note) => setSelectedNote(note)} />
@@ -53,7 +52,6 @@ export function ScentExperienceHero() {
         <div className="relative z-30 flex items-center justify-center pointer-events-none transition-all duration-1000">
           <div style={{ filter: 'drop-shadow(0 80px 160px rgba(0,0,0,0.1))' }}>
             <div className="absolute inset-0 bg-primary/5 blur-[200px] -z-10 rounded-full scale-125"></div>
-            {/* Bottle scale reduced to 65% */}
             <div className="relative w-[195px] h-[312px] md:w-[273px] md:h-[440px] animate-in zoom-in-95 fade-in duration-1000">
               <Image 
                 src={BOTTLE_IMAGE_URL} 
@@ -73,21 +71,13 @@ export function ScentExperienceHero() {
 
       </div>
 
-      {/* 3. Discovery Callouts */}
+      {/* 3. Discovery Callouts (Buttons Removed) */}
       <div className={cn(
-        "container mx-auto px-4 z-40 text-center mt-32 max-w-3xl transition-all duration-1000",
+        "container mx-auto px-4 z-40 text-center mt-12 max-w-3xl transition-all duration-1000",
         isDiscoveryMode ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12 pointer-events-none"
       )}>
         <h2 className="text-6xl md:text-8xl font-headline mb-4 tracking-tight text-secondary">I am Sensual</h2>
         <p className="text-[10px] md:text-xs uppercase tracking-[0.6em] text-secondary/60 mb-12 font-spartan font-bold italic">eau de parfum</p>
-        
-        <div className="pt-4">
-          <Link href="/perfumes">
-            <Button size="lg" className="bg-primary hover:bg-primary/90 text-secondary rounded-full px-20 h-16 uppercase tracking-[0.4em] text-[10px] font-bold shadow-2xl transition-all hover:scale-105">
-              Browse The Collection
-            </Button>
-          </Link>
-        </div>
       </div>
 
       {/* Olfactory Discovery Modal */}
