@@ -73,16 +73,16 @@ export function ScentExperienceHero() {
 
         {/* Entry Buttons Overlay - Symmetrical Left/Right Layout */}
         {!isDiscoveryMode && (
-          <div className="absolute inset-0 z-50 flex flex-col md:flex-row items-center justify-center gap-8 md:gap-[500px] px-4 animate-in fade-in duration-1000">
+          <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 z-50 flex items-center justify-between px-8 md:px-16 animate-in fade-in duration-1000">
             <Button 
               onClick={() => setIsDiscoveryMode(true)}
-              className="w-full max-w-[320px] h-20 rounded-full bg-[#F2EFE1]/90 backdrop-blur-xl border border-white/40 text-[#1A1A1A] hover:bg-[#F2EFE1] transition-all uppercase tracking-[0.3em] text-[10px] font-bold shadow-2xl"
+              className="w-[280px] md:w-[320px] h-20 rounded-full bg-[#F2EFE1]/90 backdrop-blur-xl border border-white/40 text-[#1A1A1A] hover:bg-[#F2EFE1] transition-all uppercase tracking-[0.3em] text-[10px] font-bold shadow-2xl"
             >
               Find Your Fragrance
             </Button>
-            <Link href="/signature" className="w-full max-w-[320px]">
+            <Link href="/signature">
               <Button 
-                className="w-full h-20 rounded-full bg-[#5E5E5A]/95 backdrop-blur-xl border border-white/10 text-white hover:bg-[#4A4A46] transition-all uppercase tracking-[0.3em] text-[10px] font-bold shadow-2xl"
+                className="w-[280px] md:w-[320px] h-20 rounded-full bg-[#5E5E5A]/95 backdrop-blur-xl border border-white/10 text-white hover:bg-[#4A4A46] transition-all uppercase tracking-[0.3em] text-[10px] font-bold shadow-2xl"
               >
                 Create Your Signature Fragrance
               </Button>

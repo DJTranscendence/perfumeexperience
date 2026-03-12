@@ -102,7 +102,7 @@ export default function SignatureFragranceWorkshop() {
 
         {/* Divider below the menu bar */}
         <div className="container mx-auto max-w-2xl mb-24">
-          <Separator className="bg-primary/10" />
+          <Separator className="bg-primary/20" />
         </div>
 
         {/* Stage Content */}
