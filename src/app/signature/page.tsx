@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ChevronRight, ChevronLeft, Droplets, Sparkles, FlaskConical, PenTool } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Separator } from "@/components/ui/separator";
 
 const STAGES = [
   {
@@ -71,7 +72,7 @@ export default function SignatureFragranceWorkshop() {
         </div>
 
         {/* Progress Navigation */}
-        <div className="flex justify-center items-center gap-8 md:gap-16 mb-24 relative">
+        <div className="flex justify-center items-center gap-8 md:gap-16 mb-8 relative">
           <div className="absolute top-1/2 left-1/4 right-1/4 h-[1px] bg-primary/20 -z-10"></div>
           {STAGES.map((s, idx) => {
             const Icon = s.icon;
@@ -97,6 +98,11 @@ export default function SignatureFragranceWorkshop() {
               </div>
             );
           })}
+        </div>
+
+        {/* Divider below the menu bar */}
+        <div className="container mx-auto max-w-2xl mb-24">
+          <Separator className="bg-primary/10" />
         </div>
 
         {/* Stage Content */}
