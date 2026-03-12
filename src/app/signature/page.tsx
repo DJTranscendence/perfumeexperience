@@ -50,7 +50,7 @@ const STAGES = [
     description: "The heart notes emerge after the first impression. They provide body and personality to your blend.",
     instructions: "Measure 20ml of your selected Heart Essence. Add to the base and swirl gently in a clockwise motion.",
     options: ["Night Jasmine", "Wild Rose", "Ylang Ylang", "Spicy Cardamom"],
-    color: "bg-[#8B5E3C]", // Deep Warm Wood/Heart
+    color: "bg-[#8B5E3C]",
     accent: "text-[#8B5E3C]",
     bgAccent: "bg-[#8B5E3C]/10",
     border: "border-[#8B5E3C]/30",
@@ -114,7 +114,8 @@ export default function SignatureFragranceWorkshop() {
 
         {/* Progress Navigation */}
         <div className="flex justify-center items-start gap-6 md:gap-12 mb-16 relative">
-          <div className="absolute top-7 left-1/4 right-1/4 h-[1px] bg-primary/20 -z-10"></div>
+          {/* Tracking Line adjusted for labels above icons */}
+          <div className="absolute top-[4.25rem] left-1/4 right-1/4 h-[1px] bg-primary/20 -z-10"></div>
           {STAGES.map((s, idx) => {
             const Icon = s.icon;
             const isActive = idx === currentStage;
@@ -126,6 +127,14 @@ export default function SignatureFragranceWorkshop() {
                 className="flex flex-col items-center gap-3 group cursor-pointer w-20 md:w-24"
                 onClick={() => idx <= currentStage && setCurrentStage(idx)}
               >
+                {/* Stage Label above icon */}
+                <span className={cn(
+                  "text-[9px] md:text-[10px] uppercase tracking-widest font-bold transition-colors duration-500",
+                  isActive ? s.accent : "text-muted-foreground/30"
+                )}>
+                  Stage {idx + 1}
+                </span>
+                
                 <div 
                   className={cn(
                     "w-14 h-14 rounded-full flex items-center justify-center border transition-all duration-500 shadow-sm",
@@ -136,6 +145,7 @@ export default function SignatureFragranceWorkshop() {
                 >
                   <Icon className="w-5 h-5" />
                 </div>
+                
                 <span className={cn(
                   "text-[9px] md:text-[10px] uppercase tracking-widest font-bold text-center leading-tight transition-colors duration-500",
                   isActive ? s.accent : "text-muted-foreground/60"
@@ -155,7 +165,7 @@ export default function SignatureFragranceWorkshop() {
         <Card className="p-8 md:p-12 bg-white/40 backdrop-blur-md border-primary/10 rounded-[2rem] shadow-xl shadow-primary/5 animate-in fade-in slide-in-from-bottom-4 duration-700">
           <div className="flex flex-col items-center text-center space-y-8">
             <div className="space-y-2">
-              <span className={cn("font-spartan text-xl uppercase tracking-[0.4em] font-bold mb-4 block", stage.accent)}>Stage 0{currentStage + 1}</span>
+              <span className={cn("text-3xl uppercase tracking-[0.4em] font-bold mb-4 block", stage.accent)}>Stage 0{currentStage + 1}</span>
               <h2 className="text-5xl md:text-7xl font-headline">{stage.title}</h2>
               <h3 className="text-2xl italic text-muted-foreground font-headline">{stage.subtitle}</h3>
             </div>
