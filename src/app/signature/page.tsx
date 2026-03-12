@@ -38,7 +38,9 @@ const STAGES = [
     color: "bg-secondary",
     accent: "text-secondary",
     bgAccent: "bg-secondary/10",
-    border: "border-secondary/30"
+    border: "border-secondary/30",
+    iconColor: "text-slate-800",
+    iconBg: "bg-slate-100",
   },
   {
     id: "heart",
@@ -51,7 +53,9 @@ const STAGES = [
     color: "bg-[#8B5E3C]", // Deep Warm Wood/Heart
     accent: "text-[#8B5E3C]",
     bgAccent: "bg-[#8B5E3C]/10",
-    border: "border-[#8B5E3C]/30"
+    border: "border-[#8B5E3C]/30",
+    iconColor: "text-amber-800",
+    iconBg: "bg-amber-50",
   },
   {
     id: "top",
@@ -64,12 +68,14 @@ const STAGES = [
     color: "bg-primary",
     accent: "text-primary",
     bgAccent: "bg-primary/10",
-    border: "border-primary/30"
+    border: "border-primary/30",
+    iconColor: "text-primary",
+    iconBg: "bg-primary/5",
   },
   {
     id: "finish",
     title: "Final Alchemy",
-    subtitle: "Personalization",
+    subtitle: "Finish",
     icon: PenTool,
     description: "Your signature scent is nearly complete. It's time to name your creation and finalize the blend.",
     instructions: "Cap your vessel and shake gently for 30 seconds. Allow the molecules to bond for 5 minutes before your first spray.",
@@ -77,7 +83,9 @@ const STAGES = [
     color: "bg-neutral-800",
     accent: "text-neutral-800",
     bgAccent: "bg-neutral-800/10",
-    border: "border-neutral-800/30"
+    border: "border-neutral-800/30",
+    iconColor: "text-neutral-600",
+    iconBg: "bg-neutral-100",
   }
 ];
 
@@ -105,8 +113,8 @@ export default function SignatureFragranceWorkshop() {
         </div>
 
         {/* Progress Navigation */}
-        <div className="flex justify-center items-center gap-8 md:gap-16 mb-8 relative">
-          <div className="absolute top-1/2 left-1/4 right-1/4 h-[1px] bg-primary/20 -z-10"></div>
+        <div className="flex justify-center items-start gap-6 md:gap-12 mb-16 relative">
+          <div className="absolute top-7 left-1/4 right-1/4 h-[1px] bg-primary/20 -z-10"></div>
           {STAGES.map((s, idx) => {
             const Icon = s.icon;
             const isActive = idx === currentStage;
@@ -115,19 +123,25 @@ export default function SignatureFragranceWorkshop() {
             return (
               <div 
                 key={s.id}
-                className="flex flex-col items-center gap-4 group cursor-pointer"
+                className="flex flex-col items-center gap-3 group cursor-pointer w-20 md:w-24"
                 onClick={() => idx <= currentStage && setCurrentStage(idx)}
               >
                 <div 
                   className={cn(
-                    "w-14 h-14 rounded-full flex items-center justify-center border-2 transition-all duration-500 shadow-sm",
+                    "w-14 h-14 rounded-full flex items-center justify-center border transition-all duration-500 shadow-sm",
                     isActive ? `${s.color} border-transparent text-white scale-110 shadow-lg` : 
                     isCompleted ? "bg-secondary border-secondary text-white" : 
-                    "bg-white border-primary/10 text-primary/30"
+                    cn(s.iconBg, "border-primary/10", s.iconColor)
                   )}
                 >
-                  <Icon className="w-6 h-6" />
+                  <Icon className="w-5 h-5" />
                 </div>
+                <span className={cn(
+                  "text-[9px] md:text-[10px] uppercase tracking-widest font-bold text-center leading-tight transition-colors duration-500",
+                  isActive ? s.accent : "text-muted-foreground/60"
+                )}>
+                  {s.subtitle}
+                </span>
               </div>
             );
           })}
