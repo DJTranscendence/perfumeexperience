@@ -165,7 +165,7 @@ export default function SignatureFragranceWorkshop() {
         <Card className="p-8 md:p-12 bg-white/40 backdrop-blur-md border-primary/10 rounded-[2rem] shadow-xl shadow-primary/5 animate-in fade-in slide-in-from-bottom-4 duration-700">
           <div className="flex flex-col items-center text-center space-y-8">
             <div className="space-y-2">
-              <span className={cn("text-3xl uppercase tracking-[0.4em] font-bold mb-4 block", stage.accent)}>Stage 0{currentStage + 1}</span>
+              <span className={cn("text-2xl uppercase tracking-[0.4em] font-bold mb-4 block", stage.accent)}>Stage 0{currentStage + 1}</span>
               <h2 className="text-5xl md:text-7xl font-headline">{stage.title}</h2>
               <h3 className="text-2xl italic text-muted-foreground font-headline">{stage.subtitle}</h3>
             </div>
