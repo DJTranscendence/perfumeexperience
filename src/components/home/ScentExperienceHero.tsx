@@ -19,18 +19,14 @@ import { cn } from "@/lib/utils";
 const BOTTLE_IMAGE_URL = "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Perfume%20bottle%20%2B%20quantity.png?alt=media&token=a78e8217-29c3-4fcc-8003-a33b2e647d14";
 
 export function ScentExperienceHero() {
-  const [isDiscoveryMode, setIsDiscoveryMode] = useState(true);
   const [selectedNote, setSelectedNote] = useState<{ label: string; description: string } | null>(null);
   const router = useRouter();
 
   return (
     <section className="relative w-full h-screen flex flex-col items-center bg-[#F9F5ED] pt-32 pb-16 overflow-hidden">
       
-      {/* 1. Discovery Mode Branding */}
-      <div className={cn(
-        "container mx-auto px-4 z-40 text-center mb-8 transition-all duration-1000",
-        isDiscoveryMode ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-8 pointer-events-none"
-      )}>
+      {/* 1. Branding Header - Scrolls in */}
+      <div className="container mx-auto px-4 z-40 text-center mb-8 animate-in fade-in slide-in-from-top-8 duration-1000">
         <h1 className="font-spartan text-[10px] md:text-xs uppercase tracking-[0.5em] text-foreground/60 mb-4 font-bold">
           Your Fragrance Experience Starts Here
         </h1>
@@ -40,19 +36,16 @@ export function ScentExperienceHero() {
       {/* 2. Main Visual Area */}
       <div className="relative w-full flex-1 flex items-center justify-center min-h-[500px]">
         
-        {/* Three.js Discovery Scene - Now scrolls in on load */}
-        <div className={cn(
-          "absolute inset-0 transition-opacity duration-1000 animate-in fade-in slide-in-from-bottom-32",
-          isDiscoveryMode ? "opacity-100" : "opacity-0 pointer-events-none"
-        )}>
+        {/* Three.js Discovery Scene - Scrolls in on load */}
+        <div className="absolute inset-0 z-10 animate-in fade-in slide-in-from-bottom-32 duration-1000">
           <ScentDiscoveryScene onSelectNote={(note) => setSelectedNote(note)} />
         </div>
 
-        {/* Central Perfume Bottle - Fixed Anchor */}
-        <div className="relative z-30 flex items-center justify-center pointer-events-none transition-all duration-1000">
+        {/* Central Perfume Bottle - Fixed Anchor and Always Visible */}
+        <div className="relative z-30 flex items-center justify-center pointer-events-none transition-all duration-1000 animate-in fade-in zoom-in-95 delay-300">
           <div style={{ filter: 'drop-shadow(0 80px 160px rgba(0,0,0,0.1))' }}>
             <div className="absolute inset-0 bg-primary/5 blur-[200px] -z-10 rounded-full scale-125"></div>
-            <div className="relative w-[195px] h-[312px] md:w-[273px] md:h-[440px] animate-in zoom-in-95 fade-in duration-1000">
+            <div className="relative w-[195px] h-[312px] md:w-[273px] md:h-[440px]">
               <Image 
                 src={BOTTLE_IMAGE_URL} 
                 alt="Maroma Essence" 
@@ -71,11 +64,8 @@ export function ScentExperienceHero() {
 
       </div>
 
-      {/* 3. Discovery Callouts (Buttons Removed) */}
-      <div className={cn(
-        "container mx-auto px-4 z-40 text-center mt-12 max-w-3xl transition-all duration-1000",
-        isDiscoveryMode ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12 pointer-events-none"
-      )}>
+      {/* 3. Hero Text - Scrolls in */}
+      <div className="container mx-auto px-4 z-40 text-center mt-12 max-w-3xl animate-in fade-in slide-in-from-bottom-12 duration-1000 delay-500">
         <h2 className="text-6xl md:text-8xl font-headline mb-4 tracking-tight text-secondary">I am Sensual</h2>
         <p className="text-[10px] md:text-xs uppercase tracking-[0.6em] text-secondary/60 mb-12 font-spartan font-bold italic">eau de parfum</p>
       </div>
