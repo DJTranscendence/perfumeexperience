@@ -27,8 +27,8 @@ export function ScentExperienceHero() {
       
       {/* 1. Branding Header - Scrolls in */}
       <div className="container mx-auto px-4 z-40 text-center mb-8 animate-in fade-in slide-in-from-top-8 duration-1000">
-        <h1 className="font-spartan text-[10px] md:text-xs uppercase tracking-[0.5em] text-foreground/60 mb-4 font-bold">
-          Your Fragrance Experience Starts Here
+        <h1 className="font-spartan text-[13px] md:text-[15px] uppercase tracking-[0.5em] text-foreground/60 mb-4 font-bold leading-relaxed">
+          Your Perfume Experience <br /> Starts Here
         </h1>
         <div className="w-16 h-[1px] bg-primary/30 mx-auto"></div>
       </div>
