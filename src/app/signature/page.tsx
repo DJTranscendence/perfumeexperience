@@ -152,7 +152,7 @@ export default function SignatureFragranceWorkshop() {
         </div>
 
         {/* Stage Content Card */}
-        <Card className="p-8 md:p-12 bg-white/40 backdrop-blur-md border-primary/10 rounded-none shadow-xl shadow-primary/5 animate-in fade-in slide-in-from-bottom-4 duration-700">
+        <Card className="p-8 md:p-12 bg-white/40 backdrop-blur-md border-primary/10 rounded-[2rem] shadow-xl shadow-primary/5 animate-in fade-in slide-in-from-bottom-4 duration-700">
           <div className="flex flex-col items-center text-center space-y-8">
             <div className="space-y-2">
               <span className={cn("font-spartan text-xs uppercase tracking-[0.4em] font-bold mb-4 block", stage.accent)}>Stage 0{currentStage + 1}</span>
@@ -164,7 +164,7 @@ export default function SignatureFragranceWorkshop() {
               {stage.description}
             </p>
 
-            <Card className={cn("w-full p-8 border-none rounded-none shadow-none text-left relative overflow-hidden group", stage.bgAccent)}>
+            <Card className={cn("w-full p-8 border-none rounded-2xl shadow-none text-left relative overflow-hidden group", stage.bgAccent)}>
               <div className={cn("absolute top-0 left-0 w-1.5 h-full", stage.color)}></div>
               <h4 className={cn("text-[10px] uppercase tracking-[0.3em] font-bold mb-4 flex items-center gap-3", stage.accent)}>
                 <FlaskConical className="w-4 h-4" />
@@ -182,7 +182,7 @@ export default function SignatureFragranceWorkshop() {
                   key={option}
                   onClick={() => handleSelect(option)}
                   className={cn(
-                    "p-8 text-center border transition-all duration-500 relative overflow-hidden group shadow-sm rounded-none",
+                    "p-8 text-center border transition-all duration-500 relative overflow-hidden group shadow-sm rounded-2xl",
                     selections[stage.id] === option 
                       ? `${stage.color} border-transparent text-white shadow-xl scale-[1.02]` 
                       : cn(
@@ -207,7 +207,7 @@ export default function SignatureFragranceWorkshop() {
                 variant="outline"
                 disabled={currentStage === 0}
                 onClick={() => setCurrentStage(prev => prev - 1)}
-                className="flex-1 h-16 rounded-none border-primary/20 hover:border-primary text-primary uppercase tracking-[0.3em] text-[10px] font-bold transition-all hover:shadow-md"
+                className="flex-1 h-16 rounded-xl border-primary/20 hover:border-primary text-primary uppercase tracking-[0.3em] text-[10px] font-bold transition-all hover:shadow-md"
               >
                 <ChevronLeft className="w-4 h-4 mr-2" />
                 Previous Stage
@@ -216,7 +216,7 @@ export default function SignatureFragranceWorkshop() {
                 disabled={currentStage === STAGES.length - 1}
                 onClick={() => setCurrentStage(prev => prev + 1)}
                 className={cn(
-                  "flex-1 h-16 rounded-none text-white font-bold uppercase tracking-[0.3em] text-[10px] shadow-lg transition-all active:scale-95",
+                  "flex-1 h-16 rounded-xl text-white font-bold uppercase tracking-[0.3em] text-[10px] shadow-lg transition-all active:scale-95",
                   stage.color,
                   "hover:brightness-110 shadow-primary/20"
                 )}
