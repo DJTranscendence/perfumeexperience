@@ -207,7 +207,7 @@ export default function SignatureFragranceWorkshop() {
                 variant="outline"
                 disabled={currentStage === 0}
                 onClick={() => setCurrentStage(prev => prev - 1)}
-                className="flex-1 h-16 rounded-full border-primary/40 hover:border-primary text-primary uppercase tracking-[0.3em] text-[10px] font-bold transition-all hover:bg-primary/5 hover:shadow-md"
+                className="flex-1 h-16 rounded-full border-neutral-300 hover:border-neutral-400 text-neutral-400 uppercase tracking-[0.3em] text-[10px] font-bold transition-all hover:bg-neutral-50 hover:shadow-md"
               >
                 <ChevronLeft className="w-4 h-4 mr-2" />
                 Previous Stage
