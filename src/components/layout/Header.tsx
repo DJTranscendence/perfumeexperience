@@ -38,33 +38,33 @@ export function Header() {
 
         <div className="flex items-center gap-2 sm:gap-4">
           <Link href="/">
-            <Button variant="ghost" size="sm" className="hidden sm:flex items-center gap-2 uppercase tracking-[0.2em] text-[10px] font-bold text-secondary/60 hover:text-primary">
+            <Button variant="ghost" size="sm" className="hidden sm:flex items-center gap-2 uppercase tracking-[0.2em] text-[10px] font-bold text-secondary/60 hover:text-primary hover:bg-transparent transition-colors">
               <Home className="w-4 h-4" />
               <span>Home</span>
             </Button>
           </Link>
           
-          <Button variant="ghost" size="icon" className="hidden sm:inline-flex text-secondary/60 hover:text-primary">
+          <Button variant="ghost" size="icon" className="hidden sm:inline-flex text-secondary/60 hover:text-primary hover:bg-transparent transition-colors">
             <Search className="w-5 h-5" />
           </Button>
           
           <Link href="/profile">
-            <Button variant="ghost" size="icon" className={`hidden sm:inline-flex ${user ? 'text-primary' : 'text-secondary/60'}`}>
+            <Button variant="ghost" size="icon" className={`hidden sm:inline-flex hover:bg-transparent transition-colors ${user ? 'text-primary' : 'text-secondary/60 hover:text-primary'}`}>
               <User className="w-5 h-5" />
             </Button>
           </Link>
           
           {user && (
-             <Button variant="ghost" size="icon" onClick={handleLogout} className="hidden sm:inline-flex text-secondary/60 hover:text-destructive">
+             <Button variant="ghost" size="icon" onClick={handleLogout} className="hidden sm:inline-flex text-secondary/60 hover:text-destructive hover:bg-transparent transition-colors">
                <LogOut className="w-5 h-5" />
              </Button>
           )}
           
-          <Button variant="ghost" size="icon" className="text-secondary/60 hover:text-primary">
+          <Button variant="ghost" size="icon" className="text-secondary/60 hover:text-primary hover:bg-transparent transition-colors">
             <ShoppingBag className="w-5 h-5" />
           </Button>
           
-          <Button variant="ghost" size="icon" className="lg:hidden text-secondary" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+          <Button variant="ghost" size="icon" className="lg:hidden text-secondary hover:bg-transparent transition-colors" onClick={() => setIsMenuOpen(!isMenuOpen)}>
             <Menu className="w-5 h-5" />
           </Button>
         </div>
