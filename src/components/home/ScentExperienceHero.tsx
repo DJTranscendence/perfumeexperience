@@ -45,12 +45,13 @@ export function ScentExperienceHero() {
         <div className="relative z-30 flex items-center justify-center pointer-events-none transition-all duration-1000 animate-in fade-in zoom-in-95 delay-300">
           <div style={{ filter: 'drop-shadow(0 80px 160px rgba(0,0,0,0.1))' }}>
             <div className="absolute inset-0 bg-primary/5 blur-[200px] -z-10 rounded-full scale-125"></div>
-            <div className="relative w-[195px] h-[312px] md:w-[273px] md:h-[440px]">
+            {/* Mobile size increased by 20% (from 195/312 to 234/375) */}
+            <div className="relative w-[234px] h-[375px] md:w-[273px] md:h-[440px]">
               <Image 
                 src={BOTTLE_IMAGE_URL} 
                 alt="Maroma Essence" 
                 fill 
-                sizes="(max-width: 768px) 195px, 273px"
+                sizes="(max-width: 768px) 234px, 273px"
                 className="object-contain"
                 style={{
                   WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 40%, rgba(0,0,0,0.7) 40%, rgba(0,0,0,0.7) 100%)',
