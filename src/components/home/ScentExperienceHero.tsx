@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from "react";
@@ -70,24 +71,6 @@ export function ScentExperienceHero() {
           </div>
         </div>
 
-        {/* Entry Buttons Overlay - Balanced Left/Right Layout with increased spacing to reveal bottle */}
-        {!isDiscoveryMode && (
-          <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 z-50 flex flex-col md:flex-row items-center justify-center gap-12 md:gap-[550px] px-8 animate-in fade-in duration-1000">
-            <Button 
-              onClick={() => setIsDiscoveryMode(true)}
-              className="w-[300px] md:w-[350px] h-20 rounded-full bg-[#F2EFE1]/90 backdrop-blur-xl border border-white/40 text-[#1A1A1A] hover:bg-[#F2EFE1] transition-all uppercase tracking-[0.3em] text-[10px] font-bold shadow-2xl"
-            >
-              Find Your Fragrance
-            </Button>
-            <Link href="/signature">
-              <Button 
-                className="w-[300px] md:w-[350px] h-20 rounded-full bg-[#5E5E5A]/95 backdrop-blur-xl border border-white/10 text-white hover:bg-[#4A4A46] transition-all uppercase tracking-[0.3em] text-[10px] font-bold shadow-2xl"
-              >
-                Create Your Signature Fragrance
-              </Button>
-            </Link>
-          </div>
-        )}
       </div>
 
       {/* 3. Discovery Callouts */}
