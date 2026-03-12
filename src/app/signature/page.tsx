@@ -63,7 +63,7 @@ export default function SignatureFragranceWorkshop() {
       
       <main className="container mx-auto px-4 py-24 max-w-4xl">
         <div className="text-center mb-20 animate-in fade-in slide-in-from-top-4 duration-700">
-          <h1 className="text-6xl md:text-8xl font-headline mb-4 tracking-tight">Create Your Signature</h1>
+          <h1 className="text-6xl md:text-8xl font-headline mb-4 tracking-tight">Create Your Signature Fragrance</h1>
           <p className="text-xs uppercase tracking-[0.5em] text-muted-foreground font-bold">A Guided Sensory Experience</p>
         </div>
 

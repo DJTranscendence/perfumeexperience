@@ -33,7 +33,7 @@ export function ScentExperienceHero() {
         isDiscoveryMode ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-8 pointer-events-none"
       )}>
         <h1 className="font-spartan text-[10px] md:text-xs uppercase tracking-[0.5em] text-foreground/60 mb-4 font-bold">
-          Your Perfume Experience Starts Here
+          Your Fragrance Experience Starts Here
         </h1>
         <div className="w-16 h-[1px] bg-primary/30 mx-auto"></div>
       </div>
@@ -49,11 +49,11 @@ export function ScentExperienceHero() {
           <ScentDiscoveryScene onSelectNote={(note) => setSelectedNote(note)} />
         </div>
 
-        {/* Central Perfume Bottle - Anchored position */}
+        {/* Central Perfume Bottle - Fixed Anchor */}
         <div className="relative z-30 flex items-center justify-center pointer-events-none transition-all duration-1000">
           <div style={{ filter: 'drop-shadow(0 80px 160px rgba(0,0,0,0.1))' }}>
             <div className="absolute inset-0 bg-primary/5 blur-[200px] -z-10 rounded-full scale-125"></div>
-            {/* Bottle size reduced to 65% */}
+            {/* Bottle scale maintained at 65% (approx 273px width base) */}
             <div className="relative w-[195px] h-[312px] md:w-[273px] md:h-[440px] animate-in zoom-in-95 fade-in duration-1000">
               <Image 
                 src={BOTTLE_IMAGE_URL} 
@@ -71,21 +71,21 @@ export function ScentExperienceHero() {
           </div>
         </div>
 
-        {/* Entry Buttons Overlay - Standardized sizes and Horizontal Framing */}
+        {/* Entry Buttons Overlay - Symmetrical Left/Right Layout */}
         {!isDiscoveryMode && (
           <div className="absolute inset-0 z-50 flex flex-col md:flex-row items-center justify-center gap-8 md:gap-32 px-4 animate-in fade-in duration-1000">
             <Button 
               onClick={() => setIsDiscoveryMode(true)}
               className="w-full max-w-[320px] h-20 rounded-full bg-[#F2EFE1]/90 backdrop-blur-xl border border-white/40 text-[#1A1A1A] hover:bg-[#F2EFE1] transition-all uppercase tracking-[0.3em] text-[10px] font-bold shadow-2xl"
             >
-              Find Your Scent
+              Find Your Fragrance
             </Button>
             <div className="w-px h-12 bg-primary/20 hidden md:block"></div>
             <Link href="/signature" className="w-full max-w-[320px]">
               <Button 
                 className="w-full h-20 rounded-full bg-[#5E5E5A]/95 backdrop-blur-xl border border-white/10 text-white hover:bg-[#4A4A46] transition-all uppercase tracking-[0.3em] text-[10px] font-bold shadow-2xl"
               >
-                Create Your Scent
+                Create Your Signature Fragrance
               </Button>
             </Link>
           </div>
