@@ -207,7 +207,7 @@ export default function SignatureFragranceWorkshop() {
                 variant="outline"
                 disabled={currentStage === 0}
                 onClick={() => setCurrentStage(prev => prev - 1)}
-                className="flex-1 h-16 rounded-xl border-primary/20 hover:border-primary text-primary uppercase tracking-[0.3em] text-[10px] font-bold transition-all hover:shadow-md"
+                className="flex-1 h-16 rounded-full border-primary/40 hover:border-primary text-primary uppercase tracking-[0.3em] text-[10px] font-bold transition-all hover:bg-primary/5 hover:shadow-md"
               >
                 <ChevronLeft className="w-4 h-4 mr-2" />
                 Previous Stage
@@ -216,7 +216,7 @@ export default function SignatureFragranceWorkshop() {
                 disabled={currentStage === STAGES.length - 1}
                 onClick={() => setCurrentStage(prev => prev + 1)}
                 className={cn(
-                  "flex-1 h-16 rounded-xl text-white font-bold uppercase tracking-[0.3em] text-[10px] shadow-lg transition-all active:scale-95",
+                  "flex-1 h-16 rounded-full text-white font-bold uppercase tracking-[0.3em] text-[10px] shadow-lg transition-all active:scale-95",
                   stage.color,
                   "hover:brightness-110 shadow-primary/20"
                 )}
