@@ -8,6 +8,24 @@ import { ChevronRight, ChevronLeft, Droplets, Sparkles, FlaskConical, PenTool } 
 import { cn } from "@/lib/utils";
 import { Separator } from "@/components/ui/separator";
 
+const SCENT_COLORS: Record<string, string> = {
+  "Patchouli & Cedar": "bg-[#E2E8D5] border-[#C4CDA8] text-secondary",
+  "Warm Amber": "bg-[#F9E9D5] border-[#EAD0B2] text-secondary",
+  "Sandalwood": "bg-[#F2E4D8] border-[#DBC1AF] text-secondary",
+  "Deep Musk": "bg-[#E3E6E8] border-[#C9CED2] text-secondary",
+  "Night Jasmine": "bg-[#EAE4F2] border-[#D1C4E9] text-secondary",
+  "Wild Rose": "bg-[#F2E4E8] border-[#D1BEE1] text-secondary",
+  "Ylang Ylang": "bg-[#FDF6D5] border-[#EAE1A8] text-secondary",
+  "Spicy Cardamom": "bg-[#E0F2F1] border-[#B2DFDB] text-secondary",
+  "Orange Blossom": "bg-[#FBE9E7] border-[#FFCCBC] text-secondary",
+  "Zesty Bergamot": "bg-[#F1F8E9] border-[#DCEDC8] text-secondary",
+  "Fresh Lavender": "bg-[#F3E5F5] border-[#D1C4E9] text-secondary",
+  "Green Tea": "bg-[#E8F5E9] border-[#C8E6C9] text-secondary",
+  "Labeling": "bg-neutral-100 border-neutral-200",
+  "Packaging": "bg-neutral-100 border-neutral-200",
+  "Registration": "bg-neutral-100 border-neutral-200",
+};
+
 const STAGES = [
   {
     id: "base",
@@ -150,10 +168,13 @@ export default function SignatureFragranceWorkshop() {
                   key={option}
                   onClick={() => handleSelect(option)}
                   className={cn(
-                    "p-8 text-center border transition-all duration-500 relative overflow-hidden group shadow-sm",
+                    "p-8 text-center border transition-all duration-500 relative overflow-hidden group shadow-sm rounded-none",
                     selections[stage.id] === option 
                       ? `${stage.color} border-transparent text-white shadow-xl scale-[1.02]` 
-                      : cn("bg-white/60 hover:bg-white border-primary/10 hover:border-primary/40 text-foreground hover:shadow-md", stage.bgAccent, stage.border)
+                      : cn(
+                          "hover:shadow-md hover:scale-[1.01] transition-transform",
+                          SCENT_COLORS[option] || "bg-white border-primary/10"
+                        )
                   )}
                 >
                   <div className="relative z-10">
