@@ -170,7 +170,8 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
     const radius = 950;
     const spacing = (Math.PI * 2) / NOTES.length;
     const tileW = 350;
-    const tileH = 700;
+    // Reduced height from 700 to 620 to raise the bottom edge.
+    const tileH = 620;
 
     const shape = new THREE.Shape();
     const cornerR = 40;
@@ -225,6 +226,8 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
         const labelGeo = new THREE.PlaneGeometry(320, 100);
         const labelMat = new THREE.MeshBasicMaterial({ map: labelTex, transparent: true });
         const labelMesh = new THREE.Mesh(labelGeo, labelMat);
+        // Positioned relative to center. tileH is 620, so bottom is -310.
+        // Label at -260 leaves 50 units margin.
         labelMesh.position.y = -260;
         labelMesh.position.z = 2;
         group.add(labelMesh);
@@ -236,7 +239,8 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
         const ctaMat = new THREE.MeshBasicMaterial({ map: ctaTex, transparent: true });
         const ctaMesh = new THREE.Mesh(ctaGeo, ctaMat);
         ctaMesh.userData = { isButton: true };
-        ctaMesh.position.y = 280;
+        // Adjusted position for shorter tile.
+        ctaMesh.position.y = 260;
         ctaMesh.position.z = 2;
         group.add(ctaMesh);
       }
@@ -248,7 +252,6 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
     const mouse = new THREE.Vector2();
     const ray = new THREE.Raycaster();
 
-    // Initial kinetic entrance state
     let scroll = -0.8; 
     let velocity = 0.12; 
     let dragging = false;
