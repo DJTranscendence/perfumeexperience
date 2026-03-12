@@ -204,10 +204,10 @@ export default function SignatureFragranceWorkshop() {
             {/* Navigation Controls */}
             <div className="flex flex-col sm:flex-row gap-6 w-full pt-8">
               <Button 
-                variant="outline"
+                variant="ghost"
                 disabled={currentStage === 0}
                 onClick={() => setCurrentStage(prev => prev - 1)}
-                className="flex-1 h-16 rounded-full border-neutral-300 hover:border-neutral-400 text-neutral-400 uppercase tracking-[0.3em] text-[10px] font-bold transition-all hover:bg-neutral-50 hover:shadow-md"
+                className="flex-1 h-16 rounded-full bg-neutral-200 text-black hover:bg-neutral-300 uppercase tracking-[0.3em] text-[10px] font-bold transition-all shadow-md disabled:opacity-30"
               >
                 <ChevronLeft className="w-4 h-4 mr-2" />
                 Previous Stage
@@ -217,8 +217,7 @@ export default function SignatureFragranceWorkshop() {
                 onClick={() => setCurrentStage(prev => prev + 1)}
                 className={cn(
                   "flex-1 h-16 rounded-full text-white font-bold uppercase tracking-[0.3em] text-[10px] shadow-lg transition-all active:scale-95",
-                  stage.color,
-                  "hover:brightness-110 shadow-primary/20"
+                  "bg-[#2D5A27] hover:bg-[#23471E] shadow-[#2D5A27]/20"
                 )}
               >
                 {currentStage === STAGES.length - 1 ? "Complete Blend" : "Next Stage"}
