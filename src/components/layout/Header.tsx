@@ -33,7 +33,6 @@ export function Header() {
               <Sparkles className="w-3 h-3" />
               Create Your Signature Fragrance
             </Link>
-            <Link href="/profile" className="hover:text-primary transition-colors">Your DNA</Link>
           </nav>
         </div>
 
@@ -75,7 +74,6 @@ export function Header() {
         <div className="lg:hidden absolute top-20 left-0 w-full bg-background/95 backdrop-blur-2xl border-b border-primary/10 p-8 flex flex-col gap-6 text-center uppercase tracking-[0.3em] text-[10px] font-bold text-secondary animate-in slide-in-from-top-4 duration-300">
           <Link href="/perfumes" onClick={() => setIsMenuOpen(false)}>Find Your Fragrance</Link>
           <Link href="/signature" onClick={() => setIsMenuOpen(false)}>Create Your Signature Fragrance</Link>
-          <Link href="/profile" onClick={() => setIsMenuOpen(false)}>Your DNA</Link>
           {user && <button onClick={handleLogout} className="text-destructive py-2">Logout</button>}
         </div>
       )}
