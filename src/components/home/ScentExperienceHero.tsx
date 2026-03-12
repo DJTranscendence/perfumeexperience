@@ -43,7 +43,7 @@ export function ScentExperienceHero() {
 
         {/* Central Perfume Bottle - Fixed Anchor and Always Visible */}
         <div className="relative z-30 flex items-center justify-center pointer-events-none transition-all duration-1000 animate-in fade-in zoom-in-95 delay-300">
-          <div style={{ filter: 'drop-shadow(0 80px 160px rgba(0,0,0,0.1))' }}>
+          <div style={{ filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.12))' }}>
             <div className="absolute inset-0 bg-primary/5 blur-[200px] -z-10 rounded-full scale-125"></div>
             {/* Mobile size increased by 20% (from 195/312 to 234/375) */}
             <div className="relative w-[234px] h-[375px] md:w-[273px] md:h-[440px]">
