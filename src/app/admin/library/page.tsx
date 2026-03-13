@@ -1,24 +1,24 @@
-
 'use client';
 
 import { useState, useRef } from 'react';
 import { Header } from '@/components/layout/Header';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { Checkbox } from '@/components/ui/checkbox';
 import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
-import { collection, doc } from 'firebase/firestore';
-import { setDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { collection, doc, writeBatch } from 'firebase/firestore';
+import { setDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { uploadOptimizedImage } from '@/firebase/storage/upload-optimized';
-import { Loader2, Upload, Trash2, Image as ImageIcon } from 'lucide-react';
+import { Loader2, Upload, Trash2, Image as ImageIcon, CheckSquare, Square, X } from 'lucide-react';
 import Image from 'next/image';
 import { useToast } from '@/hooks/use-toast';
-import { deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 
 export default function ImageLibrary() {
   const db = useFirestore();
   const { toast } = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isUploading, setIsUploading] = useState(false);
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
 
   const imagesQuery = useMemoFirebase(() => collection(db, 'images'), [db]);
   const { data: images, isLoading } = useCollection(imagesQuery);
@@ -58,47 +58,163 @@ export default function ImageLibrary() {
 
   const handleDelete = (id: string) => {
     deleteDocumentNonBlocking(doc(db, 'images', id));
+    setSelectedIds(prev => {
+      const next = new Set(prev);
+      next.delete(id);
+      return next;
+    });
     toast({ title: 'Deleted', description: 'Image removed from library.' });
+  };
+
+  const handleBulkDelete = () => {
+    if (selectedIds.size === 0) return;
+    
+    selectedIds.forEach(id => {
+      deleteDocumentNonBlocking(doc(db, 'images', id));
+    });
+    
+    toast({ 
+      title: 'Bulk Action Complete', 
+      description: `${selectedIds.size} images removed from library.` 
+    });
+    setSelectedIds(new Set());
+  };
+
+  const toggleSelection = (id: string) => {
+    setSelectedIds(prev => {
+      const next = new Set(prev);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
+      return next;
+    });
+  };
+
+  const handleSelectAll = () => {
+    if (!images) return;
+    if (selectedIds.size === images.length) {
+      setSelectedIds(new Set());
+    } else {
+      setSelectedIds(new Set(images.map(img => img.id)));
+    }
   };
 
   return (
     <div className="min-h-screen bg-background pb-24">
       <Header />
       <main className="container mx-auto px-4 pt-32">
-        <div className="flex justify-between items-center mb-12">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-12">
           <div>
             <h1 className="text-4xl font-headline mb-2">Asset Library</h1>
             <p className="text-muted-foreground uppercase tracking-widest text-xs">Manage your olfactory imagery</p>
           </div>
-          <Button 
-            disabled={isUploading} 
-            onClick={() => fileInputRef.current?.click()}
-            className="rounded-none bg-primary hover:bg-primary/90"
-          >
-            {isUploading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Upload className="mr-2 h-4 w-4" />}
-            Upload Image
-          </Button>
-          <input type="file" ref={fileInputRef} className="hidden" accept="image/*" onChange={handleUpload} />
+          
+          <div className="flex gap-4 w-full md:w-auto">
+            {images && images.length > 0 && (
+              <Button 
+                variant="outline" 
+                onClick={handleSelectAll}
+                className="rounded-none border-primary/20 text-xs uppercase tracking-widest"
+              >
+                {selectedIds.size === images.length ? <X className="mr-2 h-4 w-4" /> : <CheckSquare className="mr-2 h-4 w-4" />}
+                {selectedIds.size === images.length ? 'Deselect All' : 'Select All'}
+              </Button>
+            )}
+            <Button 
+              disabled={isUploading} 
+              onClick={() => fileInputRef.current?.click()}
+              className="rounded-none bg-primary hover:bg-primary/90 flex-1 md:flex-none"
+            >
+              {isUploading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Upload className="mr-2 h-4 w-4" />}
+              Upload Image
+            </Button>
+            <input type="file" ref={fileInputRef} className="hidden" accept="image/*" onChange={handleUpload} />
+          </div>
         </div>
+
+        {/* Bulk Action Bar */}
+        {selectedIds.size > 0 && (
+          <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 animate-in slide-in-from-bottom-8 duration-300">
+            <Card className="flex items-center gap-6 px-6 py-4 rounded-none border-primary bg-secondary text-white shadow-2xl">
+              <span className="text-xs font-bold uppercase tracking-[0.2em]">
+                {selectedIds.size} Assets Selected
+              </span>
+              <div className="flex gap-2">
+                <Button 
+                  variant="destructive" 
+                  size="sm" 
+                  onClick={handleBulkDelete}
+                  className="rounded-none uppercase text-[10px] tracking-widest h-9"
+                >
+                  <Trash2 className="mr-2 h-3.5 w-3.5" />
+                  Delete Selected
+                </Button>
+                <Button 
+                  variant="ghost" 
+                  size="sm" 
+                  onClick={() => setSelectedIds(new Set())}
+                  className="rounded-none uppercase text-[10px] tracking-widest h-9 hover:bg-white/10 text-white"
+                >
+                  Cancel
+                </Button>
+              </div>
+            </Card>
+          </div>
+        )}
 
         {isLoading ? (
           <div className="flex justify-center py-24"><Loader2 className="w-12 h-12 animate-spin text-primary" /></div>
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
             {images?.map((img) => (
-              <Card key={img.id} className="group relative aspect-square overflow-hidden rounded-none border-primary/10 bg-muted">
-                <Image src={img.url} alt={img.name} fill className="object-cover transition-transform group-hover:scale-105" />
-                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
-                  <Button 
-                    variant="destructive" 
-                    size="icon" 
-                    className="h-8 w-8 rounded-none"
-                    onClick={() => handleDelete(img.id)}
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </Button>
-                </div>
-              </Card>
+              <div key={img.id} className="group relative">
+                <Card 
+                  className={`relative aspect-square overflow-hidden rounded-none border transition-all duration-300 ${
+                    selectedIds.has(img.id) 
+                      ? 'border-primary ring-2 ring-primary ring-offset-2' 
+                      : 'border-primary/10 bg-muted hover:border-primary/30'
+                  }`}
+                >
+                  <Image src={img.url} alt={img.name} fill className="object-cover transition-transform group-hover:scale-105" />
+                  
+                  {/* Overlay */}
+                  <div className={`absolute inset-0 transition-opacity flex flex-col items-center justify-center gap-4 ${
+                    selectedIds.has(img.id) ? 'bg-primary/20 opacity-100' : 'bg-black/40 opacity-0 group-hover:opacity-100'
+                  }`}>
+                    <Button 
+                      variant="destructive" 
+                      size="icon" 
+                      className="h-10 w-10 rounded-none shadow-lg"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleDelete(img.id);
+                      }}
+                    >
+                      <Trash2 className="h-5 w-5" />
+                    </Button>
+                  </div>
+
+                  {/* Checkbox Trigger Area */}
+                  <div 
+                    className="absolute inset-0 cursor-pointer" 
+                    onClick={() => toggleSelection(img.id)}
+                  />
+
+                  {/* Checkbox Visual */}
+                  <div className={`absolute top-3 left-3 z-20 pointer-events-none transition-opacity ${
+                    selectedIds.has(img.id) ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+                  }`}>
+                    <div className={`p-1 ${selectedIds.has(img.id) ? 'bg-primary text-white' : 'bg-white/80 text-secondary'}`}>
+                      {selectedIds.has(img.id) ? <CheckSquare className="h-4 w-4" /> : <Square className="h-4 w-4" />}
+                    </div>
+                  </div>
+                </Card>
+                <p className="mt-2 text-[10px] uppercase tracking-widest text-muted-foreground truncate px-1">
+                  {img.name}
+                </p>
+              </div>
             ))}
             {(!images || images.length === 0) && (
               <div className="col-span-full py-24 text-center border-2 border-dashed border-primary/20 bg-primary/5">
