@@ -2,11 +2,19 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Search, User, ShoppingBag, Menu, LogOut, Home, SearchCheck, Sparkles } from "lucide-react";
+import { Search, User, ShoppingBag, Menu, LogOut, Home, SearchCheck, Sparkles, Settings, ImageIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { useUser, useAuth } from "@/firebase";
 import { signOut } from "firebase/auth";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -55,6 +63,33 @@ export function Header() {
               <Sparkles className="w-3 h-3" />
               Create Your Signature Fragrance
             </Link>
+            
+            {user && (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" className="h-auto p-0 hover:bg-transparent hover:text-primary flex items-center gap-2 text-[10px] font-bold tracking-[0.3em] uppercase transition-colors">
+                    <Settings className="w-3 h-3" />
+                    Management
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" className="w-56 rounded-none border-primary/20 bg-background/95 backdrop-blur-xl">
+                  <DropdownMenuLabel className="font-headline text-lg">Studio Tools</DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <Link href="/admin/library">
+                    <DropdownMenuItem className="cursor-pointer focus:bg-primary/10">
+                      <ImageIcon className="mr-2 h-4 w-4" />
+                      <span>Asset Library</span>
+                    </DropdownMenuItem>
+                  </Link>
+                  <Link href="/admin/carousel">
+                    <DropdownMenuItem className="cursor-pointer focus:bg-primary/10">
+                      <Settings className="mr-2 h-4 w-4" />
+                      <span>Carousel Editor</span>
+                    </DropdownMenuItem>
+                  </Link>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            )}
           </nav>
         </div>
 
@@ -97,7 +132,13 @@ export function Header() {
           <Link href="/" onClick={() => setIsMenuOpen(false)}>Home</Link>
           <Link href="/perfumes" onClick={() => setIsMenuOpen(false)}>Find Your Fragrance</Link>
           <Link href="/signature" onClick={() => setIsMenuOpen(false)}>Create Your Signature Fragrance</Link>
-          {user && <button onClick={handleLogout} className="text-destructive py-2">Logout</button>}
+          {user && (
+            <>
+              <Link href="/admin/library" onClick={() => setIsMenuOpen(false)}>Asset Library</Link>
+              <Link href="/admin/carousel" onClick={() => setIsMenuOpen(false)}>Carousel Editor</Link>
+              <button onClick={handleLogout} className="text-destructive py-2">Logout</button>
+            </>
+          )}
         </div>
       )}
     </header>
