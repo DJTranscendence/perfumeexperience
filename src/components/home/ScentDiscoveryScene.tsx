@@ -86,13 +86,14 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0xf9f5ed);
-    scene.fog = new THREE.Fog(0xf9f5ed, 600, 4500);
+    // Push fog way back to keep cards clear
+    scene.fog = new THREE.Fog(0xf9f5ed, 2000, 8000);
 
     const camera = new THREE.PerspectiveCamera(
       50,
       container.current.clientWidth / container.current.clientHeight || 1,
       0.1,
-      5000
+      10000
     );
     camera.position.z = 900;
 
@@ -341,7 +342,8 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
           if (o instanceof THREE.Mesh) {
             const m = o.material as THREE.MeshStandardMaterial | THREE.MeshBasicMaterial;
             const baseOp = o.userData.baseOpacity ?? 1.0;
-            m.opacity = Math.max(0.65, depth) * baseOp; 
+            // Removed distance-based fading, tiles remain at baseOpacity (100% for main tiles)
+            m.opacity = baseOp; 
           }
         });
       });
