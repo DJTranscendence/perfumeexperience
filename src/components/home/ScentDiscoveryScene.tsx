@@ -217,7 +217,17 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
         side: THREE.DoubleSide
       });
       const mesh = new THREE.Mesh(geo, mat);
+      mesh.userData.baseOpacity = 1.0;
       group.add(mesh);
+
+      // Reflection Mesh
+      const reflectionMat = mat.clone();
+      const reflectionMesh = new THREE.Mesh(geo, reflectionMat);
+      reflectionMesh.scale.y = -1;
+      reflectionMesh.position.y = -tileH - 4; // Tiny gap below the card
+      reflectionMesh.userData.baseOpacity = 0.2; // Reflection is darker
+      reflectionMesh.userData.isReflection = true;
+      group.add(reflectionMesh);
 
       const labelTex = createTextTexture(note.label, 62, true, '#FFFFFF');
       if (labelTex) {
@@ -226,6 +236,7 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
         const labelMesh = new THREE.Mesh(labelGeo, labelMat);
         labelMesh.position.y = -260;
         labelMesh.position.z = 2;
+        labelMesh.userData.baseOpacity = 1.0;
         group.add(labelMesh);
       }
 
@@ -234,7 +245,7 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
         const ctaGeo = new THREE.PlaneGeometry(320, 80);
         const ctaMat = new THREE.MeshBasicMaterial({ map: ctaTex, transparent: true });
         const ctaMesh = new THREE.Mesh(ctaGeo, ctaMat);
-        ctaMesh.userData = { isButton: true };
+        ctaMesh.userData = { isButton: true, baseOpacity: 1.0 };
         ctaMesh.position.y = 260;
         ctaMesh.position.z = 2;
         group.add(ctaMesh);
@@ -321,8 +332,9 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
         t.traverse((o) => {
           if (o instanceof THREE.Mesh) {
             const m = o.material as THREE.MeshStandardMaterial | THREE.MeshBasicMaterial;
-            // Background elements opacity
-            m.opacity = Math.max(0.65, depth); 
+            const baseOp = o.userData.baseOpacity ?? 1.0;
+            // Apply depth fading modulated by the element's base opacity (reflection vs main card)
+            m.opacity = Math.max(0.65, depth) * baseOp; 
           }
         });
       });
