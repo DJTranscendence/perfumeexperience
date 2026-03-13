@@ -21,9 +21,6 @@ const SCENT_COLORS: Record<string, string> = {
   "Zesty Bergamot": "bg-[#F1F8E9] border-[#DCEDC8] text-secondary",
   "Fresh Lavender": "bg-[#F3E5F5] border-[#D1C4E9] text-secondary",
   "Green Tea": "bg-[#E8F5E9] border-[#C8E6C9] text-secondary",
-  "Labeling": "bg-neutral-100 border-neutral-200",
-  "Packaging": "bg-neutral-100 border-neutral-200",
-  "Registration": "bg-neutral-100 border-neutral-200",
 };
 
 const STAGES = [
@@ -94,7 +91,7 @@ export default function SignatureFragranceWorkshop() {
   const [selections, setSelections] = useState<Record<string, string>>({});
   const [isCompleted, setIsCompleted] = useState(false);
 
-  const stage = STAGES[currentStage];
+  const stage = STAGES[currentStage] || STAGES[0];
 
   const handleSelect = (option: string) => {
     setSelections(prev => ({ ...prev, [stage.id]: option }));
@@ -104,7 +101,7 @@ export default function SignatureFragranceWorkshop() {
     if (currentStage === STAGES.length - 1) {
       setIsCompleted(true);
     } else {
-      setCurrentStage(prev => prev + 1);
+      setCurrentStage(prev => Math.min(prev + 1, STAGES.length - 1));
     }
   };
 
@@ -250,6 +247,7 @@ export default function SignatureFragranceWorkshop() {
               {stage.options.map((option) => (
                 <button
                   key={option}
+                  type="button"
                   onClick={() => handleSelect(option)}
                   className={cn(
                     "p-8 text-center border transition-all duration-500 relative overflow-hidden group shadow-sm rounded-2xl",
@@ -275,8 +273,9 @@ export default function SignatureFragranceWorkshop() {
             <div className="flex flex-col sm:flex-row gap-6 w-full pt-8">
               <Button 
                 variant="ghost"
+                type="button"
                 disabled={currentStage === 0}
-                onClick={() => setCurrentStage(prev => prev - 1)}
+                onClick={() => setCurrentStage(prev => Math.max(0, prev - 1))}
                 className="flex-1 h-16 rounded-full bg-neutral-200 text-black hover:bg-neutral-300 uppercase tracking-[0.3em] text-[10px] font-bold transition-all shadow-md disabled:opacity-30"
               >
                 <ChevronLeft className="w-4 h-4 mr-2" />
@@ -284,6 +283,7 @@ export default function SignatureFragranceWorkshop() {
               </Button>
               <Button 
                 onClick={handleNext}
+                type="button"
                 className={cn(
                   "flex-1 h-16 rounded-full text-white font-bold uppercase tracking-[0.3em] text-[10px] shadow-lg transition-all active:scale-95",
                   "bg-[#2D5A27] hover:bg-[#23471E] shadow-[#2D5A27]/20"

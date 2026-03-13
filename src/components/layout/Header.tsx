@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Search, User, ShoppingBag, Menu, LogOut, Home, Sparkles, SearchCode } from "lucide-react";
+import { Search, User, ShoppingBag, Menu, LogOut, Home, Sparkles, SearchCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { useUser, useAuth } from "@/firebase";
@@ -26,7 +26,7 @@ export function Header() {
           
           <nav className="hidden lg:flex items-center gap-8 text-[10px] font-bold tracking-[0.3em] uppercase text-secondary/70">
             <Link href="/perfumes" className="hover:text-primary transition-colors hover:bg-transparent flex items-center gap-2">
-              <SearchCode className="w-3 h-3" />
+              <SearchCheck className="w-3 h-3" />
               Find Your Fragrance
             </Link>
             <Link href="/signature" className="hover:text-primary transition-colors hover:bg-transparent flex items-center gap-2">
