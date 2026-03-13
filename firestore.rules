@@ -1,46 +1,23 @@
+
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
      * THE MAROMA PERFUME EXPERIENCE - SECURITY ARCHITECTURE
-     *
-     * CORE PHILOSOPHY:
-     * This ruleset implements a hybrid security model designed for a high-quality product catalog combined with 
-     * personalized user experiences. It distinguishes clearly between public "Catalog Data" (read-only for users) 
-     * and private "User Data" (strictly owner-access only).
-     *
-     * DATA STRUCTURE:
-     * - Catalog Entities: Perfumes, Moods, Seasons, Occasions, NoteFamilies, Ingredients, and ScentNotes are stored 
-     *   in top-level collections. They are publicly accessible to allow discovery without requiring complex auth.
-     * - User Entities: UserProfiles are stored at /users/{userId}/userProfile. This path-based ownership ensures
-     *   that data is naturally siloed by the user's unique identifier (UID).
-     *
-     * KEY SECURITY DECISIONS:
-     * 1. Public Read/Restricted Write: All perfume catalog data is publicly readable (get/list). However, because 
-     *    the current schema does not define "admin" or "author" fields for these entities, writes are currently 
-     *    denied to prevent unauthorized modification of the product catalog.
-     * 2. Strict Path-Based Ownership: Access to UserProfiles is strictly tied to the {userId} in the path matching 
-     *    the authenticated request.auth.uid.
-     * 3. Relational Integrity: On creation of a UserProfile, the internal 'id' field must match the 'userId' in 
-     *    the document path. This ensures that the document's internal metadata remains consistent with its location.
-     * 4. Prototyping Flexibility: While authorization is strictly enforced, validation of non-relational fields 
-     *    (like scent profiles or names) is omitted to allow for rapid UI/UX iteration.
+     * v1.0.1 - Force re-deployment to resolve public collection listing errors.
      */
 
     // --- Helper Functions ---
 
-    /** @description Checks if the user is authenticated with Firebase Auth. */
     function isSignedIn() {
       return request.auth != null;
     }
 
-    /** @description Checks if the authenticated user's UID matches the provided userId. */
     function isOwner(userId) {
       return isSignedIn() && request.auth.uid == userId;
     }
 
-    /** @description Checks if the user owns the existing document for state-changing operations (update/delete). */
     function isExistingOwner(userId) {
       return resource != null && isOwner(userId);
     }
@@ -49,10 +26,6 @@ service cloud.firestore {
 
     /**
      * @description Publicly readable collection of Maroma perfumes.
-     * @path /perfumes/{perfumeId}
-     * @allow (get) Any user (including guest) can view a perfume detail.
-     * @deny (create) Unauthenticated or regular users cannot add perfumes.
-     * @principle Public read-only catalog access.
      */
     match /perfumes/{perfumeId} {
       allow get, list: if true;
@@ -61,9 +34,7 @@ service cloud.firestore {
 
     /**
      * @description Dynamic configuration for the discovery carousel tiles.
-     * @path /carouselTiles/{tileId}
-     * @allow (get, list) Publicly readable for the home screen experience.
-     * @allow (write) Restricted to signed-in users for administrative management.
+     * Explicitly allows get/list for all users.
      */
     match /carouselTiles/{tileId} {
       allow get, list: if true;
@@ -72,64 +43,37 @@ service cloud.firestore {
 
     /**
      * @description Library of all uploaded images.
-     * @path /images/{imageId}
-     * @allow (get, list) Publicly readable for asset discovery.
-     * @allow (write) Restricted to signed-in users for library management.
      */
     match /images/{imageId} {
       allow get, list: if true;
       allow create, update, delete: if isSignedIn();
     }
 
-    /**
-     * @description Collection of predefined moods for perfume classification.
-     * @path /moods/{moodId}
-     */
     match /moods/{moodId} {
       allow get, list: if true;
       allow create, update, delete: if false;
     }
 
-    /**
-     * @description Collection of predefined seasons for perfume classification.
-     * @path /seasons/{seasonId}
-     */
     match /seasons/{seasonId} {
       allow get, list: if true;
       allow create, update, delete: if false;
     }
 
-    /**
-     * @description Collection of predefined occasions for perfume classification.
-     * @path /occasions/{occasionId}
-     */
     match /occasions/{occasionId} {
       allow get, list: if true;
       allow create, update, delete: if false;
     }
 
-    /**
-     * @description Collection of predefined scent note families (e.g., Woody).
-     * @path /noteFamilies/{noteFamilyId}
-     */
     match /noteFamilies/{noteFamilyId} {
       allow get, list: if true;
       allow create, update, delete: if false;
     }
 
-    /**
-     * @description Collection of aromatic ingredients for visual panels.
-     * @path /ingredients/{ingredientId}
-     */
     match /ingredients/{ingredientId} {
       allow get, list: if true;
       allow create, update, delete: if false;
     }
 
-    /**
-     * @description Collection of specific scent notes mapped to perfumes.
-     * @path /scentNotes/{scentNoteId}
-     */
     match /scentNotes/{scentNoteId} {
       allow get, list: if true;
       allow create, update, delete: if false;
@@ -137,10 +81,6 @@ service cloud.firestore {
 
     /**
      * @description Private user profile and scent preference storage.
-     * @path /users/{userId}/userProfile
-     * @allow (create) User 'abc' creates a profile at /users/abc/userProfile with data.id == 'abc'.
-     * @deny (get) User 'abc' attempts to read /users/xyz/userProfile.
-     * @principle Strict path-based ownership and relational integrity.
      */
     match /users/{userId}/userProfile {
       allow get, list: if isOwner(userId);

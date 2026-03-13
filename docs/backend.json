@@ -185,50 +185,21 @@
     ]
   },
   "firestore": {
-    "structure": [
-      {
-        "path": "/images/{imageId}",
-        "definition": {
-          "entityName": "ImageMetadata",
-          "schema": { "$ref": "#/backend/entities/ImageMetadata" },
-          "description": "Library of all uploaded images."
-        }
-      },
-      {
-        "path": "/carouselTiles/{tileId}",
-        "definition": {
-          "entityName": "CarouselTile",
-          "schema": { "$ref": "#/backend/entities/CarouselTile" },
-          "description": "Dynamic configuration for the discovery carousel tiles."
-        }
-      },
-      {
-        "path": "/perfumes/{perfumeId}",
-        "definition": {
-          "entityName": "Perfume",
-          "schema": {
-            "$ref": "#/backend/entities/Perfume"
-          },
-          "description": "Collection of all Maroma Perfumes. Publicly readable."
-        }
-      },
-      {
-        "path": "/users/{userId}/userProfile",
-        "definition": {
-          "entityName": "UserProfile",
-          "schema": {
-            "$ref": "#/backend/entities/UserProfile"
-          },
-          "description": "User-specific document containing personalized profile and scent preferences.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier of the authenticated user, matching request.auth.uid."
-            }
-          ]
-        }
-      }
-    ],
-    "reasoning": "The structure maintains public read access for catalog and configuration data while securing private user preferences via path-based ownership."
+    "/images/{imageId}": {
+      "schema": { "$ref": "#/backend/entities/ImageMetadata" },
+      "description": "Library of all uploaded images."
+    },
+    "/carouselTiles/{tileId}": {
+      "schema": { "$ref": "#/backend/entities/CarouselTile" },
+      "description": "Dynamic configuration for the discovery carousel tiles."
+    },
+    "/perfumes/{perfumeId}": {
+      "schema": { "$ref": "#/backend/entities/Perfume" },
+      "description": "Collection of all Maroma Perfumes. Publicly readable."
+    },
+    "/users/{userId}/userProfile": {
+      "schema": { "$ref": "#/backend/entities/UserProfile" },
+      "description": "User-specific document containing personalized profile and scent preferences."
+    }
   }
 }
