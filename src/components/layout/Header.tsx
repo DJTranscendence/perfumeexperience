@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -90,7 +89,7 @@ export function Header() {
                   <Link href="/admin/library">
                     <DropdownMenuItem className="cursor-pointer focus:bg-primary/10">
                       <ImageIcon className="mr-2 h-4 w-4" />
-                      <span>Asset Library</span>
+                      <span>Image Library</span>
                     </DropdownMenuItem>
                   </Link>
                   <Link href="/admin/carousel">
@@ -126,7 +125,7 @@ export function Header() {
           ) : (
             <Link href="/login">
               <Button variant="ghost" size="icon" className="text-secondary/60 hover:text-primary hover:bg-transparent transition-colors">
-                <LogIn className="w-5 h-5" />
+                <User className="w-5 h-5" />
               </Button>
             </Link>
           )}
@@ -154,7 +153,7 @@ export function Header() {
           <Link href="/signature" onClick={() => setIsMenuOpen(false)}>Create Your Signature Fragrance</Link>
           {isAdmin && (
             <>
-              <Link href="/admin/library" onClick={() => setIsMenuOpen(false)}>Asset Library</Link>
+              <Link href="/admin/library" onClick={() => setIsMenuOpen(false)}>Image Library</Link>
               <Link href="/admin/carousel" onClick={() => setIsMenuOpen(false)}>Carousel Editor</Link>
             </>
           )}

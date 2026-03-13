@@ -4,9 +4,8 @@ import { useState, useRef } from 'react';
 import { Header } from '@/components/layout/Header';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { Checkbox } from '@/components/ui/checkbox';
 import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
-import { collection, doc, writeBatch } from 'firebase/firestore';
+import { collection, doc } from 'firebase/firestore';
 import { setDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { uploadOptimizedImage } from '@/firebase/storage/upload-optimized';
 import { Loader2, Upload, Trash2, Image as ImageIcon, CheckSquare, Square, X } from 'lucide-react';
@@ -107,8 +106,8 @@ export default function ImageLibrary() {
       <main className="container mx-auto px-4 pt-32">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-12">
           <div>
-            <h1 className="text-4xl font-headline mb-2">Asset Library</h1>
-            <p className="text-muted-foreground uppercase tracking-widest text-xs">Manage your olfactory imagery</p>
+            <h1 className="text-4xl font-headline mb-2">Image Library</h1>
+            <p className="text-muted-foreground uppercase tracking-widest text-xs">Manage the site images</p>
           </div>
           
           <div className="flex gap-4 w-full md:w-auto">
