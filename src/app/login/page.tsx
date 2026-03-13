@@ -1,7 +1,6 @@
-
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Header } from '@/components/layout/Header';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -13,7 +12,6 @@ import { setDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { useRouter } from 'next/navigation';
 import { Loader2, ArrowRight, UserPlus, LogIn } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import { useEffect } from 'react';
 
 export default function LoginPage() {
   const [isLogin, setIsLogin] = useState(true);
@@ -22,6 +20,7 @@ export default function LoginPage() {
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const hasCreatedProfile = useRef(false);
   
   const auth = useAuth();
   const db = useFirestore();
@@ -29,36 +28,43 @@ export default function LoginPage() {
   const router = useRouter();
   const { toast } = useToast();
 
-  // Redirect if already logged in
+  // Redirect if already logged in and not in the middle of a signup process
   useEffect(() => {
-    if (user && !user.isAnonymous) {
+    if (user && !user.isAnonymous && isLogin) {
       router.push('/profile');
     }
-  }, [user, router]);
+  }, [user, isLogin, router]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    if (isLogin) {
-      initiateEmailSignIn(auth, email, password);
-      // Auth state change will be handled by provider and trigger redirect
-    } else {
-      initiateEmailSignUp(auth, email, password);
-      // For sign up, we'll wait for the user object to appear to create the profile
-    }
+    const action = isLogin 
+      ? initiateEmailSignIn(auth, email, password)
+      : initiateEmailSignUp(auth, email, password);
+
+    action.catch((error: any) => {
+      setIsSubmitting(false);
+      toast({
+        variant: "destructive",
+        title: "Authentication Error",
+        description: error.message || "Failed to authenticate. Please check your credentials.",
+      });
+    });
   };
 
   // Profile creation listener for new signups
   useEffect(() => {
-    if (user && !user.isAnonymous && !isLogin) {
+    if (user && !user.isAnonymous && !isLogin && !hasCreatedProfile.current) {
+      hasCreatedProfile.current = true;
+      
       const userProfileRef = doc(db, 'users', user.uid, 'userProfile');
       setDocumentNonBlocking(userProfileRef, {
         id: user.uid,
         email: user.email,
         firstName: firstName || 'Maroma',
         lastName: lastName || 'Connoisseur',
-        role: 'user', // Default role
+        role: 'user',
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
         warmthPreference: 50,
@@ -71,6 +77,7 @@ export default function LoginPage() {
         title: "Welcome to Maroma",
         description: "Your sensory journey begins now.",
       });
+      
       router.push('/profile');
     }
   }, [user, isLogin, db, firstName, lastName, router, toast]);
@@ -150,7 +157,10 @@ export default function LoginPage() {
               <div className="text-center pt-4">
                 <button 
                   type="button"
-                  onClick={() => setIsLogin(!isLogin)}
+                  onClick={() => {
+                    setIsLogin(!isLogin);
+                    setIsSubmitting(false);
+                  }}
                   className="text-[10px] uppercase tracking-widest font-bold text-secondary/60 hover:text-primary transition-colors"
                 >
                   {isLogin ? "Don't have an account? Create one" : "Already have an account? Sign In"}
