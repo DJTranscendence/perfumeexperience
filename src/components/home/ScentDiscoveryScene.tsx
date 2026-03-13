@@ -76,7 +76,7 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0xf9f5ed);
-    // Reduced fog by pushing the far plane significantly further out
+    // Fog setting for perspective depth
     scene.fog = new THREE.Fog(0xf9f5ed, 600, 4500);
 
     const camera = new THREE.PerspectiveCamera(
@@ -205,11 +205,11 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
       const group = new THREE.Group();
       group.userData = { label: note.label, description: note.description, index: i };
 
+      // Main Card Mesh
       const tex = loader.load(note.url, (t) => {
         t.colorSpace = THREE.SRGBColorSpace;
         t.needsUpdate = true;
       });
-
       const mat = new THREE.MeshStandardMaterial({
         map: tex,
         roughness: 0.3,
@@ -217,9 +217,23 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
         transparent: true,
         side: THREE.DoubleSide
       });
-
       const mesh = new THREE.Mesh(geo, mat);
       group.add(mesh);
+
+      // --- ADD DROP SHADOW MESH ---
+      // We create a slightly larger, dark, transparent plane behind the card
+      const shadowMat = new THREE.MeshBasicMaterial({
+        color: 0x000000,
+        transparent: true,
+        opacity: 0.15, // Subtle shadow
+        side: THREE.DoubleSide
+      });
+      const shadowMesh = new THREE.Mesh(geo, shadowMat);
+      shadowMesh.position.z = -15; // Positioned behind the main card
+      shadowMesh.position.x = 10;  // Slightly offset to the right
+      shadowMesh.position.y = -10; // Slightly offset downwards
+      shadowMesh.scale.set(1.02, 1.02, 1); // Slightly larger
+      group.add(shadowMesh);
 
       const labelTex = createTextTexture(note.label, 62, true, '#FFFFFF');
       if (labelTex) {
@@ -316,7 +330,6 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
         t.position.z = Math.cos(angle) * radius - radius;
         t.rotation.y = -angle;
 
-        // Adjusted depth calculation to allow background cards to remain more visible
         const depth = Math.max(0, 1 - Math.abs(t.position.z) / 3500);
         const scale = 0.5 + depth * 0.7;
         t.scale.setScalar(scale);
@@ -324,7 +337,7 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
         t.traverse((o) => {
           if (o instanceof THREE.Mesh) {
             const m = o.material as THREE.MeshStandardMaterial | THREE.MeshBasicMaterial;
-            // Higher minimum opacity for background elements
+            // Background elements opacity
             m.opacity = Math.max(0.65, depth); 
           }
         });
