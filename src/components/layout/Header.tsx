@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { Search, User, ShoppingBag, Menu, LogOut, Home, Sparkles, SearchCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
@@ -16,12 +17,32 @@ export function Header() {
     signOut(auth);
   };
 
+  const WORD_LOGO = "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Maroma%20Logo%2FMaroma%20WORD%20only%202025-01.png?alt=media&token=8ef775b6-650d-49d5-92d5-c76b3ee99e6b";
+  const EMBLEM_LOGO = "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Maroma%20Logo%2FLOGO%20only%20NEW%20TRANS%202025.png?alt=media&token=8e61bd32-9371-47aa-ad9e-fd22aea3413d";
+
   return (
     <header className="fixed top-0 z-[100] w-full bg-background/40 backdrop-blur-xl border-b border-primary/20">
       <div className="container mx-auto px-4 h-20 flex items-center justify-between">
         <div className="flex items-center gap-12">
-          <Link href="/" className="text-2xl font-headline tracking-[0.3em] text-secondary uppercase font-bold">
-            Maroma
+          <Link href="/" className="flex items-center gap-3 group">
+            <div className="relative w-8 h-8 md:w-10 md:h-10">
+              <Image 
+                src={EMBLEM_LOGO} 
+                alt="Maroma Emblem"
+                fill
+                className="object-contain"
+                priority
+              />
+            </div>
+            <div className="relative w-28 h-6 md:w-36 md:h-8">
+              <Image 
+                src={WORD_LOGO} 
+                alt="Maroma"
+                fill
+                className="object-contain"
+                priority
+              />
+            </div>
           </Link>
           
           <nav className="hidden lg:flex items-center gap-8 text-[10px] font-bold tracking-[0.3em] uppercase text-secondary/70">
