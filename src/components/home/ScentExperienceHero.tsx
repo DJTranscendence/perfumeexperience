@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
 const BOTTLE_IMAGE_URL = "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Perfume%20bottle%20%2B%20quantity.png?alt=media&token=a78e8217-29c3-4fcc-8003-a33b2e647d14";
 
 export function ScentExperienceHero() {
-  const [selectedNote, setSelectedNote] = useState<{ label: string; description: string } | null>(null);
+  const [selectedNote, setSelectedNote] = useState<{ label: string; description: string; url: string } | null>(null);
   const router = useRouter();
 
   return (
@@ -45,7 +45,6 @@ export function ScentExperienceHero() {
         <div className="relative z-30 flex items-center justify-center pointer-events-none transition-all duration-1000 animate-in fade-in zoom-in-95 delay-300">
           <div style={{ filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.12))' }}>
             <div className="absolute inset-0 bg-primary/5 blur-[200px] -z-10 rounded-full scale-125"></div>
-            {/* Mobile size increased by 20% (from 195/312 to 234/375) */}
             <div className="relative w-[234px] h-[375px] md:w-[273px] md:h-[440px]">
               <Image 
                 src={BOTTLE_IMAGE_URL} 
@@ -73,41 +72,55 @@ export function ScentExperienceHero() {
 
       {/* Olfactory Discovery Modal */}
       <Dialog open={!!selectedNote} onOpenChange={(open) => !open && setSelectedNote(null)}>
-        <DialogContent className="max-w-md rounded-none border-primary/20 bg-background/95 backdrop-blur-xl">
-          <DialogHeader className="text-center pt-8">
-            <span className="text-xs uppercase tracking-[0.3em] text-secondary mb-2 block">Olfactory Note</span>
-            <DialogTitle className="text-4xl font-headline mb-4">{selectedNote?.label}</DialogTitle>
-            <DialogDescription className="text-lg text-muted-foreground leading-relaxed italic">
-              "{selectedNote?.description}"
-            </DialogDescription>
-          </DialogHeader>
-          
-          <div className="py-8 text-center border-t border-primary/10 mt-8">
-            <p className="text-xs uppercase tracking-[0.2em] font-bold text-foreground">
-              Explore fragrances with this essence?
-            </p>
+        <DialogContent className="max-w-md rounded-none border-primary/20 bg-background/95 backdrop-blur-xl p-0 overflow-hidden">
+          <div className="relative w-full aspect-video bg-muted">
+            {selectedNote?.url && (
+              <Image 
+                src={selectedNote.url} 
+                alt={selectedNote.label} 
+                fill 
+                className="object-cover"
+              />
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-background/95 to-transparent"></div>
           </div>
+          
+          <div className="px-8 pb-8 -mt-12 relative z-10">
+            <DialogHeader className="text-center">
+              <span className="text-xs uppercase tracking-[0.3em] text-secondary mb-2 block">Olfactory Note</span>
+              <DialogTitle className="text-4xl font-headline mb-4">{selectedNote?.label}</DialogTitle>
+              <DialogDescription className="text-lg text-muted-foreground leading-relaxed italic">
+                "{selectedNote?.description}"
+              </DialogDescription>
+            </DialogHeader>
+            
+            <div className="py-6 text-center border-t border-primary/10 mt-6">
+              <p className="text-[10px] uppercase tracking-[0.2em] font-bold text-foreground">
+                Explore fragrances with this essence?
+              </p>
+            </div>
 
-          <DialogFooter className="flex flex-col sm:flex-row gap-4 justify-center sm:justify-center pt-4">
-            <Button 
-              variant="outline" 
-              className="rounded-full border-primary text-primary hover:bg-primary/5 uppercase tracking-widest text-xs px-8 h-12"
-              onClick={() => setSelectedNote(null)}
-            >
-              Keep Exploring
-            </Button>
-            <Button 
-              className="rounded-full bg-secondary hover:bg-secondary/90 text-white uppercase tracking-widest text-xs px-8 h-12 font-bold"
-              onClick={() => {
-                if (selectedNote) {
-                  router.push(`/perfumes?search=${encodeURIComponent(selectedNote.label)}`);
-                  setSelectedNote(null);
-                }
-              }}
-            >
-              View Collection
-            </Button>
-          </DialogFooter>
+            <DialogFooter className="flex flex-col sm:flex-row gap-4 justify-center sm:justify-center pt-2">
+              <Button 
+                variant="outline" 
+                className="rounded-full border-primary text-primary hover:bg-primary/5 uppercase tracking-widest text-[10px] px-8 h-12"
+                onClick={() => setSelectedNote(null)}
+              >
+                Keep Exploring
+              </Button>
+              <Button 
+                className="rounded-full bg-secondary hover:bg-secondary/90 text-white uppercase tracking-widest text-[10px] px-8 h-12 font-bold"
+                onClick={() => {
+                  if (selectedNote) {
+                    router.push(`/perfumes?search=${encodeURIComponent(selectedNote.label)}`);
+                    setSelectedNote(null);
+                  }
+                }}
+              >
+                View Collection
+              </Button>
+            </DialogFooter>
+          </div>
         </DialogContent>
       </Dialog>
     </section>

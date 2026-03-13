@@ -66,7 +66,7 @@ const DEFAULT_NOTES: NoteInfo[] = [
 ];
 
 interface ScentDiscoverySceneProps {
-  onSelectNote: (note: { label: string; description: string }) => void;
+  onSelectNote: (note: { label: string; description: string; url: string }) => void;
 }
 
 export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) {
@@ -86,7 +86,6 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0xf9f5ed);
-    // Push fog way back to keep cards clear
     scene.fog = new THREE.Fog(0xf9f5ed, 2000, 8000);
 
     const camera = new THREE.PerspectiveCamera(
@@ -213,7 +212,7 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
 
     activeNotes.forEach((note, i) => {
       const group = new THREE.Group();
-      group.userData = { label: note.label, description: note.description, index: i };
+      group.userData = { label: note.label, description: note.description, url: note.url, index: i };
 
       const tex = loader.load(note.url, (t) => {
         t.colorSpace = THREE.SRGBColorSpace;
@@ -231,12 +230,12 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
       group.add(mesh);
 
       const reflectionMat = mat.clone() as THREE.MeshStandardMaterial;
-      reflectionMat.roughness = 0.9; // Higher roughness to simulate "blur"
+      reflectionMat.roughness = 0.9;
       reflectionMat.metalness = 0.0;
       const reflectionMesh = new THREE.Mesh(geo, reflectionMat);
       reflectionMesh.scale.y = -1;
       reflectionMesh.position.y = -tileH - 4;
-      reflectionMesh.userData.baseOpacity = 0.08; // Reduced opacity for subtle look
+      reflectionMesh.userData.baseOpacity = 0.08;
       reflectionMesh.userData.isReflection = true;
       group.add(reflectionMesh);
 
@@ -310,7 +309,8 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
           if (obj instanceof THREE.Group) {
             onSelectNote({
               label: obj.userData.label,
-              description: obj.userData.description
+              description: obj.userData.description,
+              url: obj.userData.url
             });
           }
         }
