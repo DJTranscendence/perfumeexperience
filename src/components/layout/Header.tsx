@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Search, User, ShoppingBag, Menu, LogOut, Home, Sparkles, SearchCheck } from "lucide-react";
+import { Search, User, ShoppingBag, Menu, LogOut, Home, SearchCheck, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { useUser, useAuth } from "@/firebase";
@@ -24,8 +24,9 @@ export function Header() {
     <header className="fixed top-0 z-[100] w-full bg-background/40 backdrop-blur-xl border-b border-primary/20">
       <div className="container mx-auto px-4 h-20 flex items-center justify-between">
         <div className="flex items-center gap-12">
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="relative w-8 h-8 md:w-10 md:h-10">
+          {/* Logo Link with 65% size reduction and 7mm left shift */}
+          <Link href="/" className="flex items-center gap-2 group -ml-[7mm]">
+            <div className="relative w-5 h-5 md:w-7 md:h-7">
               <Image 
                 src={EMBLEM_LOGO} 
                 alt="Maroma Emblem"
@@ -34,7 +35,7 @@ export function Header() {
                 priority
               />
             </div>
-            <div className="relative w-28 h-6 md:w-36 md:h-8">
+            <div className="relative w-18 h-4 md:w-24 md:h-6">
               <Image 
                 src={WORD_LOGO} 
                 alt="Maroma"
