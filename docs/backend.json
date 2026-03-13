@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "Perfume": {
@@ -85,172 +86,34 @@
         "earthiness"
       ]
     },
-    "Mood": {
+    "ImageMetadata": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Mood",
+      "title": "ImageMetadata",
       "type": "object",
-      "description": "Represents a mood or feeling associated with perfumes, used for filtering and classification.",
+      "description": "Stores metadata for images uploaded to Firebase Storage for the library.",
       "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the Mood entity."
-        },
-        "name": {
-          "type": "string",
-          "description": "The name of the mood (e.g., 'Relaxing', 'Energizing')."
-        },
-        "description": {
-          "type": "string",
-          "description": "A brief description of the mood."
-        }
+        "id": { "type": "string" },
+        "url": { "type": "string", "format": "uri" },
+        "name": { "type": "string" },
+        "size": { "type": "number" },
+        "type": { "type": "string" },
+        "uploadedAt": { "type": "string", "format": "date-time" }
       },
-      "required": [
-        "id",
-        "name",
-        "description"
-      ]
+      "required": ["id", "url", "name", "uploadedAt"]
     },
-    "Season": {
+    "CarouselTile": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Season",
+      "title": "CarouselTile",
       "type": "object",
-      "description": "Represents a season of the year associated with perfumes, used for filtering and classification.",
+      "description": "Configuration for a single card in the home screen 3D scent discovery scene.",
       "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the Season entity."
-        },
-        "name": {
-          "type": "string",
-          "description": "The name of the season (e.g., 'Spring', 'Winter')."
-        },
-        "description": {
-          "type": "string",
-          "description": "A brief description of the season."
-        }
+        "id": { "type": "string" },
+        "label": { "type": "string" },
+        "description": { "type": "string" },
+        "url": { "type": "string", "format": "uri" },
+        "order": { "type": "number" }
       },
-      "required": [
-        "id",
-        "name",
-        "description"
-      ]
-    },
-    "Occasion": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Occasion",
-      "type": "object",
-      "description": "Represents an occasion or event associated with perfumes, used for filtering and classification.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the Occasion entity."
-        },
-        "name": {
-          "type": "string",
-          "description": "The name of the occasion (e.g., 'Evening', 'Casual Day')."
-        },
-        "description": {
-          "type": "string",
-          "description": "A brief description of the occasion."
-        }
-      },
-      "required": [
-        "id",
-        "name",
-        "description"
-      ]
-    },
-    "NoteFamily": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "NoteFamily",
-      "type": "object",
-      "description": "Represents a family of scent notes (e.g., Floral, Woody, Oriental), used for structured filtering and classification.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the NoteFamily entity."
-        },
-        "name": {
-          "type": "string",
-          "description": "The name of the note family (e.g., 'Citrus', 'Spicy')."
-        },
-        "description": {
-          "type": "string",
-          "description": "A brief description of the note family."
-        }
-      },
-      "required": [
-        "id",
-        "name",
-        "description"
-      ]
-    },
-    "Ingredient": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Ingredient",
-      "type": "object",
-      "description": "Represents a distinct aromatic ingredient used in perfumes, with its associated visual image.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the Ingredient entity."
-        },
-        "name": {
-          "type": "string",
-          "description": "The common name of the ingredient (e.g., 'Sandalwood', 'Bergamot')."
-        },
-        "description": {
-          "type": "string",
-          "description": "A description of the ingredient's scent profile and characteristics."
-        },
-        "imageUrl": {
-          "type": "string",
-          "description": "The URL to an image representing the ingredient for visual scent panels.",
-          "format": "uri"
-        }
-      },
-      "required": [
-        "id",
-        "name",
-        "description",
-        "imageUrl"
-      ]
-    },
-    "ScentNote": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "ScentNote",
-      "type": "object",
-      "description": "Represents a specific scent note within a perfume, linking an ingredient to its position (top, heart, base) and specific role in that perfume.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the ScentNote entity."
-        },
-        "perfumeId": {
-          "type": "string",
-          "description": "Reference to the Perfume this scent note belongs to. (Relationship: Perfume 1:N ScentNote)"
-        },
-        "ingredientId": {
-          "type": "string",
-          "description": "Reference to the Ingredient that makes up this scent note. (Relationship: Ingredient 1:N ScentNote)"
-        },
-        "noteType": {
-          "type": "string",
-          "description": "The position of the note in the perfume's scent pyramid (Top, Heart, or Base).",
-          "format": "enum"
-        },
-        "description": {
-          "type": "string",
-          "description": "A specific description of how this ingredient presents in this particular perfume at its designated note type."
-        }
-      },
-      "required": [
-        "id",
-        "perfumeId",
-        "ingredientId",
-        "noteType",
-        "description"
-      ]
+      "required": ["id", "label", "description", "url", "order"]
     },
     "UserProfile": {
       "$schema": "http://json-schema.org/draft-07/schema#",
@@ -324,109 +187,29 @@
   "firestore": {
     "structure": [
       {
+        "path": "/images/{imageId}",
+        "definition": {
+          "entityName": "ImageMetadata",
+          "schema": { "$ref": "#/backend/entities/ImageMetadata" },
+          "description": "Library of all uploaded images."
+        }
+      },
+      {
+        "path": "/carouselTiles/{tileId}",
+        "definition": {
+          "entityName": "CarouselTile",
+          "schema": { "$ref": "#/backend/entities/CarouselTile" },
+          "description": "Dynamic configuration for the discovery carousel tiles."
+        }
+      },
+      {
         "path": "/perfumes/{perfumeId}",
         "definition": {
           "entityName": "Perfume",
           "schema": {
             "$ref": "#/backend/entities/Perfume"
           },
-          "description": "Collection of all Maroma Perfumes. Publicly readable. Includes denormalized IDs for Mood, Season, Occasion, and NoteFamily relationships."
-        }
-      },
-      {
-        "path": "/moods/{moodId}",
-        "definition": {
-          "entityName": "Mood",
-          "schema": {
-            "$ref": "#/backend/entities/Mood"
-          },
-          "description": "Collection of predefined moods. Publicly readable, used for filtering perfumes.",
-          "params": [
-            {
-              "name": "moodId",
-              "description": "Unique identifier for a specific mood."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/seasons/{seasonId}",
-        "definition": {
-          "entityName": "Season",
-          "schema": {
-            "$ref": "#/backend/entities/Season"
-          },
-          "description": "Collection of predefined seasons. Publicly readable, used for filtering perfumes.",
-          "params": [
-            {
-              "name": "seasonId",
-              "description": "Unique identifier for a specific season."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/occasions/{occasionId}",
-        "definition": {
-          "entityName": "Occasion",
-          "schema": {
-            "$ref": "#/backend/entities/Occasion"
-          },
-          "description": "Collection of predefined occasions. Publicly readable, used for filtering perfumes.",
-          "params": [
-            {
-              "name": "occasionId",
-              "description": "Unique identifier for a specific occasion."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/noteFamilies/{noteFamilyId}",
-        "definition": {
-          "entityName": "NoteFamily",
-          "schema": {
-            "$ref": "#/backend/entities/NoteFamily"
-          },
-          "description": "Collection of predefined scent note families. Publicly readable, used for structured filtering.",
-          "params": [
-            {
-              "name": "noteFamilyId",
-              "description": "Unique identifier for a specific note family."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/ingredients/{ingredientId}",
-        "definition": {
-          "entityName": "Ingredient",
-          "schema": {
-            "$ref": "#/backend/entities/Ingredient"
-          },
-          "description": "Collection of aromatic ingredients. Publicly readable, used for visual scent panels.",
-          "params": [
-            {
-              "name": "ingredientId",
-              "description": "Unique identifier for a specific ingredient."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/scentNotes/{scentNoteId}",
-        "definition": {
-          "entityName": "ScentNote",
-          "schema": {
-            "$ref": "#/backend/entities/ScentNote"
-          },
-          "description": "Collection of specific scent notes within perfumes. Publicly readable. Links to Perfume and Ingredient entities for detailed scent profiles.",
-          "params": [
-            {
-              "name": "scentNoteId",
-              "description": "Unique identifier for a specific scent note."
-            }
-          ]
+          "description": "Collection of all Maroma Perfumes. Publicly readable."
         }
       },
       {
@@ -436,7 +219,7 @@
           "schema": {
             "$ref": "#/backend/entities/UserProfile"
           },
-          "description": "User-specific document containing personalized profile and scent preferences. Access is restricted to the authenticated user whose UID matches '{userId}'. This structure ensures Authorization Independence as access is determined by the path parameter and request.auth.uid.",
+          "description": "User-specific document containing personalized profile and scent preferences.",
           "params": [
             {
               "name": "userId",
@@ -446,6 +229,6 @@
         }
       }
     ],
-    "reasoning": "The Firestore data structure for 'The Maroma Perfume Experience' application is designed with strong adherence to the core design principles, focusing on security, scalability, and debuggability. All static catalog data, including Perfumes, Moods, Seasons, Occasions, Note Families, Ingredients, and Scent Notes, resides in root-level collections. This design ensures that all documents within these collections share a homogeneous security posture: public readability for all authenticated and unauthenticated users. This approach simplifies security rules significantly, allowing for a straightforward 'allow read: if true;' rule for these public collections.\n\n**Authorization Independence:** This structure explicitly achieves Authorization Independence by two key mechanisms:\n\n1.  **Public Data Segregation:** All catalog-related entities (Perfume, Mood, Season, Occasion, NoteFamily, Ingredient, ScentNote) are placed in top-level collections. Their access is global and public, meaning no `get()` operations are required in security rules to determine authorization based on parent or related documents. Each document in these collections contains all necessary data for its display and basic filtering, and its authorization context is simply 'publicly available'.\n\n2.  **Path-Based Ownership for User Profiles:** For `UserProfile` data, which is inherently private, authorization is achieved through strict path-based ownership: `/users/{userId}/userProfile`. The `{userId}` wildcard in the path directly corresponds to `request.auth.uid`. This means that a user can only read or write to the `userProfile` document whose path matches their authenticated UID. No cross-document `get()` calls are necessary in the rules for `UserProfile` access, as all authorization context is directly embedded in the request path and `request.auth.uid`. The `UserProfile` document itself is expected to have an `id` field matching this `userId` for consistency.\n\n**QAPs (Queries as Permissions) Support:**\n\n*   **Public Catalog Collections:** For `/perfumes`, `/moods`, `/seasons`, `/occasions`, `/noteFamilies`, `/ingredients`, and `/scentNotes`, the `allow read: if true;` rule inherently supports QAPs. Any `list` query on these collections will return all documents that satisfy the query, and the rule explicitly permits reading them all. Client-side filtering or Firestore queries using `where` clauses will then narrow down the results from this publicly accessible dataset.\n*   **Private UserProfile:** For `/users/{userId}/userProfile`, the rule `allow read, write: if request.auth.uid == userId;` ensures QAPs. A user can only successfully query for their *own* profile. Any attempt to `list` documents from the `/users` collection or `get` another user's profile will be denied by the rule, effectively acting as a secure filter. This adheres to the principle that rules are not filters, but rather enforce what *can* be accessed, and the client application is responsible for requesting only what it's authorized to receive.\n\nThis design leverages structural segregation to ensure homogeneous security postures within collections and denormalizes authorization context to eliminate problematic `get()` calls in rules, thereby creating a highly debuggable, secure, and performant Firestore backend."
+    "reasoning": "The structure maintains public read access for catalog and configuration data while securing private user preferences via path-based ownership."
   }
 }

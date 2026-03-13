@@ -1,7 +1,10 @@
+
 "use client";
 
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
+import { useCollection, useFirestore, useMemoFirebase } from "@/firebase";
+import { collection } from "firebase/firestore";
 
 interface NoteInfo {
   label: string;
@@ -9,7 +12,7 @@ interface NoteInfo {
   url: string;
 }
 
-const NOTES: NoteInfo[] = [
+const DEFAULT_NOTES: NoteInfo[] = [
   {
     label: "100% Natural",
     description: "Pure, botanical essences crafted without synthetic compromise for a truly organic sensory experience.",
@@ -69,13 +72,20 @@ interface ScentDiscoverySceneProps {
 export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) {
   const container = useRef<HTMLDivElement>(null);
   const requestRef = useRef<number>(0);
+  const db = useFirestore();
+  
+  const tilesQuery = useMemoFirebase(() => collection(db, 'carouselTiles'), [db]);
+  const { data: remoteTiles } = useCollection(tilesQuery);
+  
+  const activeNotes = remoteTiles && remoteTiles.length > 0 
+    ? [...remoteTiles].sort((a, b) => a.order - b.order) 
+    : DEFAULT_NOTES;
 
   useEffect(() => {
-    if (!container.current) return;
+    if (!container.current || !activeNotes.length) return;
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0xf9f5ed);
-    // Fog setting for perspective depth
     scene.fog = new THREE.Fog(0xf9f5ed, 600, 4500);
 
     const camera = new THREE.PerspectiveCamera(
@@ -168,7 +178,7 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
 
     const tiles: THREE.Group[] = [];
     const radius = 950;
-    const spacing = (Math.PI * 2) / NOTES.length;
+    const spacing = (Math.PI * 2) / activeNotes.length;
     const tileW = 350;
     const tileH = 620;
 
@@ -200,11 +210,10 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
     }
     geo.setAttribute('uv', new THREE.BufferAttribute(uvArray, 2));
 
-    NOTES.forEach((note, i) => {
+    activeNotes.forEach((note, i) => {
       const group = new THREE.Group();
       group.userData = { label: note.label, description: note.description, index: i };
 
-      // Main Card Mesh
       const tex = loader.load(note.url, (t) => {
         t.colorSpace = THREE.SRGBColorSpace;
         t.needsUpdate = true;
@@ -220,12 +229,11 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
       mesh.userData.baseOpacity = 1.0;
       group.add(mesh);
 
-      // Reflection Mesh
       const reflectionMat = mat.clone();
       const reflectionMesh = new THREE.Mesh(geo, reflectionMat);
       reflectionMesh.scale.y = -1;
-      reflectionMesh.position.y = -tileH - 4; // Tiny gap below the card
-      reflectionMesh.userData.baseOpacity = 0.2; // Reflection is darker
+      reflectionMesh.position.y = -tileH - 4;
+      reflectionMesh.userData.baseOpacity = 0.2;
       reflectionMesh.userData.isReflection = true;
       group.add(reflectionMesh);
 
@@ -333,7 +341,6 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
           if (o instanceof THREE.Mesh) {
             const m = o.material as THREE.MeshStandardMaterial | THREE.MeshBasicMaterial;
             const baseOp = o.userData.baseOpacity ?? 1.0;
-            // Apply depth fading modulated by the element's base opacity (reflection vs main card)
             m.opacity = Math.max(0.65, depth) * baseOp; 
           }
         });
@@ -373,7 +380,7 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
       renderer.dispose();
       geo.dispose();
     };
-  }, [onSelectNote]);
+  }, [onSelectNote, activeNotes]);
 
   return <div ref={container} className="absolute inset-0 w-full h-full" />;
 }
