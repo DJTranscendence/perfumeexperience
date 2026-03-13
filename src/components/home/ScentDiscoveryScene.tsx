@@ -230,11 +230,13 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
       mesh.userData.baseOpacity = 1.0;
       group.add(mesh);
 
-      const reflectionMat = mat.clone();
+      const reflectionMat = mat.clone() as THREE.MeshStandardMaterial;
+      reflectionMat.roughness = 0.9; // Higher roughness to simulate "blur"
+      reflectionMat.metalness = 0.0;
       const reflectionMesh = new THREE.Mesh(geo, reflectionMat);
       reflectionMesh.scale.y = -1;
       reflectionMesh.position.y = -tileH - 4;
-      reflectionMesh.userData.baseOpacity = 0.2;
+      reflectionMesh.userData.baseOpacity = 0.08; // Reduced opacity for subtle look
       reflectionMesh.userData.isReflection = true;
       group.add(reflectionMesh);
 
@@ -342,7 +344,6 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
           if (o instanceof THREE.Mesh) {
             const m = o.material as THREE.MeshStandardMaterial | THREE.MeshBasicMaterial;
             const baseOp = o.userData.baseOpacity ?? 1.0;
-            // Removed distance-based fading, tiles remain at baseOpacity (100% for main tiles)
             m.opacity = baseOp; 
           }
         });
