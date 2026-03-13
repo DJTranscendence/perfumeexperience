@@ -5,7 +5,7 @@ service cloud.firestore {
 
     /**
      * THE MAROMA PERFUME EXPERIENCE - SECURITY ARCHITECTURE
-     * v1.1.0 - Role-based access control (Admin/User).
+     * v1.2.0 - Fixed user profile path segments.
      */
 
     // --- Helper Functions ---
@@ -24,7 +24,7 @@ service cloud.firestore {
 
     function isAdmin() {
       return isSignedIn() && 
-        get(/databases/$(database)/documents/users/$(request.auth.uid)/userProfile).data.role == 'admin';
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
     }
 
     // --- Collection Rules ---
@@ -57,7 +57,7 @@ service cloud.firestore {
     /**
      * @description Private user profile and scent preference storage.
      */
-    match /users/{userId}/userProfile {
+    match /users/{userId} {
       allow get, list: if isOwner(userId);
       allow create: if isOwner(userId) && request.resource.data.id == userId;
       allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;

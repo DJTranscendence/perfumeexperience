@@ -189,7 +189,7 @@
       "schema": { "$ref": "#/backend/entities/Perfume" },
       "description": "Collection of all Maroma Perfumes. Publicly readable."
     },
-    "/users/{userId}/userProfile": {
+    "/users/{userId}": {
       "schema": { "$ref": "#/backend/entities/UserProfile" },
       "description": "User-specific document containing personalized profile and scent preferences."
     }

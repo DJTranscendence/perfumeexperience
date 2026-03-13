@@ -26,7 +26,7 @@ export function Header() {
 
   // Fetch user profile to check for Admin role
   const profileRef = useMemoFirebase(() => 
-    user ? doc(db, 'users', user.uid, 'userProfile') : null
+    user ? doc(db, 'users', user.uid) : null
   , [db, user]);
   
   const { data: profile } = useDoc(profileRef);

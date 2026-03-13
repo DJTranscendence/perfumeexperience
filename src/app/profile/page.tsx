@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -32,7 +33,7 @@ export default function ProfileBuilder() {
   // Load existing profile if available
   useEffect(() => {
     if (user && db) {
-      const docRef = doc(db, "users", user.uid, "userProfile");
+      const docRef = doc(db, "users", user.uid);
       getDoc(docRef).then((docSnap) => {
         if (docSnap.exists()) {
           const data = docSnap.data();
@@ -57,7 +58,6 @@ export default function ProfileBuilder() {
       // 1. Ensure user is signed in
       if (!user) {
         initiateAnonymousSignIn(auth);
-        // We'll wait for the next render where user is available or just proceed with AI first
       }
 
       // 2. Generate AI summary
@@ -66,7 +66,7 @@ export default function ProfileBuilder() {
 
       // 3. Save to Firestore if user is available now
       if (user && db) {
-        const userProfileRef = doc(db, "users", user.uid, "userProfile");
+        const userProfileRef = doc(db, "users", user.uid);
         setDocumentNonBlocking(userProfileRef, {
           id: user.uid,
           email: user.email || "anonymous",
@@ -80,7 +80,6 @@ export default function ProfileBuilder() {
           updatedAt: serverTimestamp(),
         }, { merge: true });
       } else {
-        // Fallback for immediate UI feedback if auth hasn't settled
         localStorage.setItem("maroma_user_profile", JSON.stringify(profile));
       }
       

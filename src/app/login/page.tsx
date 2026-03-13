@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useRef, useEffect } from 'react';
@@ -58,7 +59,7 @@ export default function LoginPage() {
     if (user && !user.isAnonymous && !isLogin && !hasCreatedProfile.current) {
       hasCreatedProfile.current = true;
       
-      const userProfileRef = doc(db, 'users', user.uid, 'userProfile');
+      const userProfileRef = doc(db, 'users', user.uid);
       setDocumentNonBlocking(userProfileRef, {
         id: user.uid,
         email: user.email,

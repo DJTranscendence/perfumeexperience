@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -28,7 +29,7 @@ export default function Recommendations() {
       let profileData = null;
 
       if (user && db) {
-        const docRef = doc(db, "users", user.uid, "userProfile");
+        const docRef = doc(db, "users", user.uid);
         const docSnap = await getDoc(docRef);
         if (docSnap.exists()) {
           const data = docSnap.data();
