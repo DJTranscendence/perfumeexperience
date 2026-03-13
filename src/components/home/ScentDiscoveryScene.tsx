@@ -76,7 +76,8 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0xf9f5ed);
-    scene.fog = new THREE.Fog(0xf9f5ed, 400, 2000);
+    // Reduced fog by pushing the far plane significantly further out
+    scene.fog = new THREE.Fog(0xf9f5ed, 600, 4500);
 
     const camera = new THREE.PerspectiveCamera(
       50,
@@ -170,7 +171,6 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
     const radius = 950;
     const spacing = (Math.PI * 2) / NOTES.length;
     const tileW = 350;
-    // Reduced height from 700 to 620 to raise the bottom edge.
     const tileH = 620;
 
     const shape = new THREE.Shape();
@@ -226,8 +226,6 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
         const labelGeo = new THREE.PlaneGeometry(320, 100);
         const labelMat = new THREE.MeshBasicMaterial({ map: labelTex, transparent: true });
         const labelMesh = new THREE.Mesh(labelGeo, labelMat);
-        // Positioned relative to center. tileH is 620, so bottom is -310.
-        // Label at -260 leaves 50 units margin.
         labelMesh.position.y = -260;
         labelMesh.position.z = 2;
         group.add(labelMesh);
@@ -239,7 +237,6 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
         const ctaMat = new THREE.MeshBasicMaterial({ map: ctaTex, transparent: true });
         const ctaMesh = new THREE.Mesh(ctaGeo, ctaMat);
         ctaMesh.userData = { isButton: true };
-        // Adjusted position for shorter tile.
         ctaMesh.position.y = 260;
         ctaMesh.position.z = 2;
         group.add(ctaMesh);
@@ -319,14 +316,16 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
         t.position.z = Math.cos(angle) * radius - radius;
         t.rotation.y = -angle;
 
-        const depth = Math.max(0, 1 - Math.abs(t.position.z) / 2000);
+        // Adjusted depth calculation to allow background cards to remain more visible
+        const depth = Math.max(0, 1 - Math.abs(t.position.z) / 3500);
         const scale = 0.5 + depth * 0.7;
         t.scale.setScalar(scale);
 
         t.traverse((o) => {
           if (o instanceof THREE.Mesh) {
             const m = o.material as THREE.MeshStandardMaterial | THREE.MeshBasicMaterial;
-            m.opacity = Math.max(0.4, depth); 
+            // Higher minimum opacity for background elements
+            m.opacity = Math.max(0.65, depth); 
           }
         });
       });
