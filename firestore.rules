@@ -5,7 +5,7 @@ service cloud.firestore {
 
     /**
      * THE MAROMA PERFUME EXPERIENCE - SECURITY ARCHITECTURE
-     * v1.2.0 - Fixed user profile path segments.
+     * v1.3.0 - Hardened user profile rules and optimized role checks.
      */
 
     // --- Helper Functions ---
@@ -18,12 +18,9 @@ service cloud.firestore {
       return isSignedIn() && request.auth.uid == userId;
     }
 
-    function isExistingOwner(userId) {
-      return resource != null && isOwner(userId);
-    }
-
     function isAdmin() {
       return isSignedIn() && 
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
     }
 
@@ -33,35 +30,35 @@ service cloud.firestore {
      * @description Publicly readable collection of Maroma perfumes.
      */
     match /perfumes/{perfumeId} {
-      allow get, list: if true;
-      allow create, update, delete: if false; 
+      allow read: if true;
+      allow write: if false; 
     }
 
     /**
      * @description Dynamic configuration for the discovery carousel tiles.
-     * Publicly readable, only Admins can write.
      */
     match /carouselTiles/{tileId} {
-      allow get, list: if true;
-      allow create, update, delete: if isAdmin();
+      allow read: if true;
+      allow write: if isAdmin();
     }
 
     /**
      * @description Library of all uploaded images.
      */
     match /images/{imageId} {
-      allow get, list: if true;
-      allow create, update, delete: if isAdmin();
+      allow read: if true;
+      allow write: if isAdmin();
     }
 
     /**
      * @description Private user profile and scent preference storage.
+     * Captures the userId segment to ensure strictly owner-based access.
      */
     match /users/{userId} {
-      allow get, list: if isOwner(userId);
+      allow read: if isOwner(userId);
       allow create: if isOwner(userId) && request.resource.data.id == userId;
-      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
-      allow delete: if isExistingOwner(userId);
+      allow update: if isOwner(userId) && request.resource.data.id == userId;
+      allow delete: if isOwner(userId);
     }
   }
 }
