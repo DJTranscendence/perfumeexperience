@@ -56,86 +56,83 @@ service cloud.firestore {
      */
     match /perfumes/{perfumeId} {
       allow get, list: if true;
-      // CRITICAL: Cannot implement owner-only writes. The 'Perfume' entity is missing an 'ownerId' or 'authorId' field.
-      allow create, update, delete: if false; // TODO: Add admin/owner validation once the schema is updated.
+      allow create, update, delete: if false; 
+    }
+
+    /**
+     * @description Dynamic configuration for the discovery carousel tiles.
+     * @path /carouselTiles/{tileId}
+     * @allow (get, list) Publicly readable for the home screen experience.
+     * @allow (write) Restricted to signed-in users for administrative management.
+     */
+    match /carouselTiles/{tileId} {
+      allow get, list: if true;
+      allow create, update, delete: if isSignedIn();
+    }
+
+    /**
+     * @description Library of all uploaded images.
+     * @path /images/{imageId}
+     * @allow (get, list) Publicly readable for asset discovery.
+     * @allow (write) Restricted to signed-in users for library management.
+     */
+    match /images/{imageId} {
+      allow get, list: if true;
+      allow create, update, delete: if isSignedIn();
     }
 
     /**
      * @description Collection of predefined moods for perfume classification.
      * @path /moods/{moodId}
-     * @allow (list) Users can list all moods for filtering.
-     * @deny (update) Users cannot modify mood descriptions.
-     * @principle Static reference data access.
      */
     match /moods/{moodId} {
       allow get, list: if true;
-      // CRITICAL: Cannot implement owner-only writes. The 'Mood' entity is missing an 'ownerId' or 'authorId' field.
-      allow create, update, delete: if false; // TODO: Add admin/owner validation once the schema is updated.
+      allow create, update, delete: if false;
     }
 
     /**
      * @description Collection of predefined seasons for perfume classification.
      * @path /seasons/{seasonId}
-     * @allow (get) Users can see details of a specific season.
-     * @deny (delete) Users cannot delete season entries.
-     * @principle Static reference data access.
      */
     match /seasons/{seasonId} {
       allow get, list: if true;
-      // CRITICAL: Cannot implement owner-only writes. The 'Season' entity is missing an 'ownerId' or 'authorId' field.
-      allow create, update, delete: if false; // TODO: Add admin/owner validation once the schema is updated.
+      allow create, update, delete: if false;
     }
 
     /**
      * @description Collection of predefined occasions for perfume classification.
      * @path /occasions/{occasionId}
-     * @allow (list) Users can query for perfumes by occasion.
-     * @deny (create) Users cannot define new occasions in the app.
-     * @principle Static reference data access.
      */
     match /occasions/{occasionId} {
       allow get, list: if true;
-      // CRITICAL: Cannot implement owner-only writes. The 'Occasion' entity is missing an 'ownerId' or 'authorId' field.
-      allow create, update, delete: if false; // TODO: Add admin/owner validation once the schema is updated.
+      allow create, update, delete: if false;
     }
 
     /**
      * @description Collection of predefined scent note families (e.g., Woody).
      * @path /noteFamilies/{noteFamilyId}
-     * @allow (get) Users can view note family characteristics.
-     * @deny (update) Users cannot edit note family names.
-     * @principle Static reference data access.
      */
     match /noteFamilies/{noteFamilyId} {
       allow get, list: if true;
-      // CRITICAL: Cannot implement owner-only writes. The 'NoteFamily' entity is missing an 'ownerId' or 'authorId' field.
-      allow create, update, delete: if false; // TODO: Add admin/owner validation once the schema is updated.
+      allow create, update, delete: if false;
     }
 
     /**
      * @description Collection of aromatic ingredients for visual panels.
      * @path /ingredients/{ingredientId}
-     * @allow (get) All users can see ingredient details and images.
-     * @deny (delete) Ingredients are essential catalog items and cannot be deleted by users.
-     * @principle Static reference data access.
      */
     match /ingredients/{ingredientId} {
       allow get, list: if true;
-      // CRITICAL: Cannot implement owner-only writes. The 'Ingredient' entity is missing an 'ownerId' or 'authorId' field.
-      allow create, update, delete: if false; // TODO: Add admin/owner validation once the schema is updated.
+      allow create, update, delete: if false;
     }
 
     /**
      * @description Collection of specific scent notes mapped to perfumes.
      * @path /scentNotes/{scentNoteId}
-     * @allow (list) Users can query notes associated with a specific perfume ID.
-     * @deny (create) Users cannot create new perfume-ingredient associations.
-     * @principle Relational catalog data access.
      */
     match /scentNotes/{scentNoteId} {
       allow get, list: if true;
-      // CRITICAL: Cannot implement owner-only writes. The 'ScentNote' entity is missing an 'ownerId' or 'authorId' field.
-      allow create, update, delete: if false; // TODO: Add admin/owner validation once the schema is updated.
+      allow create, update, delete: if false;
     }
 
     /**
@@ -147,12 +144,8 @@ service cloud.firestore {
      */
     match /users/{userId}/userProfile {
       allow get, list: if isOwner(userId);
-      
       allow create: if isOwner(userId) && request.resource.data.id == userId;
-      
-      allow update: if isExistingOwner(userId) 
-                    && request.resource.data.id == resource.data.id; // Enforce id immutability
-      
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
       allow delete: if isExistingOwner(userId);
     }
   }
