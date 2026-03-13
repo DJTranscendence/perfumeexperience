@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef } from "react";
@@ -219,21 +218,6 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
       });
       const mesh = new THREE.Mesh(geo, mat);
       group.add(mesh);
-
-      // --- ADD DROP SHADOW MESH ---
-      // We create a slightly larger, dark, transparent plane behind the card
-      const shadowMat = new THREE.MeshBasicMaterial({
-        color: 0x000000,
-        transparent: true,
-        opacity: 0.15, // Subtle shadow
-        side: THREE.DoubleSide
-      });
-      const shadowMesh = new THREE.Mesh(geo, shadowMat);
-      shadowMesh.position.z = -15; // Positioned behind the main card
-      shadowMesh.position.x = 10;  // Slightly offset to the right
-      shadowMesh.position.y = -10; // Slightly offset downwards
-      shadowMesh.scale.set(1.02, 1.02, 1); // Slightly larger
-      group.add(shadowMesh);
 
       const labelTex = createTextTexture(note.label, 62, true, '#FFFFFF');
       if (labelTex) {
