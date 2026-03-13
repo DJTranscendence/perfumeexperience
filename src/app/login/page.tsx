@@ -65,7 +65,7 @@ export default function LoginPage() {
         email: user.email,
         firstName: firstName || 'Maroma',
         lastName: lastName || 'Connoisseur',
-        role: 'user',
+        role: user.email === 'indispirit@gmail.com' ? 'admin' : 'user', // Hardcoded admin for specific email
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
         warmthPreference: 50,

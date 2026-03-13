@@ -30,7 +30,9 @@ export function Header() {
   , [db, user]);
   
   const { data: profile } = useDoc(profileRef);
-  const isAdmin = profile?.role === 'admin';
+  
+  // indispirit@gmail.com is hardcoded as admin for this prototype
+  const isAdmin = profile?.role === 'admin' || user?.email === 'indispirit@gmail.com';
 
   const handleLogout = () => {
     signOut(auth);
