@@ -127,54 +127,46 @@
         },
         "email": {
           "type": "string",
-          "description": "The user's email address, used for identification (assuming external authentication).",
+          "description": "The user's email address.",
           "format": "email"
         },
         "firstName": {
-          "type": "string",
-          "description": "The first name of the user."
+          "type": "string"
         },
         "lastName": {
+          "type": "string"
+        },
+        "role": {
           "type": "string",
-          "description": "The last name of the user."
+          "enum": ["user", "admin"],
+          "default": "user"
         },
         "createdAt": {
           "type": "string",
-          "description": "Timestamp when the user profile was created.",
           "format": "date-time"
         },
         "updatedAt": {
           "type": "string",
-          "description": "Timestamp when the user profile was last updated.",
           "format": "date-time"
         },
         "warmthPreference": {
-          "type": "number",
-          "description": "The user's preference for warmth in scents (e.g., 0-100 from the Maroma YOU slider)."
+          "type": "number"
         },
         "freshnessPreference": {
-          "type": "number",
-          "description": "The user's preference for freshness in scents (e.g., 0-100 from the Maroma YOU slider)."
+          "type": "number"
         },
         "sweetnessPreference": {
-          "type": "number",
-          "description": "The user's preference for sweetness in scents (e.g., 0-100 from the Maroma YOU slider)."
+          "type": "number"
         },
         "earthinessPreference": {
-          "type": "number",
-          "description": "The user's preference for earthiness in scents (e.g., 0-100 from the Maroma YOU slider)."
+          "type": "number"
         }
       },
       "required": [
         "id",
         "email",
-        "firstName",
-        "lastName",
-        "createdAt",
-        "warmthPreference",
-        "freshnessPreference",
-        "sweetnessPreference",
-        "earthinessPreference"
+        "role",
+        "createdAt"
       ]
     }
   },

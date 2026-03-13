@@ -1,12 +1,14 @@
+
 "use client";
 
 import Link from "next/link";
 import Image from "next/image";
-import { Search, User, ShoppingBag, Menu, LogOut, Home, SearchCheck, Sparkles, Settings, ImageIcon } from "lucide-react";
+import { Search, User, ShoppingBag, Menu, LogOut, Home, SearchCheck, Sparkles, Settings, ImageIcon, LogIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
-import { useUser, useAuth } from "@/firebase";
+import { useUser, useAuth, useFirestore, useDoc, useMemoFirebase } from "@/firebase";
 import { signOut } from "firebase/auth";
+import { doc } from "firebase/firestore";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -20,6 +22,15 @@ export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { user } = useUser();
   const auth = useAuth();
+  const db = useFirestore();
+
+  // Fetch user profile to check for Admin role
+  const profileRef = useMemoFirebase(() => 
+    user ? doc(db, 'users', user.uid, 'userProfile') : null
+  , [db, user]);
+  
+  const { data: profile } = useDoc(profileRef);
+  const isAdmin = profile?.role === 'admin';
 
   const handleLogout = () => {
     signOut(auth);
@@ -32,7 +43,6 @@ export function Header() {
     <header className="fixed top-0 z-[100] w-full bg-background/40 backdrop-blur-xl border-b border-primary/20">
       <div className="container mx-auto px-4 h-20 flex items-center justify-between">
         <div className="flex items-center gap-12">
-          {/* Logo Link with 65% size reduction and 14mm left shift */}
           <Link href="/" className="flex items-center gap-2 group -ml-[14mm]">
             <div className="relative w-5 h-5 md:w-7 md:h-7">
               <Image 
@@ -64,7 +74,7 @@ export function Header() {
               Create Your Signature Fragrance
             </Link>
             
-            {user && (
+            {isAdmin && (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" className="h-auto p-0 hover:bg-transparent hover:text-primary flex items-center gap-2 text-[10px] font-bold tracking-[0.3em] uppercase transition-colors">
@@ -105,13 +115,21 @@ export function Header() {
             <Search className="w-5 h-5" />
           </Button>
           
-          <Link href="/profile">
-            <Button variant="ghost" size="icon" className={`hidden sm:inline-flex hover:bg-transparent transition-colors ${user ? 'text-primary' : 'text-secondary/60 hover:text-primary'}`}>
-              <User className="w-5 h-5" />
-            </Button>
-          </Link>
+          {user && !user.isAnonymous ? (
+            <Link href="/profile">
+              <Button variant="ghost" size="icon" className="text-primary hover:bg-transparent transition-colors">
+                <User className="w-5 h-5" />
+              </Button>
+            </Link>
+          ) : (
+            <Link href="/login">
+              <Button variant="ghost" size="icon" className="text-secondary/60 hover:text-primary hover:bg-transparent transition-colors">
+                <LogIn className="w-5 h-5" />
+              </Button>
+            </Link>
+          )}
           
-          {user && (
+          {user && !user.isAnonymous && (
              <Button variant="ghost" size="icon" onClick={handleLogout} className="hidden sm:inline-flex text-secondary/60 hover:text-destructive hover:bg-transparent transition-colors">
                <LogOut className="w-5 h-5" />
              </Button>
@@ -132,12 +150,19 @@ export function Header() {
           <Link href="/" onClick={() => setIsMenuOpen(false)}>Home</Link>
           <Link href="/perfumes" onClick={() => setIsMenuOpen(false)}>Find Your Fragrance</Link>
           <Link href="/signature" onClick={() => setIsMenuOpen(false)}>Create Your Signature Fragrance</Link>
-          {user && (
+          {isAdmin && (
             <>
               <Link href="/admin/library" onClick={() => setIsMenuOpen(false)}>Asset Library</Link>
               <Link href="/admin/carousel" onClick={() => setIsMenuOpen(false)}>Carousel Editor</Link>
+            </>
+          )}
+          {user && !user.isAnonymous ? (
+            <>
+              <Link href="/profile" onClick={() => setIsMenuOpen(false)}>Profile</Link>
               <button onClick={handleLogout} className="text-destructive py-2">Logout</button>
             </>
+          ) : (
+            <Link href="/login" onClick={() => setIsMenuOpen(false)}>Login</Link>
           )}
         </div>
       )}

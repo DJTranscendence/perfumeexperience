@@ -5,7 +5,7 @@ service cloud.firestore {
 
     /**
      * THE MAROMA PERFUME EXPERIENCE - SECURITY ARCHITECTURE
-     * v1.0.1 - Force re-deployment to resolve public collection listing errors.
+     * v1.1.0 - Role-based access control (Admin/User).
      */
 
     // --- Helper Functions ---
@@ -22,6 +22,11 @@ service cloud.firestore {
       return resource != null && isOwner(userId);
     }
 
+    function isAdmin() {
+      return isSignedIn() && 
+        get(/databases/$(database)/documents/users/$(request.auth.uid)/userProfile).data.role == 'admin';
+    }
+
     // --- Collection Rules ---
 
     /**
@@ -34,11 +39,11 @@ service cloud.firestore {
 
     /**
      * @description Dynamic configuration for the discovery carousel tiles.
-     * Explicitly allows get/list for all users.
+     * Publicly readable, only Admins can write.
      */
     match /carouselTiles/{tileId} {
       allow get, list: if true;
-      allow create, update, delete: if isSignedIn();
+      allow create, update, delete: if isAdmin();
     }
 
     /**
@@ -46,37 +51,7 @@ service cloud.firestore {
      */
     match /images/{imageId} {
       allow get, list: if true;
-      allow create, update, delete: if isSignedIn();
-    }
-
-    match /moods/{moodId} {
-      allow get, list: if true;
-      allow create, update, delete: if false;
-    }
-
-    match /seasons/{seasonId} {
-      allow get, list: if true;
-      allow create, update, delete: if false;
-    }
-
-    match /occasions/{occasionId} {
-      allow get, list: if true;
-      allow create, update, delete: if false;
-    }
-
-    match /noteFamilies/{noteFamilyId} {
-      allow get, list: if true;
-      allow create, update, delete: if false;
-    }
-
-    match /ingredients/{ingredientId} {
-      allow get, list: if true;
-      allow create, update, delete: if false;
-    }
-
-    match /scentNotes/{scentNoteId} {
-      allow get, list: if true;
-      allow create, update, delete: if false;
+      allow create, update, delete: if isAdmin();
     }
 
     /**
