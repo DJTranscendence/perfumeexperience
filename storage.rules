@@ -1,0 +1,33 @@
+rules_version = '2';
+
+// THE MAROMA PERFUME EXPERIENCE - STORAGE SECURITY
+// v1.0.0 - Enabling administrative asset management
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    /**
+     * @description Rules for the library folder where sensory assets are stored.
+     */
+    match /library/{allPaths=**} {
+      // Publicly readable for the storefront and discovery scene
+      allow read: if true;
+      
+      // Only authenticated admins can upload or delete assets
+      allow write: if request.auth != null && (
+        request.auth.token.email == 'indispirit@gmail.com' ||
+        // Check for admin role in the firestore user profile
+        firestore.exists(/databases/(default)/documents/users/$(request.auth.uid)) &&
+        firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == 'admin'
+      );
+    }
+
+    /**
+     * @description Default fallback for any other storage paths.
+     */
+    match /{allPaths=**} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.token.email == 'indispirit@gmail.com';
+    }
+  }
+}
