@@ -23,36 +23,53 @@ export default function ImageLibrary() {
   const { data: images, isLoading } = useCollection(imagesQuery);
 
   const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
 
     setIsUploading(true);
-    try {
-      const fileName = `${Date.now()}-${file.name}`;
-      const url = await uploadOptimizedImage(file, `library/${fileName}`);
-      
-      const newImageRef = doc(collection(db, 'images'));
-      setDocumentNonBlocking(newImageRef, {
-        id: newImageRef.id,
-        url,
-        name: file.name,
-        size: file.size,
-        type: 'image/webp',
-        uploadedAt: new Date().toISOString(),
-      }, { merge: true });
+    const fileArray = Array.from(files);
+    let successCount = 0;
+    let failCount = 0;
 
-      toast({ title: 'Upload Successful', description: 'Image added to the library.' });
-    } catch (error: any) {
-      console.error('Upload error:', error);
+    for (const file of fileArray) {
+      try {
+        const fileName = `${Date.now()}-${file.name}`;
+        const url = await uploadOptimizedImage(file, `library/${fileName}`);
+        
+        const newImageRef = doc(collection(db, 'images'));
+        setDocumentNonBlocking(newImageRef, {
+          id: newImageRef.id,
+          url,
+          name: file.name,
+          size: file.size,
+          type: 'image/webp',
+          uploadedAt: new Date().toISOString(),
+        }, { merge: true });
+        
+        successCount++;
+      } catch (error: any) {
+        console.error('Upload error:', error);
+        failCount++;
+      }
+    }
+
+    if (successCount > 0) {
+      toast({ 
+        title: 'Upload Complete', 
+        description: `${successCount} image${successCount > 1 ? 's' : ''} added to the library.` 
+      });
+    }
+
+    if (failCount > 0) {
       toast({ 
         variant: 'destructive', 
-        title: 'Upload Failed', 
-        description: error.message || 'Could not upload image. Please check your storage permissions.' 
+        title: 'Upload Issues', 
+        description: `Failed to upload ${failCount} image${failCount > 1 ? 's' : ''}.` 
       });
-    } finally {
-      setIsUploading(false);
-      if (fileInputRef.current) fileInputRef.current.value = '';
     }
+
+    setIsUploading(false);
+    if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
   const handleDelete = (id: string) => {
@@ -127,9 +144,9 @@ export default function ImageLibrary() {
               className="rounded-none bg-primary hover:bg-primary/90 flex-1 md:flex-none"
             >
               {isUploading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Upload className="mr-2 h-4 w-4" />}
-              Upload Image
+              Upload Images
             </Button>
-            <input type="file" ref={fileInputRef} className="hidden" accept="image/*" onChange={handleUpload} />
+            <input type="file" ref={fileInputRef} className="hidden" accept="image/*" onChange={handleUpload} multiple />
           </div>
         </div>
 
@@ -218,7 +235,7 @@ export default function ImageLibrary() {
             {(!images || images.length === 0) && (
               <div className="col-span-full py-24 text-center border-2 border-dashed border-primary/20 bg-primary/5">
                 <ImageIcon className="w-12 h-12 text-primary/30 mx-auto mb-4" />
-                <p className="text-muted-foreground italic font-headline text-lg">Your library is empty. Start by uploading an image.</p>
+                <p className="text-muted-foreground italic font-headline text-lg">Your library is empty. Start by uploading images.</p>
               </div>
             )}
           </div>
