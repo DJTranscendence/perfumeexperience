@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -9,11 +8,13 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
 import { collection, doc, writeBatch } from 'firebase/firestore';
-import { updateDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { updateDocumentNonBlocking, deleteDocumentNonBlocking, addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { Loader2, Plus, Sparkles } from 'lucide-react';
+import { Loader2, Plus, Sparkles, Trash2 } from 'lucide-react';
 import Image from 'next/image';
 import { useToast } from '@/hooks/use-toast';
+
+const DEFAULT_IMAGE = "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2F100%25%20Natural.png?alt=media&token=3f92bafb-c684-4f3d-b1df-34537c4d514c";
 
 const DEFAULT_NOTES = [
   {
@@ -53,6 +54,7 @@ export default function CarouselEditor() {
   const { toast } = useToast();
   const [selectedTileId, setSelectedTileId] = useState<string | null>(null);
   const [isInitializing, setIsInitializing] = useState(false);
+  const [isAdding, setIsAdding] = useState(false);
 
   const tilesQuery = useMemoFirebase(() => collection(db, 'carouselTiles'), [db]);
   const { data: tiles, isLoading: tilesLoading } = useCollection(tilesQuery);
@@ -70,6 +72,34 @@ export default function CarouselEditor() {
       setSelectedTileId(null);
       toast({ title: 'Image Updated', description: 'Carousel tile updated successfully.' });
     }
+  };
+
+  const handleAddTile = async () => {
+    setIsAdding(true);
+    try {
+      const colRef = collection(db, 'carouselTiles');
+      const newTile = {
+        label: "New Scent Note",
+        description: "Enter a sensory description here.",
+        url: DEFAULT_IMAGE,
+        order: (tiles?.length || 0)
+      };
+      
+      const docRef = await addDocumentNonBlocking(colRef, newTile);
+      if (docRef) {
+        updateDocumentNonBlocking(doc(db, 'carouselTiles', docRef.id), { id: docRef.id });
+        toast({ title: 'Tile Added', description: 'A new sensory note has been added to the discovery carousel.' });
+      }
+    } catch (error: any) {
+      toast({ variant: 'destructive', title: 'Error', description: error.message });
+    } finally {
+      setIsAdding(false);
+    }
+  };
+
+  const handleDeleteTile = (id: string) => {
+    deleteDocumentNonBlocking(doc(db, 'carouselTiles', id));
+    toast({ title: 'Tile Deleted', description: 'The sensory note has been removed from the experience.' });
   };
 
   const handleSeedDefaults = async () => {
@@ -96,9 +126,24 @@ export default function CarouselEditor() {
     <div className="min-h-screen bg-background pb-24">
       <Header />
       <main className="container mx-auto px-4 pt-32 max-w-5xl">
-        <div className="mb-12 text-center">
-          <h1 className="text-4xl font-headline mb-2">Discovery Carousel Editor</h1>
-          <p className="text-muted-foreground uppercase tracking-widest text-xs">Customize the 3D home screen tiles</p>
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-12">
+          <div className="text-left">
+            <h1 className="text-4xl font-headline mb-2">Discovery Carousel Editor</h1>
+            <p className="text-muted-foreground uppercase tracking-widest text-xs">Customize the 3D home screen tiles</p>
+          </div>
+          
+          <div className="flex gap-4">
+            {tiles && tiles.length > 0 && (
+              <Button 
+                onClick={handleAddTile} 
+                disabled={isAdding}
+                className="rounded-none bg-secondary hover:bg-secondary/90 text-white uppercase tracking-widest text-[10px] font-bold px-6"
+              >
+                {isAdding ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Plus className="mr-2 h-4 w-4" />}
+                Add New Note
+              </Button>
+            )}
+          </div>
         </div>
 
         {tilesLoading ? (
@@ -123,62 +168,86 @@ export default function CarouselEditor() {
               </div>
             ) : (
               tiles?.sort((a, b) => a.order - b.order).map((tile) => (
-                <Card key={tile.id} className="rounded-none border-primary/10 overflow-hidden bg-white/50 backdrop-blur-sm">
-                  <CardContent className="p-6 flex flex-col md:flex-row gap-8">
-                    <div className="w-full md:w-1/3">
-                      <div className="relative aspect-[3/4] bg-muted mb-4 border border-primary/5">
-                        <Image src={tile.url} alt={tile.label} fill className="object-cover" />
+                <Card key={tile.id} className="rounded-none border-primary/10 overflow-hidden bg-white/50 backdrop-blur-sm group">
+                  <CardContent className="p-6">
+                    <div className="flex justify-between items-start mb-6">
+                      <div className="flex items-center gap-4">
+                        <div className="w-10 h-10 bg-primary/10 flex items-center justify-center text-primary font-headline text-lg italic">
+                          {tile.order}
+                        </div>
+                        <h3 className="font-headline text-2xl">{tile.label}</h3>
                       </div>
-                      <Dialog open={selectedTileId === tile.id} onOpenChange={(open) => !open && setSelectedTileId(null)}>
-                        <DialogTrigger asChild>
-                          <Button variant="outline" className="w-full rounded-none uppercase text-[10px] tracking-widest" onClick={() => setSelectedTileId(tile.id)}>
-                            Change Image
-                          </Button>
-                        </DialogTrigger>
-                        <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto bg-background rounded-none">
-                          <DialogHeader>
-                            <DialogTitle className="font-headline text-2xl">Select from Library</DialogTitle>
-                          </DialogHeader>
-                          <div className="grid grid-cols-3 md:grid-cols-4 gap-4 py-4">
-                            {libraryImages?.map((img) => (
-                              <div 
-                                key={img.id} 
-                                className="relative aspect-square cursor-pointer hover:ring-2 ring-primary transition-all overflow-hidden"
-                                onClick={() => handleSelectImage(img.url)}
-                              >
-                                <Image src={img.url} alt={img.name} fill className="object-cover" />
-                              </div>
-                            ))}
-                          </div>
-                        </DialogContent>
-                      </Dialog>
+                      <Button 
+                        variant="ghost" 
+                        size="icon" 
+                        onClick={() => handleDeleteTile(tile.id)}
+                        className="text-muted-foreground hover:text-destructive hover:bg-destructive/5"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </Button>
                     </div>
-                    
-                    <div className="flex-1 space-y-4">
-                      <div className="space-y-2">
-                        <label className="text-[10px] uppercase font-bold tracking-widest text-primary">Tile Label</label>
-                        <Input 
-                          defaultValue={tile.label} 
-                          className="rounded-none border-primary/20"
-                          onBlur={(e) => handleUpdate(tile.id, 'label', e.target.value)}
-                        />
+
+                    <div className="flex flex-col md:flex-row gap-8">
+                      <div className="w-full md:w-1/3">
+                        <div className="relative aspect-[3/4] bg-muted mb-4 border border-primary/5 shadow-inner">
+                          <Image src={tile.url} alt={tile.label} fill className="object-cover" />
+                        </div>
+                        <Dialog open={selectedTileId === tile.id} onOpenChange={(open) => !open && setSelectedTileId(null)}>
+                          <DialogTrigger asChild>
+                            <Button variant="outline" className="w-full rounded-none uppercase text-[10px] tracking-widest bg-white/80" onClick={() => setSelectedTileId(tile.id)}>
+                              Change Image
+                            </Button>
+                          </DialogTrigger>
+                          <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto bg-background rounded-none">
+                            <DialogHeader>
+                              <DialogTitle className="font-headline text-2xl">Select from Library</DialogTitle>
+                            </DialogHeader>
+                            <div className="grid grid-cols-3 md:grid-cols-4 gap-4 py-4">
+                              {libraryImages?.map((img) => (
+                                <div 
+                                  key={img.id} 
+                                  className="relative aspect-square cursor-pointer hover:ring-2 ring-primary transition-all overflow-hidden"
+                                  onClick={() => handleSelectImage(img.url)}
+                                >
+                                  <Image src={img.url} alt={img.name} fill className="object-cover" />
+                                </div>
+                              ))}
+                              {(!libraryImages || libraryImages.length === 0) && (
+                                <div className="col-span-full py-12 text-center text-muted-foreground italic">
+                                  No images found in library. Upload some in the Asset Library first.
+                                </div>
+                              )}
+                            </div>
+                          </DialogContent>
+                        </Dialog>
                       </div>
-                      <div className="space-y-2">
-                        <label className="text-[10px] uppercase font-bold tracking-widest text-primary">Scent Description</label>
-                        <Textarea 
-                          defaultValue={tile.description} 
-                          className="rounded-none border-primary/20 min-h-[120px] italic"
-                          onBlur={(e) => handleUpdate(tile.id, 'description', e.target.value)}
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <label className="text-[10px] uppercase font-bold tracking-widest text-primary">Display Order</label>
-                        <Input 
-                          type="number"
-                          defaultValue={tile.order} 
-                          className="rounded-none border-primary/20 w-24"
-                          onBlur={(e) => handleUpdate(tile.id, 'order', parseInt(e.target.value))}
-                        />
+                      
+                      <div className="flex-1 space-y-6">
+                        <div className="space-y-2">
+                          <label className="text-[10px] uppercase font-bold tracking-widest text-primary">Tile Label</label>
+                          <Input 
+                            defaultValue={tile.label} 
+                            className="rounded-none border-primary/20 bg-white"
+                            onBlur={(e) => handleUpdate(tile.id, 'label', e.target.value)}
+                          />
+                        </div>
+                        <div className="space-y-2">
+                          <label className="text-[10px] uppercase font-bold tracking-widest text-primary">Scent Description</label>
+                          <Textarea 
+                            defaultValue={tile.description} 
+                            className="rounded-none border-primary/20 min-h-[120px] italic bg-white"
+                            onBlur={(e) => handleUpdate(tile.id, 'description', e.target.value)}
+                          />
+                        </div>
+                        <div className="space-y-2">
+                          <label className="text-[10px] uppercase font-bold tracking-widest text-primary">Display Order</label>
+                          <Input 
+                            type="number"
+                            defaultValue={tile.order} 
+                            className="rounded-none border-primary/20 w-24 bg-white"
+                            onBlur={(e) => handleUpdate(tile.id, 'order', parseInt(e.target.value))}
+                          />
+                        </div>
                       </div>
                     </div>
                   </CardContent>
