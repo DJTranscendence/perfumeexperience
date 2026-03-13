@@ -9,7 +9,9 @@ import { getApp } from 'firebase/app';
  */
 export async function uploadOptimizedImage(file: File, path: string): Promise<string> {
   const optimizedBlob = await optimizeImage(file);
-  const storage = getStorage(getApp());
+  
+  // Explicitly use the project's storage bucket to ensure the SDK connects correctly.
+  const storage = getStorage(getApp(), "studio-7371164780-d8b87.firebasestorage.app");
   const storageRef = ref(storage, path);
   
   await uploadBytes(storageRef, optimizedBlob, {
@@ -56,6 +58,6 @@ async function optimizeImage(file: File): Promise<Blob> {
         else reject(new Error('Blob generation failed'));
       }, 'image/webp', 0.8);
     };
-    img.onerror = reject;
+    img.onerror = () => reject(new Error('Image failed to load for optimization'));
   });
 }

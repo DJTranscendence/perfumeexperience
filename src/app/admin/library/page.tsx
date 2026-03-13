@@ -43,8 +43,13 @@ export default function ImageLibrary() {
       }, { merge: true });
 
       toast({ title: 'Upload Successful', description: 'Image added to the library.' });
-    } catch (error) {
-      toast({ variant: 'destructive', title: 'Upload Failed', description: 'Could not upload image.' });
+    } catch (error: any) {
+      console.error('Upload error:', error);
+      toast({ 
+        variant: 'destructive', 
+        title: 'Upload Failed', 
+        description: error.message || 'Could not upload image. Please check your storage permissions.' 
+      });
     } finally {
       setIsUploading(false);
       if (fileInputRef.current) fileInputRef.current.value = '';
