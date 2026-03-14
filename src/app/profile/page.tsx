@@ -96,16 +96,23 @@ export default function ProfileBuilder() {
   };
 
   // Helper functions for dynamic slider colors
-  const getFreshnessColor = (val: number) => `hsl(140, ${40 + val * 0.4}%, ${15 + val * 0.4}%)`;
-  const getWarmthColor = (val: number) => `hsl(${200 - val * 1.6}, ${30 + val * 0.6}%, ${75 - val * 0.2}%)`;
-  const getSweetnessColor = (val: number) => `hsl(${30 + val * 0.1}, ${15 + val * 0.7}%, ${70 - val * 0.2}%)`;
-  const getEarthinessColor = (val: number) => `hsl(30, ${val * 0.4}%, ${85 - val * 0.6}%)`;
+  // Freshness: Dark forest green -> Light, fresh green (Hue 140-120)
+  const getFreshnessColor = (val: number) => `hsl(${140 - val * 0.2}, ${40 + val * 0.4}%, ${15 + val * 0.5}%)`;
+  
+  // Warmth: Soft solar orange -> Rich amber orange (Hue 35-25)
+  const getWarmthColor = (val: number) => `hsl(${35 - val * 0.1}, ${70 + val * 0.3}%, ${65 - val * 0.1}%)`;
+  
+  // Sweetness: Soft petal pink -> Deep gourmand rose
+  const getSweetnessColor = (val: number) => `hsl(${340 + val * 0.1}, ${30 + val * 0.5}%, ${80 - val * 0.2}%)`;
+  
+  // Earthiness: Light clay -> Deep forest soil
+  const getEarthinessColor = (val: number) => `hsl(25, ${val * 0.4}%, ${85 - val * 0.6}%)`;
 
   return (
     <div className="min-h-screen bg-transparent">
       <Header />
       <main className="container mx-auto px-4 py-16 max-w-5xl">
-        <div className="text-center mb-16 pt-32">
+        <div className="text-center mb-16 pt-24">
           <h1 className="text-5xl md:text-6xl font-headline mb-4">Maroma Intuition</h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto italic">
             Find your perfect fragrance by feeling. Let your intuition guide you to adjust the sliders below and we will recommend the perfect scent based on your feelings.
