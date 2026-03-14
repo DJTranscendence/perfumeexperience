@@ -29,7 +29,6 @@ export default function ProfileBuilder() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [result, setResult] = useState<ScentProfileSummaryOutput | null>(null);
 
-  // Load existing profile if available
   useEffect(() => {
     if (user && db) {
       const docRef = doc(db, "users", user.uid);
@@ -54,16 +53,13 @@ export default function ProfileBuilder() {
   const handleGenerate = async () => {
     setIsGenerating(true);
     try {
-      // 1. Ensure user is signed in
       if (!user) {
         initiateAnonymousSignIn(auth);
       }
 
-      // 2. Generate AI summary
       const summary = await generateScentProfileSummary(profile);
       setResult(summary);
 
-      // 3. Save to Firestore if user is available now
       if (user && db) {
         const userProfileRef = doc(db, "users", user.uid);
         setDocumentNonBlocking(userProfileRef, {
@@ -99,13 +95,19 @@ export default function ProfileBuilder() {
     }
   };
 
+  // Helper functions for dynamic slider colors
+  const getFreshnessColor = (val: number) => `hsl(140, ${40 + val * 0.4}%, ${15 + val * 0.4}%)`;
+  const getWarmthColor = (val: number) => `hsl(${200 - val * 1.6}, ${30 + val * 0.6}%, ${75 - val * 0.2}%)`;
+  const getSweetnessColor = (val: number) => `hsl(${30 + val * 0.1}, ${15 + val * 0.7}%, ${70 - val * 0.2}%)`;
+  const getEarthinessColor = (val: number) => `hsl(30, ${val * 0.4}%, ${85 - val * 0.6}%)`;
+
   return (
     <div className="min-h-screen bg-transparent">
       <Header />
       <main className="container mx-auto px-4 py-16 max-w-5xl">
-        <div className="text-center mb-16 pt-24">
+        <div className="text-center mb-16 pt-32">
           <h1 className="text-5xl md:text-6xl font-headline mb-4">Maroma Intuition</h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto italic">
             Find your perfect fragrance by feeling. Let your intuition guide you to adjust the sliders below and we will recommend the perfect scent based on your feelings.
           </p>
         </div>
@@ -113,73 +115,77 @@ export default function ProfileBuilder() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
           <Card className="rounded-none border-primary/20 shadow-none bg-white/50 backdrop-blur-sm p-8">
             <CardHeader className="px-0 pt-0 mb-8">
-              <CardTitle className="font-headline text-2xl">Intuition Sliders</CardTitle>
-              <CardDescription>Adjust the levels below to create your perfect scent profile.</CardDescription>
+              <CardTitle className="font-headline text-3xl">Intuition Sliders</CardTitle>
+              <CardDescription className="uppercase tracking-widest text-[10px] font-bold">Adjust the levels below to create your perfect scent profile.</CardDescription>
             </CardHeader>
-            <CardContent className="px-0 space-y-12">
-              <div className="space-y-4">
+            <CardContent className="px-0 space-y-14">
+              {/* FRESHNESS */}
+              <div className="space-y-5">
                 <div className="flex justify-between items-center text-sm uppercase tracking-widest font-bold">
                   <span>Freshness</span>
-                  <span className="text-primary">{profile.freshness}%</span>
+                  <span className="text-primary font-spartan text-lg">{profile.freshness}%</span>
                 </div>
                 <Slider 
                   value={[profile.freshness]} 
                   onValueChange={(val) => handleSliderChange("freshness", val)} 
                   max={100} step={1} 
-                  className="py-4"
+                  rangeStyle={{ backgroundColor: getFreshnessColor(profile.freshness) }}
                 />
-                <div className="flex justify-between text-[10px] text-muted-foreground uppercase tracking-wider italic">
+                <div className="flex justify-between text-[10px] text-muted-foreground uppercase tracking-widest font-bold italic">
                   <span>Deep / Dark</span>
                   <span>Light / Crisp</span>
                 </div>
               </div>
 
-              <div className="space-y-4">
+              {/* WARMTH */}
+              <div className="space-y-5">
                 <div className="flex justify-between items-center text-sm uppercase tracking-widest font-bold">
                   <span>Warmth</span>
-                  <span className="text-primary">{profile.warmth}%</span>
+                  <span className="text-primary font-spartan text-lg">{profile.warmth}%</span>
                 </div>
                 <Slider 
                   value={[profile.warmth]} 
                   onValueChange={(val) => handleSliderChange("warmth", val)} 
                   max={100} step={1} 
-                  className="py-4"
+                  rangeStyle={{ backgroundColor: getWarmthColor(profile.warmth) }}
                 />
-                <div className="flex justify-between text-[10px] text-muted-foreground uppercase tracking-wider italic">
+                <div className="flex justify-between text-[10px] text-muted-foreground uppercase tracking-widest font-bold italic">
                   <span>Cool / Breezy</span>
                   <span>Amber / Solar</span>
                 </div>
               </div>
 
-              <div className="space-y-4">
+              {/* SWEETNESS */}
+              <div className="space-y-5">
                 <div className="flex justify-between items-center text-sm uppercase tracking-widest font-bold">
                   <span>Sweetness</span>
-                  <span className="text-primary">{profile.sweetness}%</span>
+                  <span className="text-primary font-spartan text-lg">{profile.sweetness}%</span>
                 </div>
                 <Slider 
                   value={[profile.sweetness]} 
                   onValueChange={(val) => handleSliderChange("sweetness", val)} 
                   max={100} step={1} 
-                  className="py-4"
+                  rangeStyle={{ backgroundColor: getSweetnessColor(profile.sweetness) }}
                 />
-                <div className="flex justify-between text-[10px] text-muted-foreground uppercase tracking-wider italic">
+                <div className="flex justify-between text-[10px] text-muted-foreground uppercase tracking-widest font-bold italic">
                   <span>Dry / Sharp</span>
                   <span>Honeyed / Gourmand</span>
                 </div>
               </div>
 
-              <div className="space-y-4">
+              {/* EARTHINESS */}
+              <div className="space-y-5">
                 <div className="flex justify-between items-center text-sm uppercase tracking-widest font-bold">
                   <span>Earthiness</span>
-                  <span className="text-primary">{profile.earthiness}%</span>
+                  <span className="text-primary font-spartan text-lg">{profile.earthiness}%</span>
                 </div>
                 <Slider 
                   value={[profile.earthiness]} 
                   onValueChange={(val) => handleSliderChange("earthiness", val)} 
                   max={100} step={1} 
-                  className="py-4"
+                  rangeStyle={{ backgroundColor: getEarthinessColor(profile.earthiness) }}
                 />
-                <div className="flex justify-between text-[10px] text-muted-foreground uppercase tracking-wider italic">
+                <div className="flex justify-between text-[10px] text-muted-foreground uppercase tracking-widest font-bold italic">
                   <span>Airy / Synthetic</span>
                   <span>Rooted / Forest-like</span>
                 </div>
@@ -188,9 +194,9 @@ export default function ProfileBuilder() {
               <Button 
                 onClick={handleGenerate} 
                 disabled={isGenerating || isUserLoading}
-                className="w-full h-14 bg-primary hover:bg-primary/90 text-white rounded-none uppercase tracking-widest text-xs font-bold"
+                className="w-full h-16 bg-primary hover:bg-primary/90 text-white rounded-none uppercase tracking-[0.3em] text-xs font-bold shadow-xl transition-all active:scale-95"
               >
-                {isGenerating ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Sparkles className="w-4 h-4 mr-2" />}
+                {isGenerating ? <Loader2 className="w-5 h-5 mr-3 animate-spin" /> : <Sparkles className="w-5 h-5 mr-3" />}
                 {isGenerating ? "Synthesizing DNA..." : "Generate Scent Summary"}
               </Button>
             </CardContent>
@@ -198,33 +204,33 @@ export default function ProfileBuilder() {
 
           <div className="lg:sticky lg:top-32 space-y-8">
             {result ? (
-              <div className="animate-in fade-in slide-in-from-right-8 duration-700">
-                <div className="relative p-12 bg-white shadow-xl border border-primary/10 overflow-hidden">
-                  <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full -translate-y-12 translate-x-12"></div>
-                  <div className="absolute bottom-0 left-0 w-32 h-32 bg-secondary/5 rounded-full translate-y-16 -translate-x-16"></div>
+              <div className="animate-in fade-in slide-in-from-right-8 duration-1000">
+                <div className="relative p-12 bg-white shadow-2xl border border-primary/10 overflow-hidden">
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -translate-y-16 translate-x-16"></div>
+                  <div className="absolute bottom-0 left-0 w-40 h-40 bg-secondary/5 rounded-full translate-y-20 -translate-x-20"></div>
                   
                   <h3 className="font-headline text-3xl mb-8 relative">Your Fragrance DNA</h3>
-                  <p className="text-xl font-headline italic leading-relaxed text-muted-foreground mb-12 relative">
+                  <p className="text-2xl font-headline italic leading-relaxed text-muted-foreground mb-12 relative">
                     "{result.summary}"
                   </p>
                   
                   <Link href="/recommendations">
-                    <Button size="lg" className="w-full bg-secondary hover:bg-secondary/90 text-white rounded-none h-14 uppercase tracking-widest text-xs">
+                    <Button size="lg" className="w-full bg-secondary hover:bg-secondary/90 text-white rounded-none h-16 uppercase tracking-[0.2em] text-xs font-bold">
                       View Personalized Recommendations
-                      <Send className="w-4 h-4 ml-2" />
+                      <Send className="w-4 h-4 ml-3" />
                     </Button>
                   </Link>
                 </div>
-                <p className="mt-8 text-center text-sm text-muted-foreground italic">
+                <p className="mt-8 text-center text-[10px] uppercase tracking-widest text-muted-foreground font-bold italic">
                   Your profile is securely saved in the Maroma Cloud.
                 </p>
               </div>
             ) : (
-              <div className="h-full flex flex-col items-center justify-center p-12 text-center border-2 border-dashed border-primary/20 bg-primary/5 min-h-[400px]">
-                <Sparkles className="w-12 h-12 text-primary/30 mb-6" />
-                <h3 className="font-headline text-2xl mb-4 text-primary/60">Discovery Pending</h3>
-                <p className="text-muted-foreground">
-                  Adjust the sliders and click generate to reveal your personalized olfactory identity.
+              <div className="h-full flex flex-col items-center justify-center p-12 text-center border-2 border-dashed border-primary/20 bg-primary/5 min-h-[500px]">
+                <Sparkles className="w-16 h-16 text-primary/30 mb-8 animate-pulse" />
+                <h3 className="font-headline text-3xl mb-4 text-primary/60">Discovery Pending</h3>
+                <p className="text-muted-foreground italic text-lg">
+                  Adjust the intuition sliders and click generate to reveal your personalized olfactory identity.
                 </p>
               </div>
             )}
