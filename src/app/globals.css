@@ -54,11 +54,21 @@
   }
   body {
     @apply text-foreground font-body min-h-screen antialiased;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
     background-image: url('https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Background%201.png?alt=media&token=1ba6123b-7162-416a-a8ce-8ef751762dc4');
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
     background-repeat: no-repeat;
+    opacity: 0.3;
   }
   h1, h2, h3, h4, h5, h6 {
     @apply font-headline;
