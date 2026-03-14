@@ -39,27 +39,23 @@ const Slider = React.forwardRef<
 
       {/* 3D Knob (The "Glass Sphere" Instrument) */}
       <SliderPrimitive.Thumb 
-        className="relative block h-12 w-12 rounded-full ring-offset-background transition-all hover:scale-110 active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 shadow-[0_12px_24px_rgba(0,0,0,0.4),0_4px_8px_rgba(0,0,0,0.2)] cursor-pointer" 
+        className="relative block h-12 w-12 rounded-full ring-offset-background transition-all hover:scale-110 active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 shadow-[0_12px_24px_rgba(0,0,0,0.4),0_4px_8px_rgba(0,0,0,0.2)] cursor-pointer overflow-hidden" 
         style={{ ...thumbStyle, '--tw-ring-color': accentColor } as any}
       >
-        {/* Inner White Ring for Luxury Contrast */}
-        <div className="absolute inset-[3.5px] rounded-full bg-white/95 flex items-center justify-center overflow-hidden border border-black/5 shadow-inner">
-           
-           {/* Inner Color Core - matches the slider intensity */}
-           <div 
-             className="absolute inset-[2.5px] rounded-full transition-colors duration-500" 
-             style={{ backgroundColor: accentColor }} 
-           />
+        {/* Core Scent DNA Color */}
+        <div 
+          className="absolute inset-0 w-full h-full transition-colors duration-500" 
+          style={{ backgroundColor: accentColor }} 
+        />
 
-           {/* Glass Ball Graphic Overlay - Screen blending for highlights */}
-           <div 
-             className="absolute inset-0 w-full h-full opacity-90 mix-blend-screen bg-cover bg-center pointer-events-none"
-             style={{ backgroundImage: `url("${GLASS_BALL_URL}")` }}
-           />
-           
-           {/* Subtle highlight glare on the glass */}
-           <div className="absolute top-[10%] left-[20%] w-[40%] h-[30%] bg-white/20 rounded-full blur-[2px] rotate-[-20deg] pointer-events-none" />
-        </div>
+        {/* Glass Ball Graphic Overlay - Screen blending for highlights */}
+        <div 
+          className="absolute inset-0 w-full h-full opacity-80 mix-blend-screen bg-cover bg-center pointer-events-none scale-110"
+          style={{ backgroundImage: `url("${GLASS_BALL_URL}")` }}
+        />
+        
+        {/* Subtle highlight glare on the glass */}
+        <div className="absolute top-[10%] left-[20%] w-[40%] h-[30%] bg-white/20 rounded-full blur-[2px] rotate-[-20deg] pointer-events-none" />
         
         {/* Final 3D outer gloss finish */}
         <div className="absolute inset-0 rounded-full shadow-[inset_0_2px_4px_rgba(255,255,255,0.5)] pointer-events-none" />
