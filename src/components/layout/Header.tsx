@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -73,7 +72,7 @@ export function Header() {
             <Link href="/profile" className="hover:text-primary transition-colors whitespace-nowrap">
               Intuition Selector
             </Link>
-            <Link href="/perfumes" className="hover:text-primary transition-colors whitespace-nowrap">
+            <Link href="/#discovery" className="hover:text-primary transition-colors whitespace-nowrap">
               Note Selector
             </Link>
             
@@ -149,7 +148,7 @@ export function Header() {
         <div className="md:hidden absolute top-20 left-0 w-full bg-background/95 backdrop-blur-2xl border-b border-primary/20 p-8 flex flex-col gap-6 text-center uppercase tracking-[0.3em] text-[10px] font-medium text-secondary animate-in slide-in-from-top-4 duration-300">
           <Link href="/" onClick={() => setIsMenuOpen(false)}>Home</Link>
           <Link href="/profile" onClick={() => setIsMenuOpen(false)}>Intuition Selector</Link>
-          <Link href="/perfumes" onClick={() => setIsMenuOpen(false)}>Note Selector</Link>
+          <Link href="/#discovery" onClick={() => setIsMenuOpen(false)}>Note Selector</Link>
           {isAdmin && (
             <>
               <Link href="/admin/library" onClick={() => setIsMenuOpen(false)}>Image Library</Link>

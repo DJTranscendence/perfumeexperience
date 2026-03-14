@@ -79,7 +79,7 @@ export function DiscoveryPathways() {
               </ul>
             </div>
 
-            <Link href="/perfumes">
+            <Link href="/#discovery">
               <Button className="w-full h-16 bg-white text-secondary hover:bg-white/90 rounded-none uppercase tracking-[0.3em] text-[10px] font-bold shadow-lg transition-all">
                 Explore Collection
                 <ArrowRight className="ml-3 w-4 h-4 transition-transform group-hover:translate-x-1" />
