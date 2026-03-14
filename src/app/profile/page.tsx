@@ -103,7 +103,7 @@ export default function ProfileBuilder() {
     <div className="min-h-screen bg-transparent">
       <Header />
       <main className="container mx-auto px-4 py-16 max-w-5xl">
-        <div className="text-center mb-16">
+        <div className="text-center mb-16 pt-4">
           <span className="text-sm uppercase tracking-[0.3em] text-secondary mb-2 block">Olfactory Identity</span>
           <h1 className="text-5xl md:text-6xl font-headline mb-4">Maroma Intuition</h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
