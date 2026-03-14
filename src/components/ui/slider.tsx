@@ -22,13 +22,13 @@ const Slider = React.forwardRef<
     )}
     {...props}
   >
-    <SliderPrimitive.Track className="relative h-4 w-full grow overflow-hidden rounded-full bg-secondary/20 border border-primary/5">
+    <SliderPrimitive.Track className="relative h-4 w-full grow overflow-hidden rounded-full bg-secondary/10 border border-black/5 shadow-[inset_0_2px_4px_rgba(0,0,0,0.1)]">
       <SliderPrimitive.Range 
         className={cn("absolute h-full transition-colors duration-300", rangeClassName)} 
         style={rangeStyle}
       />
     </SliderPrimitive.Track>
-    <SliderPrimitive.Thumb className="block h-7 w-7 rounded-full border-4 border-primary bg-background ring-offset-background transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 shadow-lg cursor-pointer" />
+    <SliderPrimitive.Thumb className="block h-7 w-7 rounded-full border-[3px] border-white bg-primary ring-offset-background transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 shadow-[0_4px_8px_rgba(0,0,0,0.2),0_2px_4px_rgba(0,0,0,0.1)] cursor-pointer" />
   </SliderPrimitive.Root>
 ))
 Slider.displayName = SliderPrimitive.Root.displayName

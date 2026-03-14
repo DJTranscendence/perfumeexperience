@@ -97,22 +97,22 @@ export default function ProfileBuilder() {
 
   // Helper functions for dynamic slider colors
   // Freshness: Dark forest green -> Light, fresh green (Hue 140-120)
-  const getFreshnessColor = (val: number) => `hsl(${140 - val * 0.2}, ${40 + val * 0.4}%, ${15 + val * 0.5}%)`;
+  const getFreshnessColor = (val: number) => `hsl(${140 - val * 0.2}, ${40 + val * 0.4}%, ${20 + val * 0.4}%)`;
   
-  // Warmth: Soft solar orange -> Rich amber orange (Hue 35-25)
-  const getWarmthColor = (val: number) => `hsl(${35 - val * 0.1}, ${70 + val * 0.3}%, ${65 - val * 0.1}%)`;
+  // Warmth: Rich orange tones
+  const getWarmthColor = (val: number) => `hsl(${35 - val * 0.1}, ${80 + val * 0.2}%, ${55 - val * 0.05}%)`;
   
   // Sweetness: Soft petal pink -> Deep gourmand rose
-  const getSweetnessColor = (val: number) => `hsl(${340 + val * 0.1}, ${30 + val * 0.5}%, ${80 - val * 0.2}%)`;
+  const getSweetnessColor = (val: number) => `hsl(${340 + val * 0.1}, ${30 + val * 0.5}%, ${70 - val * 0.1}%)`;
   
   // Earthiness: Light clay -> Deep forest soil
-  const getEarthinessColor = (val: number) => `hsl(25, ${val * 0.4}%, ${85 - val * 0.6}%)`;
+  const getEarthinessColor = (val: number) => `hsl(25, ${val * 0.4}%, ${75 - val * 0.4}%)`;
 
   return (
     <div className="min-h-screen bg-transparent">
       <Header />
-      <main className="container mx-auto px-4 py-16 max-w-5xl">
-        <div className="text-center mb-16 pt-24">
+      <main className="container mx-auto px-4 py-32 max-w-5xl">
+        <div className="text-center mb-16">
           <h1 className="text-5xl md:text-6xl font-headline mb-4">Maroma Intuition</h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto italic">
             Find your perfect fragrance by feeling. Let your intuition guide you to adjust the sliders below and we will recommend the perfect scent based on your feelings.
@@ -120,7 +120,7 @@ export default function ProfileBuilder() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-          <Card className="rounded-none border-primary/20 shadow-none bg-white/50 backdrop-blur-sm p-8">
+          <Card className="rounded-none border-primary/20 shadow-none bg-white/60 backdrop-blur-sm p-8">
             <CardHeader className="px-0 pt-0 mb-8">
               <CardTitle className="font-headline text-3xl">Intuition Sliders</CardTitle>
               <CardDescription className="uppercase tracking-widest text-[10px] font-bold">Adjust the levels below to create your perfect scent profile.</CardDescription>
