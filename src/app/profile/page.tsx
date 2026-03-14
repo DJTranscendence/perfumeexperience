@@ -113,8 +113,8 @@ export default function ProfileBuilder() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
           <Card className="rounded-none border-primary/20 shadow-none bg-white/50 backdrop-blur-sm p-8">
             <CardHeader className="px-0 pt-0 mb-8">
-              <CardTitle className="font-headline text-2xl">Preference Sliders</CardTitle>
-              <CardDescription>Adjust the balances to reflect your perfect scent profile.</CardDescription>
+              <CardTitle className="font-headline text-2xl">Intuition Sliders</CardTitle>
+              <CardDescription>Adjust the levels below to create your perfect scent profile.</CardDescription>
             </CardHeader>
             <CardContent className="px-0 space-y-12">
               <div className="space-y-4">
