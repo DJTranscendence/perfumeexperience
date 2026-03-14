@@ -105,10 +105,9 @@ export default function ProfileBuilder() {
       <main className="container mx-auto px-4 py-16 max-w-5xl">
         <div className="text-center mb-16">
           <span className="text-sm uppercase tracking-[0.3em] text-secondary mb-2 block">Olfactory Identity</span>
-          <h1 className="text-5xl md:text-6xl font-headline mb-4">Maroma YOU</h1>
+          <h1 className="text-5xl md:text-6xl font-headline mb-4">Maroma Intuition</h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Define your ideal fragrance DNA. Our AI will analyze your sensory preferences 
-            to describe your unique scent persona.
+            Find your perfect fragrance by feeling. Let your intuition guide you to adjust the sliders below and we will recommend the perfect scent based on your feelings.
           </p>
         </div>
 
