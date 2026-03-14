@@ -17,7 +17,7 @@ const Slider = React.forwardRef<
   React.ElementRef<typeof SliderPrimitive.Root>,
   SliderProps
 >(({ className, rangeClassName, rangeStyle, thumbStyle, ...props }, ref) => {
-  // Extract the color from thumbStyle for internal layers
+  // Extract the color from thumbStyle for internal layers and focus ring
   const accentColor = (thumbStyle as any)?.backgroundColor || 'hsl(var(--primary))';
 
   return (
@@ -39,8 +39,8 @@ const Slider = React.forwardRef<
 
       {/* 3D Knob (The "Glass Sphere" Instrument) */}
       <SliderPrimitive.Thumb 
-        className="relative block h-12 w-12 rounded-full ring-offset-background transition-all hover:scale-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 shadow-[0_12px_24px_rgba(0,0,0,0.4),0_4px_8px_rgba(0,0,0,0.2)] cursor-pointer" 
-        style={thumbStyle} // This provides the outer "Highlight Ring"
+        className="relative block h-12 w-12 rounded-full ring-offset-background transition-all hover:scale-110 active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 shadow-[0_12px_24px_rgba(0,0,0,0.4),0_4px_8px_rgba(0,0,0,0.2)] cursor-pointer" 
+        style={{ ...thumbStyle, '--tw-ring-color': accentColor } as any}
       >
         {/* Inner White Ring for Luxury Contrast */}
         <div className="absolute inset-[3.5px] rounded-full bg-white/95 flex items-center justify-center overflow-hidden border border-black/5 shadow-inner">
