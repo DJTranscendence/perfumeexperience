@@ -13,6 +13,7 @@ import { doc, getDoc, serverTimestamp } from "firebase/firestore";
 import { setDocumentNonBlocking } from "@/firebase/non-blocking-updates";
 import { initiateAnonymousSignIn } from "@/firebase/non-blocking-login";
 import { useToast } from "@/hooks/use-toast";
+import Image from "next/image";
 
 export default function ProfileBuilder() {
   const { user, isUserLoading } = useUser();
@@ -95,7 +96,6 @@ export default function ProfileBuilder() {
     }
   };
 
-  // Helper functions for dynamic slider colors
   const getFreshnessColor = (val: number) => `hsl(${140 - val * 0.2}, ${40 + val * 0.4}%, ${20 + val * 0.4}%)`;
   const getWarmthColor = (val: number) => `hsl(${35 - val * 0.1}, ${80 + val * 0.2}%, ${55 - val * 0.05}%)`;
   const getSweetnessColor = (val: number) => `hsl(${340 + val * 0.1}, ${30 + val * 0.5}%, ${70 - val * 0.1}%)`;
@@ -119,7 +119,6 @@ export default function ProfileBuilder() {
               <CardDescription className="uppercase tracking-widest text-[10px] font-bold">Adjust the levels below to create your perfect scent profile.</CardDescription>
             </CardHeader>
             <CardContent className="px-0 space-y-14">
-              {/* FRESHNESS */}
               <div className="space-y-5">
                 <div className="flex justify-between items-center text-sm uppercase tracking-widest font-bold">
                   <span>Freshness</span>
@@ -138,7 +137,6 @@ export default function ProfileBuilder() {
                 </div>
               </div>
 
-              {/* WARMTH */}
               <div className="space-y-5">
                 <div className="flex justify-between items-center text-sm uppercase tracking-widest font-bold">
                   <span>Warmth</span>
@@ -157,7 +155,6 @@ export default function ProfileBuilder() {
                 </div>
               </div>
 
-              {/* SWEETNESS */}
               <div className="space-y-5">
                 <div className="flex justify-between items-center text-sm uppercase tracking-widest font-bold">
                   <span>Sweetness</span>
@@ -176,7 +173,6 @@ export default function ProfileBuilder() {
                 </div>
               </div>
 
-              {/* EARTHINESS */}
               <div className="space-y-5">
                 <div className="flex justify-between items-center text-sm uppercase tracking-widest font-bold">
                   <span>Earthiness</span>
@@ -206,10 +202,10 @@ export default function ProfileBuilder() {
             </CardContent>
           </Card>
 
-          <div className="lg:sticky lg:top-32 space-y-8">
+          <div className="lg:sticky lg:top-32 h-full min-h-[500px]">
             {result ? (
-              <div className="animate-in fade-in slide-in-from-right-8 duration-1000">
-                <div className="relative p-12 bg-white shadow-2xl border border-primary/10 overflow-hidden">
+              <div className="animate-in fade-in slide-in-from-right-8 duration-1000 h-full">
+                <div className="relative p-12 bg-white shadow-2xl border border-primary/10 overflow-hidden h-full flex flex-col justify-center">
                   <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -translate-y-16 translate-x-16"></div>
                   <div className="absolute bottom-0 left-0 w-40 h-40 bg-secondary/5 rounded-full translate-y-20 -translate-x-20"></div>
                   
@@ -218,7 +214,7 @@ export default function ProfileBuilder() {
                     "{result.summary}"
                   </p>
                   
-                  <Link href="/recommendations">
+                  <Link href="/recommendations" className="relative">
                     <Button size="lg" className="w-full bg-secondary hover:bg-secondary/90 text-white rounded-none h-16 uppercase tracking-[0.2em] text-xs font-bold">
                       View Personalized Recommendations
                       <Send className="w-4 h-4 ml-3" />
@@ -230,12 +226,34 @@ export default function ProfileBuilder() {
                 </p>
               </div>
             ) : (
-              <div className="h-full flex flex-col items-center justify-center p-12 text-center border-2 border-dashed border-primary/20 bg-primary/5 min-h-[500px]">
-                <Sparkles className="w-16 h-16 text-primary/30 mb-8 animate-pulse" />
-                <h3 className="font-headline text-3xl mb-4 text-primary/60">Discovery Pending</h3>
-                <p className="text-muted-foreground italic text-lg">
-                  Adjust the intuition sliders and click generate to reveal your personalized olfactory identity.
-                </p>
+              <div className="h-full flex flex-col items-center justify-center p-12 text-center relative overflow-hidden min-h-[500px] border border-primary/10 bg-white/40">
+                <div className="absolute inset-0 opacity-40">
+                  <Image 
+                    src="https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Background%201.png?alt=media&token=1ba6123b-7162-416a-a8ce-8ef751762dc4"
+                    alt="Discovery Background"
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/20 to-transparent"></div>
+                
+                <div className="relative z-10 space-y-8 animate-in fade-in zoom-in-95 duration-1000">
+                  <div className="flex justify-center">
+                    <div className="relative">
+                      <Sparkles className="w-20 h-20 text-primary/30 animate-pulse" />
+                      <div className="absolute inset-0 blur-2xl bg-primary/20 rounded-full -z-10"></div>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-4">
+                    <h3 className="font-headline text-4xl text-primary">Discovery Pending</h3>
+                    <p className="text-muted-foreground italic text-xl max-w-sm mx-auto leading-relaxed">
+                      Adjust the intuition sliders and click generate to reveal your personalized olfactory identity.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="absolute inset-4 border border-primary/5 pointer-events-none"></div>
               </div>
             )}
           </div>
