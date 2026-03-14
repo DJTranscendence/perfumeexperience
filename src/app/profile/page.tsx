@@ -96,22 +96,15 @@ export default function ProfileBuilder() {
   };
 
   // Helper functions for dynamic slider colors
-  // Freshness: Dark forest green -> Light, fresh green (Hue 140-120)
   const getFreshnessColor = (val: number) => `hsl(${140 - val * 0.2}, ${40 + val * 0.4}%, ${20 + val * 0.4}%)`;
-  
-  // Warmth: Rich orange tones
   const getWarmthColor = (val: number) => `hsl(${35 - val * 0.1}, ${80 + val * 0.2}%, ${55 - val * 0.05}%)`;
-  
-  // Sweetness: Soft petal pink -> Deep gourmand rose
   const getSweetnessColor = (val: number) => `hsl(${340 + val * 0.1}, ${30 + val * 0.5}%, ${70 - val * 0.1}%)`;
-  
-  // Earthiness: Light clay -> Deep forest soil
   const getEarthinessColor = (val: number) => `hsl(25, ${val * 0.4}%, ${75 - val * 0.4}%)`;
 
   return (
     <div className="min-h-screen bg-transparent">
       <Header />
-      <main className="container mx-auto px-4 py-32 max-w-5xl">
+      <main className="container mx-auto px-4 pt-48 pb-32 max-w-5xl">
         <div className="text-center mb-16">
           <h1 className="text-5xl md:text-6xl font-headline mb-4">Maroma Intuition</h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto italic">
@@ -137,6 +130,7 @@ export default function ProfileBuilder() {
                   onValueChange={(val) => handleSliderChange("freshness", val)} 
                   max={100} step={1} 
                   rangeStyle={{ backgroundColor: getFreshnessColor(profile.freshness) }}
+                  thumbStyle={{ backgroundColor: getFreshnessColor(profile.freshness) }}
                 />
                 <div className="flex justify-between text-[10px] text-muted-foreground uppercase tracking-widest font-bold italic">
                   <span>Deep / Dark</span>
@@ -155,6 +149,7 @@ export default function ProfileBuilder() {
                   onValueChange={(val) => handleSliderChange("warmth", val)} 
                   max={100} step={1} 
                   rangeStyle={{ backgroundColor: getWarmthColor(profile.warmth) }}
+                  thumbStyle={{ backgroundColor: getWarmthColor(profile.warmth) }}
                 />
                 <div className="flex justify-between text-[10px] text-muted-foreground uppercase tracking-widest font-bold italic">
                   <span>Cool / Breezy</span>
@@ -173,6 +168,7 @@ export default function ProfileBuilder() {
                   onValueChange={(val) => handleSliderChange("sweetness", val)} 
                   max={100} step={1} 
                   rangeStyle={{ backgroundColor: getSweetnessColor(profile.sweetness) }}
+                  thumbStyle={{ backgroundColor: getSweetnessColor(profile.sweetness) }}
                 />
                 <div className="flex justify-between text-[10px] text-muted-foreground uppercase tracking-widest font-bold italic">
                   <span>Dry / Sharp</span>
@@ -191,6 +187,7 @@ export default function ProfileBuilder() {
                   onValueChange={(val) => handleSliderChange("earthiness", val)} 
                   max={100} step={1} 
                   rangeStyle={{ backgroundColor: getEarthinessColor(profile.earthiness) }}
+                  thumbStyle={{ backgroundColor: getEarthinessColor(profile.earthiness) }}
                 />
                 <div className="flex justify-between text-[10px] text-muted-foreground uppercase tracking-widest font-bold italic">
                   <span>Airy / Synthetic</span>
