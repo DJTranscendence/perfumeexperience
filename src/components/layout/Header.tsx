@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { User, ShoppingBag, Menu, LogOut, Settings, ImageIcon } from "lucide-react";
+import { ShoppingBag, Menu, LogOut, Settings, ImageIcon, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { useUser, useAuth, useFirestore, useDoc, useMemoFirebase } from "@/firebase";
@@ -65,19 +65,18 @@ export function Header() {
             </div>
           </Link>
           
-          <nav className="hidden lg:flex items-center gap-8 text-[10px] font-bold tracking-[0.3em] uppercase text-secondary/70">
-            <Link href="/profile" className="hover:text-primary transition-colors flex items-center gap-2">
+          <nav className="hidden lg:flex items-center gap-10 text-[11px] font-bold tracking-[0.4em] uppercase text-secondary">
+            <Link href="/profile" className="hover:text-primary transition-colors">
               Intuition Selector
             </Link>
-            <Link href="/perfumes" className="hover:text-primary transition-colors flex items-center gap-2">
+            <Link href="/perfumes" className="hover:text-primary transition-colors">
               Note Selector
             </Link>
             
             {isAdmin && (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="h-auto p-0 hover:bg-transparent hover:text-primary flex items-center gap-2 text-[10px] font-bold tracking-[0.3em] uppercase transition-colors">
-                    <Settings className="w-3 h-3" />
+                  <Button variant="ghost" className="h-auto p-0 hover:bg-transparent hover:text-primary flex items-center gap-2 text-[11px] font-bold tracking-[0.4em] uppercase transition-colors">
                     Management
                   </Button>
                 </DropdownMenuTrigger>
@@ -103,12 +102,11 @@ export function Header() {
         </div>
 
         <div className="flex items-center gap-6">
-          <div className="hidden lg:flex items-center gap-8 text-[10px] font-bold tracking-[0.3em] uppercase text-secondary/70">
+          <div className="hidden lg:flex items-center gap-10 text-[11px] font-bold tracking-[0.4em] uppercase text-secondary">
             {user && !user.isAnonymous ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="h-auto p-0 hover:bg-transparent hover:text-primary flex items-center gap-2 text-[10px] font-bold tracking-[0.3em] uppercase transition-colors">
-                    <User className="w-4 h-4" />
+                  <Button variant="ghost" className="h-auto p-0 hover:bg-transparent hover:text-primary flex items-center gap-2 text-[11px] font-bold tracking-[0.4em] uppercase transition-colors">
                     Account
                   </Button>
                 </DropdownMenuTrigger>
