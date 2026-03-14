@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -44,9 +45,9 @@ export function Header() {
     <header className="fixed top-0 z-[100] w-full bg-background/60 backdrop-blur-2xl border-b border-primary/20">
       <div className="container mx-auto px-4 h-20 flex items-center justify-between">
         
-        {/* Left Section: Logo */}
-        <div className="flex-1 flex justify-start items-center">
-          <Link href="/" className="flex items-center gap-2 group">
+        {/* Left Section: Logo and Navigation grouped together */}
+        <div className="flex items-center gap-10 md:gap-14">
+          <Link href="/" className="flex items-center gap-2 group flex-shrink-0">
             <div className="relative w-5 h-5 md:w-7 md:h-7">
               <Image 
                 src={EMBLEM_LOGO} 
@@ -66,73 +67,73 @@ export function Header() {
               />
             </div>
           </Link>
+
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center gap-8 text-[11px] font-medium tracking-[0.4em] uppercase text-secondary">
+            <Link href="/profile" className="hover:text-primary transition-colors whitespace-nowrap">
+              Intuition Selector
+            </Link>
+            <Link href="/perfumes" className="hover:text-primary transition-colors whitespace-nowrap">
+              Note Selector
+            </Link>
+            
+            {user && !user.isAnonymous ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="icon" className="hover:bg-transparent hover:text-primary transition-colors h-auto w-auto p-0">
+                    <User className="w-4 h-4" />
+                    <span className="sr-only">Account</span>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" className="w-48 rounded-none border-primary/20 bg-background/95 backdrop-blur-xl">
+                  <Link href="/profile">
+                    <DropdownMenuItem className="cursor-pointer focus:bg-primary/10">
+                      <User className="mr-2 h-4 w-4" />
+                      <span>Profile</span>
+                    </DropdownMenuItem>
+                  </Link>
+                  <DropdownMenuItem className="cursor-pointer focus:bg-destructive/10 text-destructive" onClick={handleLogout}>
+                    <LogOut className="mr-2 h-4 w-4" />
+                    <span>Sign Out</span>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <Link href="/login" className="hover:text-primary transition-colors whitespace-nowrap">
+                Login
+              </Link>
+            )}
+
+            {isAdmin && (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" className="h-auto p-0 hover:bg-transparent hover:text-primary flex items-center gap-2 text-[11px] font-medium tracking-[0.4em] uppercase transition-colors">
+                    Management
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" className="w-56 rounded-none border-primary/20 bg-background/95 backdrop-blur-xl">
+                  <DropdownMenuLabel className="font-headline text-lg">Studio Tools</DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <Link href="/admin/library">
+                    <DropdownMenuItem className="cursor-pointer focus:bg-primary/10">
+                      <ImageIcon className="mr-2 h-4 w-4" />
+                      <span>Image Library</span>
+                    </DropdownMenuItem>
+                  </Link>
+                  <Link href="/admin/carousel">
+                    <DropdownMenuItem className="cursor-pointer focus:bg-primary/10">
+                      <Settings className="mr-2 h-4 w-4" />
+                      <span>Carousel Editor</span>
+                    </DropdownMenuItem>
+                  </Link>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            )}
+          </nav>
         </div>
 
-        {/* Center Section: Navigation Links */}
-        <nav className="hidden md:flex flex-[2] justify-center items-center gap-12 text-[11px] font-medium tracking-[0.4em] uppercase text-secondary">
-          <Link href="/profile" className="hover:text-primary transition-colors whitespace-nowrap">
-            Intuition Selector
-          </Link>
-          <Link href="/perfumes" className="hover:text-primary transition-colors whitespace-nowrap">
-            Note Selector
-          </Link>
-          
-          {user && !user.isAnonymous ? (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" className="hover:bg-transparent hover:text-primary transition-colors">
-                  <User className="w-5 h-5" />
-                  <span className="sr-only">Account</span>
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="center" className="w-48 rounded-none border-primary/20 bg-background/95 backdrop-blur-xl">
-                <Link href="/profile">
-                  <DropdownMenuItem className="cursor-pointer focus:bg-primary/10">
-                    <User className="mr-2 h-4 w-4" />
-                    <span>Profile</span>
-                  </DropdownMenuItem>
-                </Link>
-                <DropdownMenuItem className="cursor-pointer focus:bg-destructive/10 text-destructive" onClick={handleLogout}>
-                  <LogOut className="mr-2 h-4 w-4" />
-                  <span>Sign Out</span>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          ) : (
-            <Link href="/login" className="hover:text-primary transition-colors whitespace-nowrap">
-              Login
-            </Link>
-          )}
-
-          {isAdmin && (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="h-auto p-0 hover:bg-transparent hover:text-primary flex items-center gap-2 text-[11px] font-medium tracking-[0.4em] uppercase transition-colors">
-                  Management
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="center" className="w-56 rounded-none border-primary/20 bg-background/95 backdrop-blur-xl">
-                <DropdownMenuLabel className="font-headline text-lg">Studio Tools</DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <Link href="/admin/library">
-                  <DropdownMenuItem className="cursor-pointer focus:bg-primary/10">
-                    <ImageIcon className="mr-2 h-4 w-4" />
-                    <span>Image Library</span>
-                  </DropdownMenuItem>
-                </Link>
-                <Link href="/admin/carousel">
-                  <DropdownMenuItem className="cursor-pointer focus:bg-primary/10">
-                    <Settings className="mr-2 h-4 w-4" />
-                    <span>Carousel Editor</span>
-                  </DropdownMenuItem>
-                </Link>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          )}
-        </nav>
-
-        {/* Right Section: Actions */}
-        <div className="flex-1 flex justify-end items-center gap-4">
+        {/* Right Section: Utilities */}
+        <div className="flex items-center gap-4">
           <Button variant="ghost" size="icon" className="text-secondary/80 hover:text-primary hover:bg-transparent transition-colors">
             <ShoppingBag className="w-5 h-5" />
           </Button>
