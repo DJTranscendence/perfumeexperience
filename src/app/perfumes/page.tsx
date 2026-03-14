@@ -1,9 +1,10 @@
+
 "use client";
 
 import { Header } from "@/components/layout/Header";
-import { perfumes, noteCategories, moods, seasons, occasions } from "@/data/perfumes";
+import { perfumes, noteCategories, moods, ingredientsList } from "@/data/perfumes";
 import { PerfumeCard } from "@/components/perfumes/PerfumeCard";
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { 
@@ -15,24 +16,38 @@ import {
 import { Input } from "@/components/ui/input";
 import { Search, Filter, X } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 export default function PerfumeDiscovery() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedFamilies, setSelectedFamilies] = useState<string[]>([]);
   const [selectedMoods, setSelectedMoods] = useState<string[]>([]);
+  const [selectedIngredients, setSelectedIngredients] = useState<string[]>([]);
 
-  const filteredPerfumes = perfumes.filter(perfume => {
-    const matchesSearch = perfume.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
-                          perfume.description.toLowerCase().includes(searchTerm.toLowerCase());
-    
-    const matchesFamily = selectedFamilies.length === 0 || 
-                          selectedFamilies.some(f => perfume.noteFamilies.includes(f));
-    
-    const matchesMood = selectedMoods.length === 0 || 
-                        selectedMoods.some(m => perfume.mood.includes(m));
+  const filteredPerfumes = useMemo(() => {
+    return perfumes.filter(perfume => {
+      const searchStr = searchTerm.toLowerCase();
+      const allNotes = [...perfume.topNotes, ...perfume.heartNotes, ...perfume.baseNotes].map(n => n.toLowerCase());
+      
+      const matchesSearch = !searchTerm || 
+                            perfume.name.toLowerCase().includes(searchStr) || 
+                            perfume.description.toLowerCase().includes(searchStr) ||
+                            allNotes.some(n => n.includes(searchStr));
+      
+      const matchesFamily = selectedFamilies.length === 0 || 
+                            selectedFamilies.some(f => perfume.noteFamilies.includes(f));
+      
+      const matchesMood = selectedMoods.length === 0 || 
+                          selectedMoods.some(m => perfume.mood.includes(m));
 
-    return matchesSearch && matchesFamily && matchesMood;
-  });
+      const matchesIngredient = selectedIngredients.length === 0 || 
+                                selectedIngredients.some(ing => 
+                                  allNotes.some(note => note.includes(ing.toLowerCase()))
+                                );
+
+      return matchesSearch && matchesFamily && matchesMood && matchesIngredient;
+    });
+  }, [searchTerm, selectedFamilies, selectedMoods, selectedIngredients]);
 
   const toggleFilter = (list: string[], setList: (val: string[]) => void, item: string) => {
     if (list.includes(item)) {
@@ -49,7 +64,7 @@ export default function PerfumeDiscovery() {
         <div className="relative">
           <Input 
             placeholder="Search fragrances..." 
-            className="pl-10 rounded-none border-primary/20 focus-visible:ring-primary"
+            className="pl-10 rounded-none border-primary/20 focus-visible:ring-primary bg-white/50"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
@@ -57,7 +72,7 @@ export default function PerfumeDiscovery() {
         </div>
       </div>
 
-      <Accordion type="multiple" defaultValue={["families", "moods"]}>
+      <Accordion type="multiple" defaultValue={["families", "moods", "ingredients"]}>
         <AccordionItem value="families" className="border-primary/20">
           <AccordionTrigger className="text-xs uppercase tracking-[0.2em] font-bold hover:no-underline">Note Families</AccordionTrigger>
           <AccordionContent>
@@ -70,10 +85,31 @@ export default function PerfumeDiscovery() {
                     onCheckedChange={() => toggleFilter(selectedFamilies, setSelectedFamilies, cat)}
                     className="border-primary data-[state=checked]:bg-primary"
                   />
-                  <label htmlFor={`family-${cat}`} className="text-sm cursor-pointer">{cat}</label>
+                  <label htmlFor={`family-${cat}`} className="text-sm cursor-pointer hover:text-primary transition-colors">{cat}</label>
                 </div>
               ))}
             </div>
+          </AccordionContent>
+        </AccordionItem>
+
+        <AccordionItem value="ingredients" className="border-primary/20">
+          <AccordionTrigger className="text-xs uppercase tracking-[0.2em] font-bold hover:no-underline">Select by Ingredient</AccordionTrigger>
+          <AccordionContent>
+            <ScrollArea className="h-[250px] pr-4">
+              <div className="space-y-3 pt-2">
+                {ingredientsList.map(ing => (
+                  <div key={ing} className="flex items-center space-x-2">
+                    <Checkbox 
+                      id={`ing-${ing}`} 
+                      checked={selectedIngredients.includes(ing)}
+                      onCheckedChange={() => toggleFilter(selectedIngredients, setSelectedIngredients, ing)}
+                      className="border-primary data-[state=checked]:bg-primary"
+                    />
+                    <label htmlFor={`ing-${ing}`} className="text-sm cursor-pointer hover:text-primary transition-colors">{ing}</label>
+                  </div>
+                ))}
+              </div>
+            </ScrollArea>
           </AccordionContent>
         </AccordionItem>
 
@@ -89,7 +125,7 @@ export default function PerfumeDiscovery() {
                     onCheckedChange={() => toggleFilter(selectedMoods, setSelectedMoods, mood)}
                     className="border-primary data-[state=checked]:bg-primary"
                   />
-                  <label htmlFor={`mood-${mood}`} className="text-sm cursor-pointer">{mood}</label>
+                  <label htmlFor={`mood-${mood}`} className="text-sm cursor-pointer hover:text-primary transition-colors">{mood}</label>
                 </div>
               ))}
             </div>
@@ -97,13 +133,14 @@ export default function PerfumeDiscovery() {
         </AccordionItem>
       </Accordion>
 
-      {(selectedFamilies.length > 0 || selectedMoods.length > 0 || searchTerm) && (
+      {(selectedFamilies.length > 0 || selectedMoods.length > 0 || selectedIngredients.length > 0 || searchTerm) && (
         <Button 
           variant="ghost" 
-          className="text-xs uppercase tracking-widest text-secondary p-0 h-auto hover:bg-transparent"
+          className="text-xs uppercase tracking-widest text-secondary p-0 h-auto hover:bg-transparent hover:text-primary"
           onClick={() => {
             setSelectedFamilies([]);
             setSelectedMoods([]);
+            setSelectedIngredients([]);
             setSearchTerm("");
           }}
         >
@@ -117,24 +154,26 @@ export default function PerfumeDiscovery() {
   return (
     <div className="min-h-screen bg-transparent">
       <Header />
-      <main className="container mx-auto px-4 py-16">
-        <div className="flex flex-col md:flex-row justify-between items-baseline mb-16 gap-4">
+      <main className="container mx-auto px-4 py-32">
+        <div className="flex flex-col md:flex-row justify-between items-baseline mb-16 gap-4 animate-in fade-in slide-in-from-top-4 duration-700">
           <div>
-            <span className="text-sm uppercase tracking-[0.3em] text-secondary mb-2 block">Olfactory Journey</span>
-            <h1 className="text-5xl md:text-6xl font-headline">The Collection</h1>
+            <span className="text-sm uppercase tracking-[0.3em] text-secondary/60 mb-2 block font-bold">Olfactory Journey</span>
+            <h1 className="text-5xl md:text-7xl font-headline tracking-tight">The Collection</h1>
           </div>
           <div className="flex items-center gap-4">
-            <p className="text-sm text-muted-foreground uppercase tracking-widest">{filteredPerfumes.length} Fragrances found</p>
+            <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">
+              {filteredPerfumes.length} {filteredPerfumes.length === 1 ? 'Fragrance' : 'Fragrances'} found
+            </p>
             <Sheet>
               <SheetTrigger asChild>
-                <Button variant="outline" className="md:hidden border-primary text-primary">
+                <Button variant="outline" className="md:hidden border-primary text-primary rounded-none h-12 px-6 uppercase tracking-widest text-[10px]">
                   <Filter className="w-4 h-4 mr-2" />
-                  Filters
+                  Filter Experience
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="bg-background">
+              <SheetContent side="left" className="bg-background w-full sm:max-w-md border-r-primary/20">
                 <SheetHeader className="mb-8">
-                  <SheetTitle className="font-headline text-2xl">Refine Search</SheetTitle>
+                  <SheetTitle className="font-headline text-3xl">Refine Selection</SheetTitle>
                 </SheetHeader>
                 <FilterSidebar />
               </SheetContent>
@@ -142,8 +181,8 @@ export default function PerfumeDiscovery() {
           </div>
         </div>
 
-        <div className="flex gap-16">
-          <aside className="hidden md:block w-64 shrink-0">
+        <div className="flex flex-col md:flex-row gap-16">
+          <aside className="hidden md:block w-72 shrink-0 animate-in fade-in slide-in-from-left-4 duration-1000">
             <FilterSidebar />
           </aside>
           
@@ -155,14 +194,15 @@ export default function PerfumeDiscovery() {
                 ))}
               </div>
             ) : (
-              <div className="py-24 text-center">
-                <p className="text-xl italic text-muted-foreground mb-4 font-headline">No fragrances match your current selection.</p>
+              <div className="py-32 text-center border border-dashed border-primary/20 bg-white/30 backdrop-blur-sm animate-in zoom-in-95 duration-500">
+                <p className="text-2xl italic text-muted-foreground mb-8 font-headline">No fragrances match your current sensory selection.</p>
                 <Button 
-                  variant="link" 
-                  className="text-primary uppercase tracking-widest text-xs"
+                  variant="outline" 
+                  className="text-primary border-primary rounded-none uppercase tracking-widest text-[10px] px-10 h-14 hover:bg-primary hover:text-white"
                   onClick={() => {
                     setSelectedFamilies([]);
                     setSelectedMoods([]);
+                    setSelectedIngredients([]);
                     setSearchTerm("");
                   }}
                 >
