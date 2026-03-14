@@ -2,34 +2,76 @@
 {
   "placeholderImages": [
     {
-      "id": "m001",
-      "description": "Olibanum & Myrrh",
-      "imageUrl": "https://picsum.photos/seed/m001/600/800",
-      "imageHint": "perfume incense"
+      "id": "p001",
+      "description": "Olibanum Citrus",
+      "imageUrl": "https://picsum.photos/seed/p001/600/800",
+      "imageHint": "citrus lemon"
     },
     {
-      "id": "m002",
-      "description": "Lavender & Rosemary",
-      "imageUrl": "https://picsum.photos/seed/m002/600/800",
-      "imageHint": "lavender herb"
+      "id": "p002",
+      "description": "Winter Musk",
+      "imageUrl": "https://picsum.photos/seed/p002/600/800",
+      "imageHint": "winter forest"
     },
     {
-      "id": "m003",
-      "description": "Night Jasmine",
-      "imageUrl": "https://picsum.photos/seed/m003/600/800",
-      "imageHint": "jasmine night"
+      "id": "p003",
+      "description": "Wild Pomegranate",
+      "imageUrl": "https://picsum.photos/seed/p003/600/800",
+      "imageHint": "pomegranate fruit"
     },
     {
-      "id": "m004",
-      "description": "Patchouli & Cedar",
-      "imageUrl": "https://picsum.photos/seed/m004/600/800",
-      "imageHint": "cedar wood"
+      "id": "p004",
+      "description": "Opium Flower",
+      "imageUrl": "https://picsum.photos/seed/p004/600/800",
+      "imageHint": "mystical flower"
     },
     {
-      "id": "m005",
-      "description": "Orange Blossom",
-      "imageUrl": "https://picsum.photos/seed/m005/600/800",
-      "imageHint": "orange blossom"
+      "id": "p005",
+      "description": "Vanilla Passion",
+      "imageUrl": "https://picsum.photos/seed/p005/600/800",
+      "imageHint": "vanilla beans"
+    },
+    {
+      "id": "p006",
+      "description": "Cherry Blossom",
+      "imageUrl": "https://picsum.photos/seed/p006/600/800",
+      "imageHint": "cherry blossom"
+    },
+    {
+      "id": "p007",
+      "description": "Patchouli",
+      "imageUrl": "https://picsum.photos/seed/p007/600/800",
+      "imageHint": "earthy patchouli"
+    },
+    {
+      "id": "p008",
+      "description": "Sandalwood",
+      "imageUrl": "https://picsum.photos/seed/p008/600/800",
+      "imageHint": "sandalwood logs"
+    },
+    {
+      "id": "p009",
+      "description": "Jasmine",
+      "imageUrl": "https://picsum.photos/seed/p009/600/800",
+      "imageHint": "jasmine flowers"
+    },
+    {
+      "id": "p010",
+      "description": "Rose",
+      "imageUrl": "https://picsum.photos/seed/p010/600/800",
+      "imageHint": "red rose"
+    },
+    {
+      "id": "p011",
+      "description": "Lavender",
+      "imageUrl": "https://picsum.photos/seed/p011/600/800",
+      "imageHint": "lavender field"
+    },
+    {
+      "id": "p012",
+      "description": "Vetiver",
+      "imageUrl": "https://picsum.photos/seed/p012/600/800",
+      "imageHint": "earthy roots"
     }
   ]
 }

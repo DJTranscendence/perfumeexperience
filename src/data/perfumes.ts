@@ -1,3 +1,6 @@
+
+import placeholderData from '@/app/lib/placeholder-images.json';
+
 export interface Perfume {
   id: string;
   name: string;
@@ -19,10 +22,10 @@ export interface Perfume {
   price: string;
 }
 
-const STORAGE_DOMAIN = "studio-7371164780-d8b87.firebasestorage.app";
-
-// Helper to construct image URL based on your filenames
-const getImg = (name: string) => `https://firebasestorage.googleapis.com/v0/b/${STORAGE_DOMAIN}/o/library%2F${name}?alt=media`;
+const getPlaceholder = (id: string) => {
+  const img = placeholderData.placeholderImages.find(p => p.id === id);
+  return img ? img.imageUrl : "https://picsum.photos/seed/default/600/800";
+};
 
 export const perfumes: Perfume[] = [
   {
@@ -31,7 +34,7 @@ export const perfumes: Perfume[] = [
     type: "Perfume Oil",
     description: "A bright, revitalizing citrus-marine blend anchored by the sacred resonance of olibanum. Designed for clarity and uplifting energy.",
     maromaUrl: "https://www.maroma.com/product/natural-olibanum-citrus-perfume-for-men-10ml-2/",
-    imageUrl: getImg("olibanum_citrus.jpg"),
+    imageUrl: getPlaceholder("p001"),
     topNotes: ["Lemon", "Citrus Zest"],
     heartNotes: ["Marine", "Ozonic"],
     baseNotes: ["Olibanum", "Balsamic Resin"],
@@ -51,7 +54,7 @@ export const perfumes: Perfume[] = [
     type: "Perfume Oil",
     description: "A deep, introspective fragrance of forest floor and winter air. Calm and grounding with a clean musk finish.",
     maromaUrl: "https://www.maroma.com/product/maroma-perfume-winter-musk-10ml/",
-    imageUrl: getImg("winter_musk.jpg"),
+    imageUrl: getPlaceholder("p002"),
     topNotes: ["Jasmine", "Fern"],
     heartNotes: ["Moss"],
     baseNotes: ["Vetiver", "Musk"],
@@ -71,7 +74,7 @@ export const perfumes: Perfume[] = [
     type: "Perfume Oil",
     description: "Joyful and playful. A radiant burst of red cherry and green leaves over a base of fruit musk.",
     maromaUrl: "https://www.maroma.com/product/maroma-perfume-wild-pomegranate/",
-    imageUrl: getImg("wild_pomegranate.jpg"),
+    imageUrl: getPlaceholder("p003"),
     topNotes: ["Red Cherry"],
     heartNotes: ["Green Leaves"],
     baseNotes: ["Fruit Musk"],
@@ -91,7 +94,7 @@ export const perfumes: Perfume[] = [
     type: "Perfume Oil",
     description: "A mystical and seductive ritual fragrance. Warm spices and deep rose meet the sacred depth of myrrh.",
     maromaUrl: "https://www.maroma.com/product/maroma-perfume-opium-flower-10ml/",
-    imageUrl: getImg("opium_flower.jpg"),
+    imageUrl: getPlaceholder("p004"),
     topNotes: ["Cinnamon", "Spice"],
     heartNotes: ["Rose"],
     baseNotes: ["Myrrh"],
@@ -111,7 +114,7 @@ export const perfumes: Perfume[] = [
     type: "Perfume Oil",
     description: "Gourmand comfort and romantic warmth. A sweet embrace of vanilla, cinnamon, and clove.",
     maromaUrl: "https://www.maroma.com/product/maroma-perfume-vanilla-passion-10ml/",
-    imageUrl: getImg("vanilla_passion.jpg"),
+    imageUrl: getPlaceholder("p005"),
     topNotes: ["Sweet Citrus"],
     heartNotes: ["Cinnamon", "Clove"],
     baseNotes: ["Vanilla"],
@@ -131,7 +134,7 @@ export const perfumes: Perfume[] = [
     type: "Perfume Oil",
     description: "Soft, floral, and full of spring joy. Bergamot and rose petals evoke morning light in a blossom garden.",
     maromaUrl: "https://www.maroma.com/product/maroma-perfume-cherry-blossom-10ml/",
-    imageUrl: getImg("cherry_blossom.jpg"),
+    imageUrl: getPlaceholder("p006"),
     topNotes: ["Bergamot"],
     heartNotes: ["Rose", "Geranium"],
     baseNotes: ["Soft Musk"],
@@ -151,7 +154,7 @@ export const perfumes: Perfume[] = [
     type: "Perfume Oil",
     description: "Deep forest soil after rain. A meditative, grounded classic centered on earthy woods and green leaves.",
     maromaUrl: "https://www.maroma.com/product/maroma-perfume-patchouli-10ml/",
-    imageUrl: getImg("patchouli.jpg"),
+    imageUrl: getPlaceholder("p007"),
     topNotes: ["Green Leaves"],
     heartNotes: ["Patchouli"],
     baseNotes: ["Earthy Woods"],
@@ -171,7 +174,7 @@ export const perfumes: Perfume[] = [
     type: "Perfume Oil",
     description: "Spiritual and spiritual. The sacred warmth of sandalwood meets soft citrus and floral notes for ultimate calm.",
     maromaUrl: "https://www.maroma.com/product/maroma-perfume-sandalwood-10ml/",
-    imageUrl: getImg("sandalwood.jpg"),
+    imageUrl: getPlaceholder("p008"),
     topNotes: ["Soft Citrus"],
     heartNotes: ["Floral Notes"],
     baseNotes: ["Sandalwood", "Woody Musk"],
@@ -191,7 +194,7 @@ export const perfumes: Perfume[] = [
     type: "Perfume Oil",
     description: "Romantic and joyful. Sunlit jasmine petals and green florals on a base of soft musk.",
     maromaUrl: "https://www.maroma.com/product/maroma-perfume-jasmine-10ml/",
-    imageUrl: getImg("jasmine.jpg"),
+    imageUrl: getPlaceholder("p009"),
     topNotes: ["Green Floral"],
     heartNotes: ["Jasmine Petals"],
     baseNotes: ["Soft Musk"],
@@ -211,7 +214,7 @@ export const perfumes: Perfume[] = [
     type: "Perfume Oil",
     description: "Classic and elegant. Bergamot and morning dew on rose petals over soft woods.",
     maromaUrl: "https://www.maroma.com/product/maroma-perfume-rose-10ml/",
-    imageUrl: getImg("rose.jpg"),
+    imageUrl: getPlaceholder("p010"),
     topNotes: ["Bergamot"],
     heartNotes: ["Rose Petals"],
     baseNotes: ["Soft Woods"],
@@ -231,7 +234,7 @@ export const perfumes: Perfume[] = [
     type: "Perfume Oil",
     description: "Peaceful and clean. Herbal lavender blossoms capture the essence of an evening breeze in a field.",
     maromaUrl: "https://www.maroma.com/product/maroma-perfume-lavender-10ml/",
-    imageUrl: getImg("lavender.jpg"),
+    imageUrl: getPlaceholder("p011"),
     topNotes: ["Herbal Lavender"],
     heartNotes: ["Lavender Blossom"],
     baseNotes: ["Soft Musk"],
@@ -251,7 +254,7 @@ export const perfumes: Perfume[] = [
     type: "Perfume Oil",
     description: "Rooted and smoky. Deep forest soil and earthy roots for a profoundly grounding experience.",
     maromaUrl: "https://www.maroma.com/product/maroma-perfume-vetiver-10ml/",
-    imageUrl: getImg("vetiver.jpg"),
+    imageUrl: getPlaceholder("p012"),
     topNotes: ["Green Citrus"],
     heartNotes: ["Smoky Vetiver"],
     baseNotes: ["Earthy Roots"],
@@ -294,6 +297,7 @@ export const moods = [
   "Bright",
   "Comfort",
   "Seductive",
+  "Introspection"
 ];
 
 export const seasons = ["Spring", "Summer", "Autumn", "Winter"];
@@ -310,4 +314,5 @@ export const occasions = [
   "Sacred Wood",
   "Morning Dew",
   "Evening Breeze",
+  "Soil after rain"
 ];
