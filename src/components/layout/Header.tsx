@@ -80,8 +80,9 @@ export function Header() {
           {user && !user.isAnonymous ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="h-auto p-0 hover:bg-transparent hover:text-primary flex items-center gap-2 text-[11px] font-medium tracking-[0.4em] uppercase transition-colors">
-                  Account
+                <Button variant="ghost" size="icon" className="hover:bg-transparent hover:text-primary transition-colors">
+                  <User className="w-5 h-5" />
+                  <span className="sr-only">Account</span>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="center" className="w-48 rounded-none border-primary/20 bg-background/95 backdrop-blur-xl">
@@ -98,7 +99,7 @@ export function Header() {
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <Link href="/login" className="hover:text-primary transition-colors">
+            <Link href="/login" className="hover:text-primary transition-colors whitespace-nowrap">
               Login
             </Link>
           )}
