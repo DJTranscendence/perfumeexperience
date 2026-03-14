@@ -73,6 +73,32 @@ export function Header() {
               Note Selector
             </Link>
             
+            {user && !user.isAnonymous ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" className="h-auto p-0 hover:bg-transparent hover:text-primary flex items-center gap-2 text-[11px] font-bold tracking-[0.4em] uppercase transition-colors">
+                    Account
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-48 rounded-none border-primary/20 bg-background/95 backdrop-blur-xl">
+                  <Link href="/profile">
+                    <DropdownMenuItem className="cursor-pointer focus:bg-primary/10">
+                      <User className="mr-2 h-4 w-4" />
+                      <span>Profile</span>
+                    </DropdownMenuItem>
+                  </Link>
+                  <DropdownMenuItem className="cursor-pointer focus:bg-destructive/10 text-destructive" onClick={handleLogout}>
+                    <LogOut className="mr-2 h-4 w-4" />
+                    <span>Sign Out</span>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <Link href="/login" className="hover:text-primary transition-colors">
+                Login
+              </Link>
+            )}
+
             {isAdmin && (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
@@ -102,34 +128,6 @@ export function Header() {
         </div>
 
         <div className="flex items-center gap-6">
-          <div className="hidden lg:flex items-center gap-10 text-[11px] font-bold tracking-[0.4em] uppercase text-secondary">
-            {user && !user.isAnonymous ? (
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="h-auto p-0 hover:bg-transparent hover:text-primary flex items-center gap-2 text-[11px] font-bold tracking-[0.4em] uppercase transition-colors">
-                    Account
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-48 rounded-none border-primary/20 bg-background/95 backdrop-blur-xl">
-                  <Link href="/profile">
-                    <DropdownMenuItem className="cursor-pointer focus:bg-primary/10">
-                      <User className="mr-2 h-4 w-4" />
-                      <span>Profile</span>
-                    </DropdownMenuItem>
-                  </Link>
-                  <DropdownMenuItem className="cursor-pointer focus:bg-destructive/10 text-destructive" onClick={handleLogout}>
-                    <LogOut className="mr-2 h-4 w-4" />
-                    <span>Sign Out</span>
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            ) : (
-              <Link href="/login" className="hover:text-primary transition-colors">
-                Login
-              </Link>
-            )}
-          </div>
-          
           <Button variant="ghost" size="icon" className="text-secondary/60 hover:text-primary hover:bg-transparent transition-colors">
             <ShoppingBag className="w-5 h-5" />
           </Button>
