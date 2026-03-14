@@ -226,7 +226,7 @@ export default function ProfileBuilder() {
                 </p>
               </div>
             ) : (
-              <div className="h-full flex flex-col items-center justify-center p-12 text-center relative overflow-hidden min-h-[500px] border border-primary/10 bg-white/40">
+              <div className="h-full flex flex-col items-center justify-center p-12 text-center relative overflow-hidden min-h-[500px] border border-primary/10 bg-secondary">
                 <div className="absolute inset-0 opacity-40">
                   <Image 
                     src="https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Background%201.png?alt=media&token=1ba6123b-7162-416a-a8ce-8ef751762dc4"
@@ -235,25 +235,25 @@ export default function ProfileBuilder() {
                     className="object-cover"
                   />
                 </div>
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/20 to-transparent"></div>
+                <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px]"></div>
                 
                 <div className="relative z-10 space-y-8 animate-in fade-in zoom-in-95 duration-1000">
                   <div className="flex justify-center">
                     <div className="relative">
-                      <Sparkles className="w-20 h-20 text-primary/30 animate-pulse" />
-                      <div className="absolute inset-0 blur-2xl bg-primary/20 rounded-full -z-10"></div>
+                      <Sparkles className="w-20 h-20 text-primary animate-pulse" />
+                      <div className="absolute inset-0 blur-2xl bg-primary/40 rounded-full -z-10"></div>
                     </div>
                   </div>
                   
-                  <div className="space-y-4">
-                    <h3 className="font-headline text-4xl text-primary">Discovery Pending</h3>
-                    <p className="text-muted-foreground italic text-xl max-w-sm mx-auto leading-relaxed">
+                  <div className="space-y-6">
+                    <h3 className="font-headline text-5xl text-primary drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">Discovery Pending</h3>
+                    <p className="text-white/90 italic text-xl max-w-sm mx-auto leading-relaxed font-headline">
                       Adjust the intuition sliders and click generate to reveal your personalized olfactory identity.
                     </p>
                   </div>
                 </div>
 
-                <div className="absolute inset-4 border border-primary/5 pointer-events-none"></div>
+                <div className="absolute inset-4 border border-primary/20 pointer-events-none"></div>
               </div>
             )}
           </div>
