@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -41,10 +42,10 @@ export function Header() {
   const EMBLEM_LOGO = "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Maroma%20Logo%2FLOGO%20only%20NEW%20TRANS%202025.png?alt=media&token=8e61bd32-9371-47aa-ad9e-fd22aea3413d";
 
   return (
-    <header className="fixed top-0 z-[100] w-full bg-background/40 backdrop-blur-xl border-b border-primary/20">
+    <header className="fixed top-0 z-[100] w-full bg-background/60 backdrop-blur-2xl border-b border-primary/20">
       <div className="container mx-auto px-4 h-20 flex items-center justify-between">
-        <div className="flex items-center gap-12">
-          <Link href="/" className="flex items-center gap-2 group -ml-[14mm]">
+        <div className="flex items-center gap-8">
+          <Link href="/" className="flex items-center gap-2 group">
             <div className="relative w-5 h-5 md:w-7 md:h-7">
               <Image 
                 src={EMBLEM_LOGO} 
@@ -65,11 +66,11 @@ export function Header() {
             </div>
           </Link>
           
-          <nav className="hidden lg:flex items-center gap-10 text-[11px] font-bold tracking-[0.4em] uppercase text-secondary">
-            <Link href="/profile" className="hover:text-primary transition-colors">
+          <nav className="hidden md:flex items-center gap-8 text-[11px] font-bold tracking-[0.4em] uppercase text-secondary">
+            <Link href="/profile" className="hover:text-primary transition-colors whitespace-nowrap">
               Intuition Selector
             </Link>
-            <Link href="/perfumes" className="hover:text-primary transition-colors">
+            <Link href="/perfumes" className="hover:text-primary transition-colors whitespace-nowrap">
               Note Selector
             </Link>
             
@@ -127,19 +128,19 @@ export function Header() {
           </nav>
         </div>
 
-        <div className="flex items-center gap-6">
-          <Button variant="ghost" size="icon" className="text-secondary/60 hover:text-primary hover:bg-transparent transition-colors">
+        <div className="flex items-center gap-4">
+          <Button variant="ghost" size="icon" className="text-secondary/80 hover:text-primary hover:bg-transparent transition-colors">
             <ShoppingBag className="w-5 h-5" />
           </Button>
           
-          <Button variant="ghost" size="icon" className="lg:hidden text-secondary hover:bg-transparent transition-colors" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+          <Button variant="ghost" size="icon" className="md:hidden text-secondary hover:bg-transparent transition-colors" onClick={() => setIsMenuOpen(!isMenuOpen)}>
             <Menu className="w-5 h-5" />
           </Button>
         </div>
       </div>
       
       {isMenuOpen && (
-        <div className="lg:hidden absolute top-20 left-0 w-full bg-background/95 backdrop-blur-2xl border-b border-primary/20 p-8 flex flex-col gap-6 text-center uppercase tracking-[0.3em] text-[10px] font-bold text-secondary animate-in slide-in-from-top-4 duration-300">
+        <div className="md:hidden absolute top-20 left-0 w-full bg-background/95 backdrop-blur-2xl border-b border-primary/20 p-8 flex flex-col gap-6 text-center uppercase tracking-[0.3em] text-[10px] font-bold text-secondary animate-in slide-in-from-top-4 duration-300">
           <Link href="/" onClick={() => setIsMenuOpen(false)}>Home</Link>
           <Link href="/profile" onClick={() => setIsMenuOpen(false)}>Intuition Selector</Link>
           <Link href="/perfumes" onClick={() => setIsMenuOpen(false)}>Note Selector</Link>
