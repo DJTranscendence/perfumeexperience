@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -44,7 +43,9 @@ export function Header() {
   return (
     <header className="fixed top-0 z-[100] w-full bg-background/60 backdrop-blur-2xl border-b border-primary/20">
       <div className="container mx-auto px-4 h-20 flex items-center justify-between">
-        <div className="flex items-center gap-8">
+        
+        {/* Left Section: Logo */}
+        <div className="flex-1 flex justify-start items-center">
           <Link href="/" className="flex items-center gap-2 group">
             <div className="relative w-5 h-5 md:w-7 md:h-7">
               <Image 
@@ -65,70 +66,72 @@ export function Header() {
               />
             </div>
           </Link>
-          
-          <nav className="hidden md:flex items-center gap-8 text-[11px] font-bold tracking-[0.4em] uppercase text-secondary">
-            <Link href="/profile" className="hover:text-primary transition-colors whitespace-nowrap">
-              Intuition Selector
-            </Link>
-            <Link href="/perfumes" className="hover:text-primary transition-colors whitespace-nowrap">
-              Note Selector
-            </Link>
-            
-            {user && !user.isAnonymous ? (
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="h-auto p-0 hover:bg-transparent hover:text-primary flex items-center gap-2 text-[11px] font-bold tracking-[0.4em] uppercase transition-colors">
-                    Account
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-48 rounded-none border-primary/20 bg-background/95 backdrop-blur-xl">
-                  <Link href="/profile">
-                    <DropdownMenuItem className="cursor-pointer focus:bg-primary/10">
-                      <User className="mr-2 h-4 w-4" />
-                      <span>Profile</span>
-                    </DropdownMenuItem>
-                  </Link>
-                  <DropdownMenuItem className="cursor-pointer focus:bg-destructive/10 text-destructive" onClick={handleLogout}>
-                    <LogOut className="mr-2 h-4 w-4" />
-                    <span>Sign Out</span>
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            ) : (
-              <Link href="/login" className="hover:text-primary transition-colors">
-                Login
-              </Link>
-            )}
-
-            {isAdmin && (
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="h-auto p-0 hover:bg-transparent hover:text-primary flex items-center gap-2 text-[11px] font-bold tracking-[0.4em] uppercase transition-colors">
-                    Management
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="start" className="w-56 rounded-none border-primary/20 bg-background/95 backdrop-blur-xl">
-                  <DropdownMenuLabel className="font-headline text-lg">Studio Tools</DropdownMenuLabel>
-                  <DropdownMenuSeparator />
-                  <Link href="/admin/library">
-                    <DropdownMenuItem className="cursor-pointer focus:bg-primary/10">
-                      <ImageIcon className="mr-2 h-4 w-4" />
-                      <span>Image Library</span>
-                    </DropdownMenuItem>
-                  </Link>
-                  <Link href="/admin/carousel">
-                    <DropdownMenuItem className="cursor-pointer focus:bg-primary/10">
-                      <Settings className="mr-2 h-4 w-4" />
-                      <span>Carousel Editor</span>
-                    </DropdownMenuItem>
-                  </Link>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            )}
-          </nav>
         </div>
 
-        <div className="flex items-center gap-4">
+        {/* Center Section: Navigation Links */}
+        <nav className="hidden md:flex flex-[2] justify-center items-center gap-12 text-[11px] font-medium tracking-[0.4em] uppercase text-secondary">
+          <Link href="/profile" className="hover:text-primary transition-colors whitespace-nowrap">
+            Intuition Selector
+          </Link>
+          <Link href="/perfumes" className="hover:text-primary transition-colors whitespace-nowrap">
+            Note Selector
+          </Link>
+          
+          {user && !user.isAnonymous ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" className="h-auto p-0 hover:bg-transparent hover:text-primary flex items-center gap-2 text-[11px] font-medium tracking-[0.4em] uppercase transition-colors">
+                  Account
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="center" className="w-48 rounded-none border-primary/20 bg-background/95 backdrop-blur-xl">
+                <Link href="/profile">
+                  <DropdownMenuItem className="cursor-pointer focus:bg-primary/10">
+                    <User className="mr-2 h-4 w-4" />
+                    <span>Profile</span>
+                  </DropdownMenuItem>
+                </Link>
+                <DropdownMenuItem className="cursor-pointer focus:bg-destructive/10 text-destructive" onClick={handleLogout}>
+                  <LogOut className="mr-2 h-4 w-4" />
+                  <span>Sign Out</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <Link href="/login" className="hover:text-primary transition-colors">
+              Login
+            </Link>
+          )}
+
+          {isAdmin && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" className="h-auto p-0 hover:bg-transparent hover:text-primary flex items-center gap-2 text-[11px] font-medium tracking-[0.4em] uppercase transition-colors">
+                  Management
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="center" className="w-56 rounded-none border-primary/20 bg-background/95 backdrop-blur-xl">
+                <DropdownMenuLabel className="font-headline text-lg">Studio Tools</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <Link href="/admin/library">
+                  <DropdownMenuItem className="cursor-pointer focus:bg-primary/10">
+                    <ImageIcon className="mr-2 h-4 w-4" />
+                    <span>Image Library</span>
+                  </DropdownMenuItem>
+                </Link>
+                <Link href="/admin/carousel">
+                  <DropdownMenuItem className="cursor-pointer focus:bg-primary/10">
+                    <Settings className="mr-2 h-4 w-4" />
+                    <span>Carousel Editor</span>
+                  </DropdownMenuItem>
+                </Link>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
+        </nav>
+
+        {/* Right Section: Actions */}
+        <div className="flex-1 flex justify-end items-center gap-4">
           <Button variant="ghost" size="icon" className="text-secondary/80 hover:text-primary hover:bg-transparent transition-colors">
             <ShoppingBag className="w-5 h-5" />
           </Button>
@@ -139,8 +142,9 @@ export function Header() {
         </div>
       </div>
       
+      {/* Mobile Menu */}
       {isMenuOpen && (
-        <div className="md:hidden absolute top-20 left-0 w-full bg-background/95 backdrop-blur-2xl border-b border-primary/20 p-8 flex flex-col gap-6 text-center uppercase tracking-[0.3em] text-[10px] font-bold text-secondary animate-in slide-in-from-top-4 duration-300">
+        <div className="md:hidden absolute top-20 left-0 w-full bg-background/95 backdrop-blur-2xl border-b border-primary/20 p-8 flex flex-col gap-6 text-center uppercase tracking-[0.3em] text-[10px] font-medium text-secondary animate-in slide-in-from-top-4 duration-300">
           <Link href="/" onClick={() => setIsMenuOpen(false)}>Home</Link>
           <Link href="/profile" onClick={() => setIsMenuOpen(false)}>Intuition Selector</Link>
           <Link href="/perfumes" onClick={() => setIsMenuOpen(false)}>Note Selector</Link>
