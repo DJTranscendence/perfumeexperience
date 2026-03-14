@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
@@ -101,7 +100,7 @@ export default function ProfileBuilder() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-transparent">
       <Header />
       <main className="container mx-auto px-4 py-16 max-w-5xl">
         <div className="text-center mb-16">

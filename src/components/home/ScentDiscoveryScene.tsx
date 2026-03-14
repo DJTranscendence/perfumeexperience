@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef } from "react";
@@ -85,7 +84,7 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
     if (!container.current || !activeNotes.length) return;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xf9f5ed);
+    scene.background = null; // Transparent scene to show global background
     scene.fog = new THREE.Fog(0xf9f5ed, 2000, 8000);
 
     const camera = new THREE.PerspectiveCamera(

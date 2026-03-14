@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from "react";
@@ -14,7 +13,6 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { useRouter } from "next/navigation";
-import { cn } from "@/lib/utils";
 
 const BOTTLE_IMAGE_URL = "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Perfume%20bottle%20%2B%20quantity.png?alt=media&token=a78e8217-29c3-4fcc-8003-a33b2e647d14";
 
@@ -23,7 +21,7 @@ export function ScentExperienceHero() {
   const router = useRouter();
 
   return (
-    <section className="relative w-full h-screen flex flex-col items-center bg-[#F9F5ED] pt-32 pb-16 overflow-hidden">
+    <section className="relative w-full h-screen flex flex-col items-center bg-transparent pt-32 pb-16 overflow-hidden">
       
       {/* 1. Branding Header - Scrolls in */}
       <div className="container mx-auto px-4 z-40 text-center mb-8 animate-in fade-in slide-in-from-top-8 duration-1000">

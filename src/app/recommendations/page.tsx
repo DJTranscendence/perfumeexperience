@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -78,7 +77,7 @@ export default function Recommendations() {
 
   if (isLoading || isAuthLoading) {
     return (
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen bg-transparent">
         <Header />
         <main className="container mx-auto px-4 py-32 flex flex-col items-center justify-center">
           <Loader2 className="w-12 h-12 text-primary animate-spin mb-8" />
@@ -91,7 +90,7 @@ export default function Recommendations() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen bg-transparent">
         <Header />
         <main className="container mx-auto px-4 py-32 text-center">
           <h1 className="text-3xl font-headline mb-6">{error}</h1>
@@ -106,7 +105,7 @@ export default function Recommendations() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-transparent">
       <Header />
       <main className="container mx-auto px-4 py-16">
         <div className="text-center mb-20">

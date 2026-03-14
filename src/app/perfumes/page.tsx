@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Header } from "@/components/layout/Header";
@@ -116,7 +115,7 @@ export default function PerfumeDiscovery() {
   );
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-transparent">
       <Header />
       <main className="container mx-auto px-4 py-16">
         <div className="flex flex-col md:flex-row justify-between items-baseline mb-16 gap-4">
