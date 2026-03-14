@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Search, User, ShoppingBag, Menu, LogOut, Home, SearchCheck, Sparkles, Settings, ImageIcon, LogIn } from "lucide-react";
+import { User, ShoppingBag, Menu, LogOut, Settings, ImageIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { useUser, useAuth, useFirestore, useDoc, useMemoFirebase } from "@/firebase";
@@ -66,13 +66,11 @@ export function Header() {
           </Link>
           
           <nav className="hidden lg:flex items-center gap-8 text-[10px] font-bold tracking-[0.3em] uppercase text-secondary/70">
-            <Link href="/perfumes" className="hover:text-primary transition-colors hover:bg-transparent flex items-center gap-2">
-              <SearchCheck className="w-3 h-3" />
-              Find Your Fragrance
+            <Link href="/profile" className="hover:text-primary transition-colors flex items-center gap-2">
+              Intuition Selector
             </Link>
-            <Link href="/signature" className="hover:text-primary transition-colors hover:bg-transparent flex items-center gap-2">
-              <Sparkles className="w-3 h-3" />
-              Create Your Signature Fragrance
+            <Link href="/perfumes" className="hover:text-primary transition-colors flex items-center gap-2">
+              Note Selector
             </Link>
             
             {isAdmin && (
@@ -104,37 +102,35 @@ export function Header() {
           </nav>
         </div>
 
-        <div className="flex items-center gap-2 sm:gap-4">
-          <Link href="/">
-            <Button variant="ghost" size="sm" className="flex items-center gap-2 uppercase tracking-[0.2em] text-[10px] font-bold text-secondary/60 hover:text-primary hover:bg-transparent transition-colors">
-              <Home className="w-4 h-4" />
-              <span className="hidden sm:inline">Home</span>
-            </Button>
-          </Link>
-          
-          <Button variant="ghost" size="icon" className="hidden sm:inline-flex text-secondary/60 hover:text-primary hover:bg-transparent transition-colors">
-            <Search className="w-5 h-5" />
-          </Button>
-          
-          {user && !user.isAnonymous ? (
-            <Link href="/profile">
-              <Button variant="ghost" size="icon" className="text-primary hover:bg-transparent transition-colors">
-                <User className="w-5 h-5" />
-              </Button>
-            </Link>
-          ) : (
-            <Link href="/login">
-              <Button variant="ghost" size="icon" className="text-secondary/60 hover:text-primary hover:bg-transparent transition-colors">
-                <User className="w-5 h-5" />
-              </Button>
-            </Link>
-          )}
-          
-          {user && !user.isAnonymous && (
-             <Button variant="ghost" size="icon" onClick={handleLogout} className="hidden sm:inline-flex text-secondary/60 hover:text-destructive hover:bg-transparent transition-colors">
-               <LogOut className="w-5 h-5" />
-             </Button>
-          )}
+        <div className="flex items-center gap-6">
+          <div className="hidden lg:flex items-center gap-8 text-[10px] font-bold tracking-[0.3em] uppercase text-secondary/70">
+            {user && !user.isAnonymous ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" className="h-auto p-0 hover:bg-transparent hover:text-primary flex items-center gap-2 text-[10px] font-bold tracking-[0.3em] uppercase transition-colors">
+                    <User className="w-4 h-4" />
+                    Account
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-48 rounded-none border-primary/20 bg-background/95 backdrop-blur-xl">
+                  <Link href="/profile">
+                    <DropdownMenuItem className="cursor-pointer focus:bg-primary/10">
+                      <User className="mr-2 h-4 w-4" />
+                      <span>Profile</span>
+                    </DropdownMenuItem>
+                  </Link>
+                  <DropdownMenuItem className="cursor-pointer focus:bg-destructive/10 text-destructive" onClick={handleLogout}>
+                    <LogOut className="mr-2 h-4 w-4" />
+                    <span>Sign Out</span>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <Link href="/login" className="hover:text-primary transition-colors">
+                Login
+              </Link>
+            )}
+          </div>
           
           <Button variant="ghost" size="icon" className="text-secondary/60 hover:text-primary hover:bg-transparent transition-colors">
             <ShoppingBag className="w-5 h-5" />
@@ -149,8 +145,8 @@ export function Header() {
       {isMenuOpen && (
         <div className="lg:hidden absolute top-20 left-0 w-full bg-background/95 backdrop-blur-2xl border-b border-primary/20 p-8 flex flex-col gap-6 text-center uppercase tracking-[0.3em] text-[10px] font-bold text-secondary animate-in slide-in-from-top-4 duration-300">
           <Link href="/" onClick={() => setIsMenuOpen(false)}>Home</Link>
-          <Link href="/perfumes" onClick={() => setIsMenuOpen(false)}>Find Your Fragrance</Link>
-          <Link href="/signature" onClick={() => setIsMenuOpen(false)}>Create Your Signature Fragrance</Link>
+          <Link href="/profile" onClick={() => setIsMenuOpen(false)}>Intuition Selector</Link>
+          <Link href="/perfumes" onClick={() => setIsMenuOpen(false)}>Note Selector</Link>
           {isAdmin && (
             <>
               <Link href="/admin/library" onClick={() => setIsMenuOpen(false)}>Image Library</Link>
