@@ -26,13 +26,13 @@ function DiscoveryContent() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedFamilies, setSelectedFamilies] = useState<string[]>([]);
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
-  const [showFilters, setShowFilters] = useState(false);
+  const [showFilters, setShowFilters] = useState(false); // Collapsed on page load
 
   useEffect(() => {
     const urlSearch = searchParams.get('search');
     if (urlSearch) {
       setSearchTerm(urlSearch);
-      setShowFilters(true);
+      setShowFilters(false); // Keep collapsed unless user explicitly interacts
     }
   }, [searchParams]);
 
