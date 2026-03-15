@@ -139,7 +139,7 @@ function DiscoveryContent() {
                   />
                   <span className={cn(
                     "uppercase tracking-[0.2em] text-[9px] font-bold transition-colors",
-                    selectedCategories.includes(cat) ? "text-secondary" : "text-secondary/60"
+                    selectedCategories.includes(cat) ? "text-secondary" : "text-secondary"
                   )}>{cat}</span>
                 </label>
               ))}
