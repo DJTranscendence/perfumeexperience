@@ -186,7 +186,6 @@ function DiscoveryContent() {
       <div className="mb-12 bg-white/30 backdrop-blur-2xl border border-white/40 shadow-2xl rounded-[3rem] p-12 md:p-16 animate-in fade-in slide-in-from-top-4 duration-1000">
         <div className="flex flex-col md:flex-row justify-between items-baseline gap-10">
           <div className="flex flex-col items-start text-left">
-            <span className="text-[11px] uppercase tracking-[0.5em] text-primary font-bold mb-6 block drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)]">The Maroma Archive</span>
             <h1 className="text-6xl md:text-8xl font-headline tracking-tight leading-[0.85] text-secondary">Discovery <br /> Laboratory</h1>
           </div>
           
