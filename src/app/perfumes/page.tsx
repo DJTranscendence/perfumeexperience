@@ -211,16 +211,16 @@ function DiscoveryContent() {
                 "font-headline tracking-tight text-secondary transition-all duration-500",
                 selectedFamilies.length > 0 
                   ? "text-4xl md:text-6xl lowercase" 
-                  : "text-6xl md:text-8xl leading-[0.85]"
+                  : "text-3xl md:text-5xl opacity-80"
               )}>
-                {selectedFamilies.length > 0 ? selectedFamilies.join(" & ") : "Discovery Laboratory"}
+                {selectedFamilies.length > 0 ? selectedFamilies.join(" & ") : "The Essence Collection"}
               </h1>
             </div>
           </div>
           
           <div className="flex flex-col md:items-end gap-8">
             <div className="text-left md:text-right">
-              <p className="text-3xl md:text-4xl font-headline italic text-primary drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]">
+              <p className="text-3xl md:text-4xl font-headline italic text-primary drop-shadow-[0_1px_4px_rgba(0,0,0,0.35)]">
                 {isLoading ? "Consulting Archives..." : `${filteredPerfumes.length} Unique Fragrances Found`}
               </p>
             </div>
