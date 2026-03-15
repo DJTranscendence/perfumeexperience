@@ -32,7 +32,6 @@ function DiscoveryContent() {
   const [selectedIngredients, setSelectedIngredients] = useState<string[]>([]);
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
 
-  // Initialize search from URL parameters
   useEffect(() => {
     const urlSearch = searchParams.get('search');
     if (urlSearch) {
@@ -43,43 +42,39 @@ function DiscoveryContent() {
   const filteredPerfumes = useMemo(() => {
     if (!perfumes) return [];
 
-    // 1. Deduplicate by Name to prevent visual repetition if data is messy
-    const uniquePerfumes = Array.from(new Map(perfumes.map(p => [p.name, p])).values());
+    // STRICT DEDUPLICATION: Ensure no repeating products by Name
+    const uniqueMap = new Map();
+    perfumes.forEach(p => {
+      if (!uniqueMap.has(p.name)) {
+        uniqueMap.set(p.name, p);
+      }
+    });
+    const uniquePerfumes = Array.from(uniqueMap.values());
 
     return uniquePerfumes.filter(perfume => {
-      // 2. Prepare keywords from search term (split by spaces and special characters)
       const searchKeywords = searchTerm.toLowerCase().split(/[\s&%]+/).filter(k => k.length > 0);
       
-      const name = perfume.name || "";
-      const desc = perfume.description || "";
-      const category = perfume.category || "";
-      const families = perfume.noteFamilies || [];
-      const ing = perfume.ingredients || [];
+      const name = (perfume.name || "").toLowerCase();
+      const desc = (perfume.description || "").toLowerCase();
+      const category = (perfume.category || "").toLowerCase();
+      const families = (perfume.noteFamilies || []).map(f => f.toLowerCase());
+      const ing = (perfume.ingredients || []).map(i => i.toLowerCase());
       
-      // Combined text blob for searching
-      const allText = [
-        name, 
-        desc, 
-        category,
-        ...families,
-        ...ing
-      ].join(" ").toLowerCase();
+      const allText = [name, desc, category, ...families, ...ing].join(" ");
 
-      // 3. Logic: Product must match ALL keywords in the search string
       const matchesSearch = searchKeywords.length === 0 || 
                             searchKeywords.every(keyword => allText.includes(keyword));
       
-      // 4. Logic: Filter by sidebars (Category, Family, Mood, Ingredient)
       const matchesFamily = selectedFamilies.length === 0 || 
-                            selectedFamilies.some(f => families.includes(f));
+                            selectedFamilies.some(f => families.includes(f.toLowerCase()));
       
       const matchesIngredient = selectedIngredients.length === 0 || 
                                 selectedIngredients.some(i => 
-                                  ing.some((note: string) => note.toLowerCase().includes(i.toLowerCase()))
+                                  ing.some(note => note.includes(i.toLowerCase()))
                                 );
       
       const matchesCategory = selectedCategories.length === 0 || 
-                              selectedCategories.includes(category);
+                              selectedCategories.includes(perfume.category);
 
       return matchesSearch && matchesFamily && matchesIngredient && matchesCategory;
     });
@@ -226,7 +221,7 @@ function DiscoveryContent() {
               <Loader2 className="w-12 h-12 animate-spin text-primary opacity-50" />
             </div>
           ) : filteredPerfumes.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-16">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-24">
               {filteredPerfumes.map(perfume => (
                 <PerfumeCard key={perfume.id} perfume={perfume} />
               ))}
