@@ -7,7 +7,7 @@ import { PerfumeCard } from "@/components/perfumes/PerfumeCard";
 import { useState, useMemo, useEffect, Suspense } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Search, Filter, X, Loader2, Check } from "lucide-react";
+import { Search, X, Loader2, Check, ChevronDown, Filter } from "lucide-react";
 import { useCollection, useFirestore, useMemoFirebase } from "@/firebase";
 import { collection } from "firebase/firestore";
 import { useSearchParams } from "next/navigation";
@@ -26,13 +26,12 @@ function DiscoveryContent() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedFamilies, setSelectedFamilies] = useState<string[]>([]);
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
-  const [showFilters, setShowFilters] = useState(false); // Collapsed on page load
+  const [showFilters, setShowFilters] = useState(false);
 
   useEffect(() => {
     const urlSearch = searchParams.get('search');
     if (urlSearch) {
       setSearchTerm(urlSearch);
-      setShowFilters(false); // Keep collapsed unless user explicitly interacts
     }
   }, [searchParams]);
 
@@ -95,7 +94,7 @@ function DiscoveryContent() {
   }, [activeNoteName, tiles]);
 
   const FilterPanel = () => (
-    <div className="relative bg-white/95 backdrop-blur-2xl border border-primary/10 shadow-2xl p-6 md:p-8 rounded-[2.5rem] mb-12 animate-in fade-in slide-in-from-top-4 duration-500 max-w-4xl mx-auto">
+    <div className="relative bg-white/95 backdrop-blur-2xl border border-primary/10 shadow-2xl p-6 md:p-8 rounded-[2.5rem] mb-12 animate-in fade-in slide-in-from-top-4 duration-500 max-w-4xl mx-auto z-50">
       <Button 
         variant="ghost" 
         size="icon" 
@@ -170,12 +169,26 @@ function DiscoveryContent() {
     </div>
   );
 
+  const FilterBar = () => (
+    <div 
+      className="flex items-center justify-between px-6 py-3 bg-white/40 backdrop-blur-md border border-primary/10 rounded-full cursor-pointer hover:bg-white/50 transition-all w-full max-w-xs mx-auto mb-12"
+      onClick={() => setShowFilters(!showFilters)}
+    >
+      <div className="flex items-center gap-3">
+        <Filter className="w-4 h-4 text-primary" />
+        <span className="text-[10px] uppercase tracking-[0.4em] font-bold text-secondary">Filters</span>
+      </div>
+      <ChevronDown className={cn("w-4 h-4 text-primary transition-transform duration-300", showFilters && "rotate-180")} />
+    </div>
+  );
+
   return (
     <main className="container mx-auto px-4 py-32">
-      <div className="mb-20 animate-in fade-in slide-in-from-top-4 duration-1000">
-        <div className="flex flex-col items-center justify-center text-center gap-10 max-w-4xl mx-auto">
+      {/* Centered Dynamic Header */}
+      <div className="mb-12 animate-in fade-in slide-in-from-top-4 duration-1000">
+        <div className="flex flex-col items-center text-center gap-8 max-w-4xl mx-auto">
           {activeTile && (
-            <div className="relative w-40 h-40 md:w-56 md:h-56 rounded-3xl overflow-hidden shadow-2xl transition-all duration-700">
+            <div className="relative w-40 h-40 md:w-52 md:h-52 rounded-2xl overflow-hidden shadow-2xl">
               <Image 
                 src={activeTile.url} 
                 alt={activeTile.label} 
@@ -186,37 +199,25 @@ function DiscoveryContent() {
             </div>
           )}
           
-          <div className="space-y-4">
-            <h1 className={cn(
-              "font-headline tracking-tight text-secondary transition-all duration-700 lowercase",
-              activeNoteName !== "the essence collection" ? "text-5xl md:text-8xl" : "text-3xl md:text-6xl"
-            )}>
-              {activeNoteName}
-            </h1>
-            
-            <div className="flex justify-center">
-              <Button 
-                onClick={() => setShowFilters(!showFilters)}
-                variant="ghost" 
-                size="icon"
-                className={cn(
-                  "text-primary hover:text-primary/70 rounded-full h-8 w-8 transition-all",
-                  showFilters && "bg-primary/10"
-                )}
-              >
-                {showFilters ? <X className="w-4 h-4" /> : <Filter className="w-4 h-4" />}
-              </Button>
-            </div>
-          </div>
+          <h1 className={cn(
+            "font-headline tracking-tight text-secondary lowercase",
+            activeNoteName !== "the essence collection" ? "text-5xl md:text-7xl" : "text-3xl md:text-5xl"
+          )}>
+            {activeNoteName}
+          </h1>
         </div>
       </div>
 
+      {/* Slim Collapsible Filter Bar */}
+      <FilterBar />
+
+      {/* Expanded Filter Panel */}
       {showFilters && <FilterPanel />}
       
       <div className="flex flex-col gap-16">
         <div className="flex-1">
           {isLoading ? (
-            <div className="flex flex-col items-center justify-center py-56 gap-8">
+            <div className="flex flex-col items-center justify-center py-56">
               <Loader2 className="w-16 h-16 animate-spin text-primary opacity-30" />
             </div>
           ) : filteredPerfumes.length > 0 ? (
@@ -227,7 +228,7 @@ function DiscoveryContent() {
             </div>
           ) : (
             <div className="py-56 text-center border border-dashed border-primary/20 bg-white/20 backdrop-blur-sm rounded-[4rem]">
-              <p className="text-4xl italic text-muted-foreground mb-12 font-headline">No unique essences match your parameters.</p>
+              <p className="text-3xl italic text-muted-foreground mb-12 font-headline">No unique essences match your parameters.</p>
               <Button 
                 variant="outline" 
                 className="text-primary border-primary rounded-full uppercase tracking-[0.3em] text-[11px] px-14 h-16 hover:bg-primary hover:text-white"
