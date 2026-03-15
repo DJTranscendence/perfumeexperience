@@ -2,7 +2,7 @@
 "use client";
 
 import { Header } from "@/components/layout/Header";
-import { perfumes, noteCategories, moods, ingredientsList } from "@/data/perfumes";
+import { perfumes, noteCategories, moods, ingredientsList, categoryList } from "@/data/perfumes";
 import { PerfumeCard } from "@/components/perfumes/PerfumeCard";
 import { useState, useMemo } from "react";
 import { Button } from "@/components/ui/button";
@@ -23,11 +23,12 @@ export default function PerfumeDiscovery() {
   const [selectedFamilies, setSelectedFamilies] = useState<string[]>([]);
   const [selectedMoods, setSelectedMoods] = useState<string[]>([]);
   const [selectedIngredients, setSelectedIngredients] = useState<string[]>([]);
+  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
 
   const filteredPerfumes = useMemo(() => {
     return perfumes.filter(perfume => {
       const searchStr = searchTerm.toLowerCase();
-      const allNotes = [...perfume.topNotes, ...perfume.heartNotes, ...perfume.baseNotes].map(n => n.toLowerCase());
+      const allNotes = [...perfume.topNotes, ...perfume.heartNotes, ...perfume.baseNotes, ...perfume.ingredients].map(n => n.toLowerCase());
       
       const matchesSearch = !searchTerm || 
                             perfume.name.toLowerCase().includes(searchStr) || 
@@ -44,10 +45,13 @@ export default function PerfumeDiscovery() {
                                 selectedIngredients.some(ing => 
                                   allNotes.some(note => note.includes(ing.toLowerCase()))
                                 );
+      
+      const matchesCategory = selectedCategories.length === 0 || 
+                              selectedCategories.includes(perfume.category);
 
-      return matchesSearch && matchesFamily && matchesMood && matchesIngredient;
+      return matchesSearch && matchesFamily && matchesMood && matchesIngredient && matchesCategory;
     });
-  }, [searchTerm, selectedFamilies, selectedMoods, selectedIngredients]);
+  }, [searchTerm, selectedFamilies, selectedMoods, selectedIngredients, selectedCategories]);
 
   const toggleFilter = (list: string[], setList: (val: string[]) => void, item: string) => {
     if (list.includes(item)) {
@@ -72,7 +76,26 @@ export default function PerfumeDiscovery() {
         </div>
       </div>
 
-      <Accordion type="multiple" defaultValue={["families", "moods", "ingredients"]}>
+      <Accordion type="multiple" defaultValue={["categories", "families", "moods", "ingredients"]}>
+        <AccordionItem value="categories" className="border-primary/20">
+          <AccordionTrigger className="text-xs uppercase tracking-[0.2em] font-bold hover:no-underline">Collection</AccordionTrigger>
+          <AccordionContent>
+            <div className="space-y-3 pt-2">
+              {categoryList.map(cat => (
+                <div key={cat} className="flex items-center space-x-2">
+                  <Checkbox 
+                    id={`cat-${cat}`} 
+                    checked={selectedCategories.includes(cat)}
+                    onCheckedChange={() => toggleFilter(selectedCategories, setSelectedCategories, cat)}
+                    className="border-primary data-[state=checked]:bg-primary"
+                  />
+                  <label htmlFor={`cat-${cat}`} className="text-sm cursor-pointer hover:text-primary transition-colors">{cat}</label>
+                </div>
+              ))}
+            </div>
+          </AccordionContent>
+        </AccordionItem>
+
         <AccordionItem value="families" className="border-primary/20">
           <AccordionTrigger className="text-xs uppercase tracking-[0.2em] font-bold hover:no-underline">Note Families</AccordionTrigger>
           <AccordionContent>
@@ -133,7 +156,7 @@ export default function PerfumeDiscovery() {
         </AccordionItem>
       </Accordion>
 
-      {(selectedFamilies.length > 0 || selectedMoods.length > 0 || selectedIngredients.length > 0 || searchTerm) && (
+      {(selectedFamilies.length > 0 || selectedMoods.length > 0 || selectedIngredients.length > 0 || selectedCategories.length > 0 || searchTerm) && (
         <Button 
           variant="ghost" 
           className="text-xs uppercase tracking-widest text-secondary p-0 h-auto hover:bg-transparent hover:text-primary"
@@ -141,6 +164,7 @@ export default function PerfumeDiscovery() {
             setSelectedFamilies([]);
             setSelectedMoods([]);
             setSelectedIngredients([]);
+            setSelectedCategories([]);
             setSearchTerm("");
           }}
         >
@@ -162,7 +186,7 @@ export default function PerfumeDiscovery() {
           </div>
           <div className="flex items-center gap-4">
             <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">
-              {filteredPerfumes.length} {filteredPerfumes.length === 1 ? 'Fragrance' : 'Fragrances'} found
+              {filteredPerfumes.length} {filteredPerfumes.length === 1 ? 'Product' : 'Products'} found
             </p>
             <Sheet>
               <SheetTrigger asChild>
@@ -195,7 +219,7 @@ export default function PerfumeDiscovery() {
               </div>
             ) : (
               <div className="py-32 text-center border border-dashed border-primary/20 bg-white/30 backdrop-blur-sm animate-in zoom-in-95 duration-500">
-                <p className="text-2xl italic text-muted-foreground mb-8 font-headline">No fragrances match your current sensory selection.</p>
+                <p className="text-2xl italic text-muted-foreground mb-8 font-headline">No products match your current sensory selection.</p>
                 <Button 
                   variant="outline" 
                   className="text-primary border-primary rounded-none uppercase tracking-widest text-[10px] px-10 h-14 hover:bg-primary hover:text-white"
@@ -203,6 +227,7 @@ export default function PerfumeDiscovery() {
                     setSelectedFamilies([]);
                     setSelectedMoods([]);
                     setSelectedIngredients([]);
+                    setSelectedCategories([]);
                     setSearchTerm("");
                   }}
                 >
