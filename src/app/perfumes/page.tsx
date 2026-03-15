@@ -14,7 +14,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Input } from "@/components/ui/input";
-import { Search, Filter, X, Loader2, Check } from "lucide-react";
+import { Search, Filter, X, Loader2, Check, ChevronUp, ChevronDown } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useCollection, useFirestore, useMemoFirebase } from "@/firebase";
@@ -32,11 +32,13 @@ function DiscoveryContent() {
   const [selectedFamilies, setSelectedFamilies] = useState<string[]>([]);
   const [selectedIngredients, setSelectedIngredients] = useState<string[]>([]);
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
+  const [showFilters, setShowFilters] = useState(false);
 
   useEffect(() => {
     const urlSearch = searchParams.get('search');
     if (urlSearch) {
       setSearchTerm(urlSearch);
+      setShowFilters(true);
     }
   }, [searchParams]);
 
@@ -216,6 +218,18 @@ function DiscoveryContent() {
               {isLoading ? "..." : `${filteredPerfumes.length} unique essences`}
             </p>
           </div>
+          
+          {/* DESKTOP TOGGLE BUTTON */}
+          <Button 
+            onClick={() => setShowFilters(!showFilters)}
+            variant="outline" 
+            className="hidden md:flex border-primary/20 text-primary rounded-full h-14 px-8 uppercase tracking-[0.3em] text-[10px] bg-white/50 backdrop-blur-md shadow-lg transition-all hover:bg-primary hover:text-white group"
+          >
+            {showFilters ? <ChevronUp className="w-4 h-4 mr-2" /> : <Filter className="w-4 h-4 mr-2 group-hover:scale-110 transition-transform" />}
+            {showFilters ? "Close Filters" : "Refine Selection"}
+          </Button>
+
+          {/* MOBILE TOGGLE SHEET */}
           <Sheet>
             <SheetTrigger asChild>
               <Button variant="outline" className="md:hidden border-primary/20 text-primary rounded-full h-14 px-8 uppercase tracking-[0.3em] text-[10px] bg-white/50 backdrop-blur-md shadow-lg">
@@ -235,10 +249,12 @@ function DiscoveryContent() {
         </div>
       </div>
 
-      {/* Horizontal Filter Area */}
-      <div className="hidden md:block mb-16 animate-in fade-in slide-in-from-top-4 duration-1000 delay-200">
-        <FilterPanel horizontal />
-      </div>
+      {/* COLLAPSIBLE HORIZONTAL FILTER PANEL */}
+      {showFilters && (
+        <div className="hidden md:block mb-16 animate-in fade-in slide-in-from-top-4 duration-500 ease-out fill-mode-both">
+          <FilterPanel horizontal />
+        </div>
+      )}
       
       <div className="flex flex-col gap-12">
         <div className="flex-1">
