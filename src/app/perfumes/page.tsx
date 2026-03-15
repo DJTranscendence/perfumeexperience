@@ -42,6 +42,7 @@ function DiscoveryContent() {
   const filteredPerfumes = useMemo(() => {
     if (!rawPerfumes) return [];
 
+    // STRICT DEDUPLICATION BY NAME
     const uniqueMap = new Map();
     rawPerfumes.forEach(p => {
       const normalizedName = (p.name || "").toLowerCase().trim();
@@ -229,7 +230,7 @@ function DiscoveryContent() {
               <p className="text-[10px] uppercase tracking-[0.4em] text-primary font-bold">Opening the Archives...</p>
             </div>
           ) : filteredPerfumes.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-24">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-16">
               {filteredPerfumes.map(perfume => (
                 <PerfumeCard key={perfume.id} perfume={perfume} />
               ))}
