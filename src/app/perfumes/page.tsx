@@ -97,11 +97,22 @@ function DiscoveryContent() {
 
   const FilterPanel = ({ horizontal = false }: { horizontal?: boolean }) => (
     <div className={cn(
-      "bg-white/30 backdrop-blur-2xl border border-white/40 shadow-2xl shadow-primary/5",
+      "relative bg-white/30 backdrop-blur-2xl border border-white/40 shadow-2xl shadow-primary/5",
       horizontal 
-        ? "w-full py-4 px-8 rounded-2xl flex flex-col md:flex-row items-center gap-8" 
+        ? "w-full py-4 px-8 rounded-2xl flex flex-col md:flex-row items-center gap-8 pr-20" 
         : "p-8 rounded-[2.5rem] space-y-10"
     )}>
+      {horizontal && (
+        <Button 
+          variant="ghost" 
+          size="icon" 
+          className="absolute right-4 top-1/2 -translate-y-1/2 h-10 w-10 text-primary/60 hover:text-primary hover:bg-white/40 rounded-full transition-all"
+          onClick={() => setShowFilters(false)}
+        >
+          <X className="w-5 h-5" />
+        </Button>
+      )}
+
       <div className={cn("relative group", horizontal ? "w-full md:w-72" : "space-y-4 w-full")}>
         {!horizontal && <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-[0_1.5px_2px_rgba(0,0,0,0.5)]">Olfactory Search</h4>}
         <div className="relative">
@@ -196,11 +207,10 @@ function DiscoveryContent() {
 
   return (
     <main className="container mx-auto px-4 py-32">
-      {/* Framed Discovery Header - Note Name & Banner */}
+      {/* Framed Discovery Header */}
       <div className="mb-12 bg-white/30 backdrop-blur-2xl border border-white/40 shadow-2xl rounded-[3rem] p-12 md:p-16 animate-in fade-in slide-in-from-top-4 duration-1000">
         <div className="flex flex-col md:flex-row justify-between items-center gap-10">
           <div className="flex items-center gap-10 text-left w-full justify-start">
-            {/* Banner/Carousel Graphic for Selected Note */}
             {activeTile && (
               <div className="relative w-32 h-32 md:w-56 md:h-56 rounded-3xl overflow-hidden border border-primary/10 shadow-2xl shrink-0 animate-in zoom-in-95 duration-700">
                 <Image 
@@ -226,17 +236,13 @@ function DiscoveryContent() {
           </div>
           
           <div className="flex flex-col md:items-end gap-6 shrink-0 text-left md:text-right w-full md:w-auto">
-            <p className="text-3xl md:text-4xl font-headline italic text-primary drop-shadow-[0_2.5px_4px_rgba(0,0,0,0.5)] whitespace-nowrap">
-              {isLoading ? "Consulting..." : `${filteredPerfumes.length} Unique Fragrances Found`}
-            </p>
-            
             <Button 
               onClick={() => setShowFilters(!showFilters)}
               variant="outline" 
-              className="border-primary/20 text-primary rounded-full h-16 px-12 uppercase tracking-[0.3em] text-[11px] bg-white/50 backdrop-blur-md shadow-xl transition-all hover:bg-primary hover:text-white group font-bold"
+              size="icon"
+              className="border-primary/20 text-primary rounded-full h-14 w-14 bg-white/50 backdrop-blur-md shadow-xl transition-all hover:bg-primary hover:text-white group"
             >
-              {showFilters ? <ChevronUp className="w-5 h-5 mr-2" /> : <Filter className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />}
-              {showFilters ? "Close Filters" : "Refine Selection"}
+              <Filter className="w-6 h-6 group-hover:scale-110 transition-transform" />
             </Button>
           </div>
         </div>
@@ -252,9 +258,8 @@ function DiscoveryContent() {
       <div className="md:hidden flex justify-end mb-10">
         <Sheet>
           <SheetTrigger asChild>
-            <Button variant="outline" className="border-primary/20 text-primary rounded-full h-14 px-10 uppercase tracking-[0.3em] text-[11px] bg-white/50 backdrop-blur-md shadow-xl">
-              <Filter className="w-5 h-5 mr-2" />
-              Laboratory Refinement
+            <Button variant="outline" size="icon" className="border-primary/20 text-primary rounded-full h-14 w-14 bg-white/50 backdrop-blur-md shadow-xl">
+              <Filter className="w-5 h-5" />
             </Button>
           </SheetTrigger>
           <SheetContent side="left" className="bg-background/95 backdrop-blur-2xl w-full sm:max-w-md border-r-primary/10 p-0 overflow-hidden">
@@ -273,7 +278,7 @@ function DiscoveryContent() {
           {isLoading ? (
             <div className="flex flex-col items-center justify-center py-56 gap-8">
               <Loader2 className="w-16 h-16 animate-spin text-primary opacity-30" />
-              <p className="text-[11px] uppercase tracking-[0.5em] text-primary font-bold drop-shadow-[0_1.5px_2px_rgba(0,0,0,0.5)]">Opening the Archives...</p>
+              <p className="text-[11px] uppercase tracking-[0.5em] text-primary font-bold drop-shadow-[0_1.5px_2px_rgba(0,0,0,0.5)]">Consulting the laboratory...</p>
             </div>
           ) : filteredPerfumes.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-28 justify-items-center">
