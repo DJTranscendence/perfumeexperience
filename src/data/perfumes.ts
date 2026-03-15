@@ -190,7 +190,7 @@ export const perfumes: Perfume[] = [
     name: "Aromatherapy - Bliss",
     description: "Uplift your 100% natural spirit with Orange and Ylang Ylang.",
     maromaUrl: "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-bliss-10ml/",
-    mainImageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-desert-bloomsm-perfume-oil-10ml-01.webp",
+    mainImageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-aromatherapy-roll-on-perfume-oil-01.webp",
     category: "Aromatherapy",
     warmth: 75, freshness: 70, sweetness: 85, earthiness: 20,
     ingredients: ["Orange", "Ylang Ylang", "Vanilla"],

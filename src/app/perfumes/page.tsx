@@ -81,11 +81,20 @@ function DiscoveryContent() {
     }
   };
 
+  // Improved active note detection from both filters and search term
+  const activeNoteName = useMemo(() => {
+    if (selectedFamilies.length > 0) return selectedFamilies[0];
+    if (searchTerm) {
+      const found = noteCategories.find(c => searchTerm.toLowerCase().includes(c.toLowerCase()));
+      if (found) return found;
+    }
+    return "The Essence Collection";
+  }, [selectedFamilies, searchTerm]);
+
   const activeTile = useMemo(() => {
-    if (selectedFamilies.length === 0 || !tiles) return null;
-    const primaryFamily = selectedFamilies[0];
-    return tiles.find(t => t.label.toLowerCase().includes(primaryFamily.toLowerCase()));
-  }, [selectedFamilies, tiles]);
+    if (!tiles) return null;
+    return tiles.find(t => t.label.toLowerCase().includes(activeNoteName.toLowerCase()));
+  }, [activeNoteName, tiles]);
 
   const FilterPanel = ({ horizontal = false }: { horizontal?: boolean }) => (
     <div className={cn(
@@ -191,15 +200,16 @@ function DiscoveryContent() {
       {/* Framed Discovery Header - ARCHITECTURAL FRAME */}
       <div className="mb-12 bg-white/30 backdrop-blur-2xl border border-white/40 shadow-2xl rounded-[3rem] p-12 md:p-16 animate-in fade-in slide-in-from-top-4 duration-1000">
         <div className="flex flex-col md:flex-row justify-between items-center gap-10">
-          <div className="flex items-center gap-8 text-left w-full justify-start">
+          <div className="flex items-center gap-10 text-left w-full justify-start">
             {/* Banner/Carousel Graphic for Selected Note */}
             {activeTile && (
-              <div className="relative w-32 h-32 md:w-48 md:h-48 rounded-3xl overflow-hidden border border-primary/10 shadow-2xl shrink-0 animate-in zoom-in-95 duration-700">
+              <div className="relative w-32 h-32 md:w-56 md:h-56 rounded-3xl overflow-hidden border border-primary/10 shadow-2xl shrink-0 animate-in zoom-in-95 duration-700">
                 <Image 
                   src={activeTile.url} 
                   alt={activeTile.label} 
                   fill 
                   className="object-cover"
+                  priority
                 />
               </div>
             )}
@@ -207,18 +217,18 @@ function DiscoveryContent() {
             <div className="flex flex-col items-start text-left">
               <h1 className={cn(
                 "font-headline tracking-tight text-secondary transition-all duration-500 leading-tight text-left",
-                selectedFamilies.length > 0 
-                  ? "text-4xl md:text-6xl lowercase" 
-                  : "text-5xl md:text-7xl opacity-90"
+                activeNoteName !== "The Essence Collection"
+                  ? "text-5xl md:text-8xl lowercase" 
+                  : "text-6xl md:text-9xl opacity-90"
               )}>
-                {selectedFamilies.length > 0 ? selectedFamilies.join(" & ") : "The Essence Collection"}
+                {activeNoteName}
               </h1>
             </div>
           </div>
           
           <div className="flex flex-col md:items-end gap-6 shrink-0 text-left md:text-right w-full md:w-auto">
-            <p className="text-3xl md:text-4xl font-headline italic text-primary drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)] whitespace-nowrap">
-              {isLoading ? "Consulting..." : "41 Unique Fragrances Found"}
+            <p className="text-3xl md:text-4xl font-headline italic text-primary drop-shadow-[0_2.5px_4px_rgba(0,0,0,0.5)] whitespace-nowrap">
+              {isLoading ? "Consulting..." : `${filteredPerfumes.length} Unique Fragrances Found`}
             </p>
             
             <Button 
