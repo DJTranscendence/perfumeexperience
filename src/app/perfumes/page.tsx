@@ -90,14 +90,15 @@ function DiscoveryContent() {
   };
 
   const FilterSidebar = () => (
-    <div className="space-y-10 bg-white/30 backdrop-blur-2xl border border-white/40 p-8 rounded-[2.5rem] shadow-2xl shadow-primary/5">
-      {/* Sleeker Search */}
+    <div className="space-y-10 bg-white/30 backdrop-blur-2xl border border-white/40 p-6 rounded-[2.5rem] shadow-2xl shadow-primary/5">
+      {/* Sleeker Search with Recessed Inner Shadow */}
       <div className="space-y-4">
         <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-[0_1px_1px_rgba(0,0,0,0.2)]">Olfactory Search</h4>
         <div className="relative group">
+          <div className="absolute inset-0 rounded-full shadow-[inset_0_2px_4px_rgba(0,0,0,0.1)] pointer-events-none z-10" />
           <Input 
             placeholder="Search essences..." 
-            className="pl-10 pr-10 rounded-full border-primary/10 focus-visible:ring-primary/20 bg-white/40 backdrop-blur-sm h-12 text-xs transition-all duration-300 group-hover:bg-white/60 shadow-[inset_0_2px_4px_rgba(0,0,0,0.05)]"
+            className="pl-10 pr-10 rounded-full border-primary/10 focus-visible:ring-primary/20 bg-white/40 backdrop-blur-sm h-12 text-xs transition-all duration-300 group-hover:bg-white/60"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
@@ -105,7 +106,7 @@ function DiscoveryContent() {
           {searchTerm && (
             <button 
               onClick={() => setSearchTerm("")}
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-primary/40 hover:text-primary transition-colors"
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-primary/40 hover:text-primary transition-colors z-20"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -144,7 +145,7 @@ function DiscoveryContent() {
           </div>
         </div>
 
-        {/* Note Architecture - Compact 3D Tags */}
+        {/* Note Architecture - 3D Recessed/Elevated Tags */}
         <div className="space-y-4">
           <div className="flex justify-between items-end">
             <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-[0_1px_1px_rgba(0,0,0,0.2)]">Architecture</h4>
@@ -250,8 +251,8 @@ function DiscoveryContent() {
         </div>
       </div>
 
-      <div className="flex flex-col md:flex-row gap-16">
-        <aside className="hidden md:block w-80 shrink-0 animate-in fade-in slide-in-from-left-4 duration-1000">
+      <div className="flex flex-col md:flex-row gap-12">
+        <aside className="hidden md:block w-64 shrink-0 animate-in fade-in slide-in-from-left-4 duration-1000">
           <div className="sticky top-32">
             <FilterSidebar />
           </div>
@@ -264,7 +265,7 @@ function DiscoveryContent() {
               <p className="text-[10px] uppercase tracking-[0.4em] text-primary font-bold">Opening the Archives...</p>
             </div>
           ) : filteredPerfumes.length > 0 ? (
-            <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-x-12 gap-y-24 justify-items-center">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-8 gap-y-24 justify-items-center">
               {filteredPerfumes.map(perfume => (
                 <PerfumeCard key={perfume.id} perfume={perfume} />
               ))}
