@@ -89,9 +89,12 @@ function DiscoveryContent() {
     }
   };
 
-  const FilterSidebar = () => (
-    <div className="space-y-10 bg-white/30 backdrop-blur-2xl border border-white/40 p-6 rounded-[2.5rem] shadow-2xl shadow-primary/5">
-      {/* Sleeker Search with Recessed Inner Shadow */}
+  const FilterPanel = ({ horizontal = false }: { horizontal?: boolean }) => (
+    <div className={cn(
+      "bg-white/30 backdrop-blur-2xl border border-white/40 p-8 rounded-[2.5rem] shadow-2xl shadow-primary/5",
+      horizontal ? "w-full space-y-8" : "space-y-10"
+    )}>
+      {/* 1. Search Bar */}
       <div className="space-y-4">
         <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-[0_1px_1px_rgba(0,0,0,0.2)]">Olfactory Search</h4>
         <div className="relative group">
@@ -114,11 +117,11 @@ function DiscoveryContent() {
         </div>
       </div>
 
-      <div className="space-y-8">
-        {/* Product Collection */}
-        <div className="space-y-4">
+      <div className={cn("flex flex-col gap-8", horizontal && "md:flex-row md:items-start md:gap-12")}>
+        {/* 2. Product Collection */}
+        <div className={cn("space-y-4", horizontal && "flex-1")}>
           <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-[0_1px_1px_rgba(0,0,0,0.2)]">Collection</h4>
-          <div className="flex flex-col gap-3">
+          <div className={cn("flex flex-col gap-3", horizontal && "md:grid md:grid-cols-2 lg:flex lg:flex-row lg:flex-wrap")}>
             {categoryList.map(cat => (
               <label 
                 key={cat} 
@@ -137,7 +140,7 @@ function DiscoveryContent() {
                   onChange={() => toggleFilter(selectedCategories, setSelectedCategories, cat)}
                 />
                 <span className={cn(
-                  "text-[11px] uppercase tracking-[0.15em] transition-colors",
+                  "text-[11px] uppercase tracking-[0.15em] transition-colors whitespace-nowrap",
                   selectedCategories.includes(cat) ? "text-secondary font-bold" : "text-secondary/60 group-hover:text-secondary"
                 )}>{cat}</span>
               </label>
@@ -145,8 +148,8 @@ function DiscoveryContent() {
           </div>
         </div>
 
-        {/* Note Architecture - 3D Recessed/Elevated Tags */}
-        <div className="space-y-4">
+        {/* 3. Note Architecture */}
+        <div className={cn("space-y-4", horizontal && "flex-[2]")}>
           <div className="flex justify-between items-end">
             <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-[0_1px_1px_rgba(0,0,0,0.2)]">Architecture</h4>
             {selectedFamilies.length > 0 && (
@@ -175,50 +178,31 @@ function DiscoveryContent() {
             ))}
           </div>
         </div>
-
-        {/* Botanical Extracts */}
-        <div className="space-y-4">
-          <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-[0_1px_1px_rgba(0,0,0,0.2)]">Botanicals</h4>
-          <ScrollArea className="h-[180px] -mr-4 pr-4">
-            <div className="grid grid-cols-1 gap-2.5">
-              {ingredientsList.map(ing => (
-                <button
-                  key={ing}
-                  onClick={() => toggleFilter(selectedIngredients, setSelectedIngredients, ing)}
-                  className={cn(
-                    "text-left text-[10px] tracking-widest uppercase py-1.5 transition-colors border-b border-transparent",
-                    selectedIngredients.includes(ing) ? "text-primary font-bold border-primary/20" : "text-secondary/50 hover:text-secondary"
-                  )}
-                >
-                  {ing}
-                </button>
-              ))}
-            </div>
-          </ScrollArea>
-        </div>
       </div>
 
       {(selectedFamilies.length > 0 || selectedIngredients.length > 0 || selectedCategories.length > 0 || searchTerm) && (
-        <Button 
-          variant="outline" 
-          className="w-full h-12 rounded-full border-primary/20 text-[10px] uppercase tracking-[0.3em] font-bold text-primary hover:bg-primary/5 shadow-[0_2px_10px_rgba(0,0,0,0.05)]"
-          onClick={() => {
-            setSelectedFamilies([]);
-            setSelectedIngredients([]);
-            setSelectedCategories([]);
-            setSearchTerm("");
-          }}
-        >
-          <X className="w-3.5 h-3.5 mr-2" />
-          Clear Archives
-        </Button>
+        <div className={cn("pt-4 flex justify-center", !horizontal && "pt-0")}>
+          <Button 
+            variant="outline" 
+            className="w-full max-w-xs h-12 rounded-full border-primary/20 text-[10px] uppercase tracking-[0.3em] font-bold text-primary hover:bg-primary/5 shadow-[0_2px_10px_rgba(0,0,0,0.05)]"
+            onClick={() => {
+              setSelectedFamilies([]);
+              setSelectedIngredients([]);
+              setSelectedCategories([]);
+              setSearchTerm("");
+            }}
+          >
+            <X className="w-3.5 h-3.5 mr-2" />
+            Clear Archives
+          </Button>
+        </div>
       )}
     </div>
   );
 
   return (
     <main className="container mx-auto px-4 py-32">
-      <div className="flex flex-col md:flex-row justify-between items-baseline mb-24 gap-6 animate-in fade-in slide-in-from-top-4 duration-1000">
+      <div className="flex flex-col md:flex-row justify-between items-baseline mb-16 gap-6 animate-in fade-in slide-in-from-top-4 duration-1000">
         <div>
           <span className="text-[11px] uppercase tracking-[0.5em] text-primary font-bold mb-4 block">The Maroma Archive</span>
           <h1 className="text-6xl md:text-8xl font-headline tracking-tighter leading-[0.9]">Discovery <br /> Laboratory</h1>
@@ -244,20 +228,19 @@ function DiscoveryContent() {
                 <SheetHeader className="mb-12">
                   <SheetTitle className="font-headline text-4xl">Laboratory Filters</SheetTitle>
                 </SheetHeader>
-                <FilterSidebar />
+                <FilterPanel />
               </div>
             </SheetContent>
           </Sheet>
         </div>
       </div>
 
-      <div className="flex flex-col md:flex-row gap-12">
-        <aside className="hidden md:block w-64 shrink-0 animate-in fade-in slide-in-from-left-4 duration-1000">
-          <div className="sticky top-32">
-            <FilterSidebar />
-          </div>
-        </aside>
-        
+      {/* Horizontal Filter Area */}
+      <div className="hidden md:block mb-16 animate-in fade-in slide-in-from-top-4 duration-1000 delay-200">
+        <FilterPanel horizontal />
+      </div>
+      
+      <div className="flex flex-col gap-12">
         <div className="flex-1">
           {isLoading ? (
             <div className="flex flex-col items-center justify-center py-48 gap-6">
@@ -265,7 +248,7 @@ function DiscoveryContent() {
               <p className="text-[10px] uppercase tracking-[0.4em] text-primary font-bold">Opening the Archives...</p>
             </div>
           ) : filteredPerfumes.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-8 gap-y-24 justify-items-center">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-24 justify-items-center">
               {filteredPerfumes.map(perfume => (
                 <PerfumeCard key={perfume.id} perfume={perfume} />
               ))}
