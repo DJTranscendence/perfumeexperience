@@ -11,6 +11,16 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
+        hostname: "www.maroma.com",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "maroma.com",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
         hostname: "placehold.co",
         pathname: "/**",
       },
