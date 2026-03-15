@@ -97,7 +97,7 @@ function DiscoveryContent() {
         : "p-8 rounded-[2.5rem] space-y-10"
     )}>
       <div className={cn("relative group", horizontal ? "w-full md:w-72" : "space-y-4 w-full")}>
-        {!horizontal && <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)]">Olfactory Search</h4>}
+        {!horizontal && <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-[0_1.5px_2px_rgba(0,0,0,0.5)]">Olfactory Search</h4>}
         <div className="relative">
           <Input 
             placeholder="Search essences..." 
@@ -119,7 +119,7 @@ function DiscoveryContent() {
 
       <div className={cn("flex flex-col gap-8", horizontal ? "flex-1 md:flex-row md:items-center overflow-hidden" : "w-full")}>
         <div className={cn("flex items-center gap-6", horizontal ? "border-l border-primary/10 pl-8 shrink-0" : "flex-col items-start space-y-4")}>
-          {!horizontal && <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)]">Collection</h4>}
+          {!horizontal && <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-[0_1.5px_2px_rgba(0,0,0,0.5)]">Collection</h4>}
           <div className="flex flex-wrap gap-4">
             {categoryList.map(cat => (
               <label key={cat} className="flex items-center gap-3 cursor-pointer group">
@@ -147,7 +147,7 @@ function DiscoveryContent() {
         </div>
 
         <div className={cn("flex items-center gap-6", horizontal ? "border-l border-primary/10 pl-8 overflow-hidden" : "flex-col items-start space-y-4")}>
-          {!horizontal && <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)]">Architecture</h4>}
+          {!horizontal && <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-[0_1.5px_2px_rgba(0,0,0,0.5)]">Architecture</h4>}
           <div className={cn("flex items-center gap-2", horizontal ? "overflow-x-auto no-scrollbar pb-1" : "flex-wrap")}>
             {noteCategories.map(cat => (
               <button
@@ -193,10 +193,10 @@ function DiscoveryContent() {
       {/* Framed Discovery Header */}
       <div className="mb-12 bg-white/30 backdrop-blur-2xl border border-white/40 shadow-2xl rounded-[3rem] p-12 md:p-16 animate-in fade-in slide-in-from-top-4 duration-1000">
         <div className="flex flex-col md:flex-row justify-between items-center gap-10">
-          <div className="flex items-center gap-8 text-left">
-            {/* Carousel Graphic for Selected Note */}
+          <div className="flex items-center gap-8 text-left w-full">
+            {/* Banner/Carousel Graphic for Selected Note */}
             {activeTile && (
-              <div className="relative w-20 h-20 md:w-32 md:h-32 rounded-2xl overflow-hidden border border-primary/10 shadow-xl shrink-0 animate-in zoom-in-95 duration-500">
+              <div className="relative w-32 h-32 md:w-48 md:h-48 rounded-3xl overflow-hidden border border-primary/10 shadow-2xl shrink-0 animate-in zoom-in-95 duration-700">
                 <Image 
                   src={activeTile.url} 
                   alt={activeTile.label} 
@@ -208,20 +208,20 @@ function DiscoveryContent() {
             
             <div className="flex flex-col">
               <h1 className={cn(
-                "font-headline tracking-tight text-secondary transition-all duration-500",
+                "font-headline tracking-tight text-secondary transition-all duration-500 leading-tight",
                 selectedFamilies.length > 0 
                   ? "text-4xl md:text-6xl lowercase" 
-                  : "text-3xl md:text-5xl opacity-80"
+                  : "text-5xl md:text-7xl opacity-90"
               )}>
                 {selectedFamilies.length > 0 ? selectedFamilies.join(" & ") : "The Essence Collection"}
               </h1>
             </div>
           </div>
           
-          <div className="flex flex-col md:items-end gap-8">
+          <div className="flex flex-col md:items-end gap-6 shrink-0">
             <div className="text-left md:text-right">
-              <p className="text-3xl md:text-4xl font-headline italic text-primary drop-shadow-[0_1px_4px_rgba(0,0,0,0.35)]">
-                {isLoading ? "Consulting Archives..." : `${filteredPerfumes.length} Unique Fragrances Found`}
+              <p className="text-3xl md:text-4xl font-headline italic text-primary drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
+                {isLoading ? "Consulting..." : `${filteredPerfumes.length} Unique Fragrances Found`}
               </p>
             </div>
             
@@ -231,7 +231,7 @@ function DiscoveryContent() {
               className="border-primary/20 text-primary rounded-full h-16 px-12 uppercase tracking-[0.3em] text-[11px] bg-white/50 backdrop-blur-md shadow-xl transition-all hover:bg-primary hover:text-white group font-bold"
             >
               {showFilters ? <ChevronUp className="w-5 h-5 mr-2" /> : <Filter className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />}
-              {showFilters ? "Close Discovery Lab" : "Refine Selection"}
+              {showFilters ? "Close Filters" : "Refine Selection"}
             </Button>
           </div>
         </div>
@@ -268,7 +268,7 @@ function DiscoveryContent() {
           {isLoading ? (
             <div className="flex flex-col items-center justify-center py-56 gap-8">
               <Loader2 className="w-16 h-16 animate-spin text-primary opacity-30" />
-              <p className="text-[11px] uppercase tracking-[0.5em] text-primary font-bold drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]">Opening the Archives...</p>
+              <p className="text-[11px] uppercase tracking-[0.5em] text-primary font-bold drop-shadow-[0_1.5px_2px_rgba(0,0,0,0.5)]">Opening the Archives...</p>
             </div>
           ) : filteredPerfumes.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-28 justify-items-center">
