@@ -2,21 +2,13 @@
 "use client";
 
 import { Header } from "@/components/layout/Header";
-import { noteCategories, ingredientsList, categoryList } from "@/data/perfumes";
+import { noteCategories, categoryList } from "@/data/perfumes";
 import { PerfumeCard } from "@/components/perfumes/PerfumeCard";
 import { useState, useMemo, useEffect, Suspense } from "react";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import { 
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { Input } from "@/components/ui/input";
-import { Search, Filter, X, Loader2, Check, ChevronUp, ChevronDown } from "lucide-react";
+import { Search, Filter, X, Loader2, Check, ChevronUp } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { useCollection, useFirestore, useMemoFirebase } from "@/firebase";
 import { collection } from "firebase/firestore";
 import { useSearchParams } from "next/navigation";
@@ -30,7 +22,6 @@ function DiscoveryContent() {
 
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedFamilies, setSelectedFamilies] = useState<string[]>([]);
-  const [selectedIngredients, setSelectedIngredients] = useState<string[]>([]);
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [showFilters, setShowFilters] = useState(false);
 
@@ -71,17 +62,12 @@ function DiscoveryContent() {
       const matchesFamily = selectedFamilies.length === 0 || 
                             selectedFamilies.some(f => families.includes(f.toLowerCase()));
       
-      const matchesIngredient = selectedIngredients.length === 0 || 
-                                selectedIngredients.some(i => 
-                                  ing.some(note => note.toLowerCase().includes(i.toLowerCase()))
-                                );
-      
       const matchesCategory = selectedCategories.length === 0 || 
                               selectedCategories.includes(perfume.category);
 
-      return matchesSearch && matchesFamily && matchesIngredient && matchesCategory;
+      return matchesSearch && matchesFamily && matchesCategory;
     });
-  }, [searchTerm, selectedFamilies, selectedIngredients, selectedCategories, rawPerfumes]);
+  }, [searchTerm, selectedFamilies, selectedCategories, rawPerfumes]);
 
   const toggleFilter = (list: string[], setList: (val: string[]) => void, item: string) => {
     if (list.includes(item)) {
@@ -98,7 +84,7 @@ function DiscoveryContent() {
         ? "w-full py-3 px-6 rounded-2xl flex flex-col md:flex-row items-center gap-6" 
         : "p-8 rounded-[2.5rem] space-y-10"
     )}>
-      {/* 1. Compact Search */}
+      {/* Olfactory Search */}
       <div className={cn("relative group", horizontal ? "w-full md:w-64" : "space-y-4 w-full")}>
         {!horizontal && <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)]">Olfactory Search</h4>}
         <div className="relative">
@@ -121,7 +107,7 @@ function DiscoveryContent() {
       </div>
 
       <div className={cn("flex flex-col gap-6", horizontal ? "flex-1 md:flex-row md:items-center overflow-hidden" : "w-full")}>
-        {/* 2. Collection Bar */}
+        {/* Collection Bar */}
         <div className={cn("flex items-center gap-4", horizontal ? "border-l border-primary/10 pl-6 shrink-0" : "flex-col items-start space-y-4")}>
           {!horizontal && <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)]">Collection</h4>}
           <div className="flex flex-wrap gap-3">
@@ -150,7 +136,7 @@ function DiscoveryContent() {
           </div>
         </div>
 
-        {/* 3. Architecture Bar */}
+        {/* Architecture Bar */}
         <div className={cn("flex items-center gap-4", horizontal ? "border-l border-primary/10 pl-6 overflow-hidden" : "flex-col items-start space-y-4")}>
           {!horizontal && <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)]">Architecture</h4>}
           <div className={cn("flex items-center gap-2", horizontal ? "overflow-x-auto no-scrollbar pb-1" : "flex-wrap")}>
@@ -173,7 +159,7 @@ function DiscoveryContent() {
         </div>
       </div>
 
-      {/* 4. Compact Actions */}
+      {/* Compact Actions */}
       {(selectedFamilies.length > 0 || selectedCategories.length > 0 || searchTerm) && (
         <div className={cn(horizontal ? "pl-4 border-l border-primary/10" : "pt-4 w-full flex justify-center")}>
           <Button 
@@ -182,7 +168,6 @@ function DiscoveryContent() {
             className="h-8 rounded-full text-[9px] uppercase tracking-[0.2em] font-bold text-primary/60 hover:text-primary hover:bg-primary/5 px-4"
             onClick={() => {
               setSelectedFamilies([]);
-              setSelectedIngredients([]);
               setSelectedCategories([]);
               setSearchTerm("");
             }}
@@ -200,7 +185,7 @@ function DiscoveryContent() {
       {/* Framed Discovery Header */}
       <div className="mb-12 bg-white/30 backdrop-blur-2xl border border-white/40 shadow-2xl rounded-[2.5rem] p-10 md:p-12 animate-in fade-in slide-in-from-top-4 duration-1000">
         <div className="flex flex-col md:flex-row justify-between items-baseline gap-8">
-          <div className="flex flex-col items-start">
+          <div className="flex flex-col items-start text-left">
             <span className="text-[11px] uppercase tracking-[0.5em] text-primary font-bold mb-6 block drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]">The Maroma Archive</span>
             <h1 className="text-6xl md:text-8xl font-headline tracking-tight leading-[0.85] text-secondary">Discovery <br /> Laboratory</h1>
           </div>
@@ -224,14 +209,12 @@ function DiscoveryContent() {
         </div>
       </div>
 
-      {/* COLLAPSIBLE NARROW BAR */}
       {showFilters && (
         <div className="hidden md:block mb-16 animate-in fade-in slide-in-from-top-4 duration-500 ease-out fill-mode-both">
           <FilterPanel horizontal />
         </div>
       )}
 
-      {/* MOBILE SHEET TRIGGER (Kept for responsive continuity) */}
       <div className="md:hidden flex justify-end mb-8">
         <Sheet>
           <SheetTrigger asChild>
@@ -272,7 +255,6 @@ function DiscoveryContent() {
                 className="text-primary border-primary rounded-full uppercase tracking-[0.3em] text-[10px] px-12 h-16 hover:bg-primary hover:text-white transition-all shadow-lg"
                 onClick={() => {
                   setSelectedFamilies([]);
-                  setSelectedIngredients([]);
                   setSelectedCategories([]);
                   setSearchTerm("");
                 }}
