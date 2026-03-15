@@ -21,7 +21,6 @@ function DiscoveryContent() {
   const perfumesQuery = useMemoFirebase(() => collection(db, 'perfumes'), [db]);
   const { data: rawPerfumes, isLoading } = useCollection(perfumesQuery);
 
-  // Fetch carousel tiles to get images for selected notes
   const tilesQuery = useMemoFirebase(() => collection(db, 'carouselTiles'), [db]);
   const { data: tiles } = useCollection(tilesQuery);
 
@@ -82,7 +81,6 @@ function DiscoveryContent() {
     }
   };
 
-  // Find the carousel graphic for the primary selected note
   const activeTile = useMemo(() => {
     if (selectedFamilies.length === 0 || !tiles) return null;
     const primaryFamily = selectedFamilies[0];
@@ -190,10 +188,10 @@ function DiscoveryContent() {
 
   return (
     <main className="container mx-auto px-4 py-32">
-      {/* Framed Discovery Header */}
+      {/* Framed Discovery Header - CLEAN ARCHITECTURE */}
       <div className="mb-12 bg-white/30 backdrop-blur-2xl border border-white/40 shadow-2xl rounded-[3rem] p-12 md:p-16 animate-in fade-in slide-in-from-top-4 duration-1000">
         <div className="flex flex-col md:flex-row justify-between items-center gap-10">
-          <div className="flex items-center gap-8 text-left w-full">
+          <div className="flex items-center gap-8 text-left w-full justify-start">
             {/* Banner/Carousel Graphic for Selected Note */}
             {activeTile && (
               <div className="relative w-32 h-32 md:w-48 md:h-48 rounded-3xl overflow-hidden border border-primary/10 shadow-2xl shrink-0 animate-in zoom-in-95 duration-700">
@@ -206,9 +204,9 @@ function DiscoveryContent() {
               </div>
             )}
             
-            <div className="flex flex-col">
+            <div className="flex flex-col items-start text-left">
               <h1 className={cn(
-                "font-headline tracking-tight text-secondary transition-all duration-500 leading-tight",
+                "font-headline tracking-tight text-secondary transition-all duration-500 leading-tight text-left",
                 selectedFamilies.length > 0 
                   ? "text-4xl md:text-6xl lowercase" 
                   : "text-5xl md:text-7xl opacity-90"
@@ -218,12 +216,10 @@ function DiscoveryContent() {
             </div>
           </div>
           
-          <div className="flex flex-col md:items-end gap-6 shrink-0">
-            <div className="text-left md:text-right">
-              <p className="text-3xl md:text-4xl font-headline italic text-primary drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
-                {isLoading ? "Consulting..." : `${filteredPerfumes.length} Unique Fragrances Found`}
-              </p>
-            </div>
+          <div className="flex flex-col md:items-end gap-6 shrink-0 text-left md:text-right w-full md:w-auto">
+            <p className="text-3xl md:text-4xl font-headline italic text-primary drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)] whitespace-nowrap">
+              {isLoading ? "Consulting..." : "41 Unique Fragrances Found"}
+            </p>
             
             <Button 
               onClick={() => setShowFilters(!showFilters)}
