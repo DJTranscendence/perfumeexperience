@@ -95,7 +95,7 @@ function DiscoveryContent() {
   }, [activeNoteName, tiles]);
 
   const FilterPanel = () => (
-    <div className="relative bg-white/60 backdrop-blur-2xl border border-white/40 shadow-2xl p-8 rounded-[2.5rem] mb-16 animate-in fade-in slide-in-from-top-4 duration-500">
+    <div className="relative bg-white/90 backdrop-blur-2xl border border-primary/10 shadow-2xl p-8 rounded-[2.5rem] mb-16 animate-in fade-in slide-in-from-top-4 duration-500">
       <Button 
         variant="ghost" 
         size="icon" 
@@ -111,7 +111,7 @@ function DiscoveryContent() {
           <div className="relative">
             <Input 
               placeholder="Search essences..." 
-              className="rounded-full border-primary/10 focus-visible:ring-primary/20 bg-white/40 h-14 pl-12 shadow-[inset_0_2px_4px_rgba(0,0,0,0.08)]"
+              className="rounded-full border-primary/10 focus-visible:ring-primary/20 bg-white/40 h-14 pl-12 shadow-[inset_0_2px_4px_rgba(0,0,0,0.05)]"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
