@@ -198,9 +198,9 @@ function DiscoveryContent() {
   return (
     <main className="container mx-auto px-4 py-32">
       <div className="flex flex-col md:flex-row justify-between items-baseline mb-12 gap-6 animate-in fade-in slide-in-from-top-4 duration-1000">
-        <div>
+        <div className="flex flex-col items-start">
           <span className="text-[11px] uppercase tracking-[0.5em] text-primary font-bold mb-4 block drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]">The Maroma Archive</span>
-          <h1 className="text-6xl md:text-8xl font-headline tracking-tighter leading-[0.9]">Discovery <br /> Laboratory</h1>
+          <h1 className="text-6xl md:text-8xl font-headline tracking-normal leading-[0.9]">Discovery <br /> Laboratory</h1>
         </div>
         <div className="flex items-center gap-6">
           <div className="text-right hidden sm:block">
