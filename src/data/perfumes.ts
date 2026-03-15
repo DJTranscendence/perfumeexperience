@@ -32,7 +32,7 @@ export const ingredientsList = [
 ];
 
 export const perfumes: Perfume[] = [
-  // --- SIGNATURE ROLL ONS (12 CORE SCENTS) ---
+  // --- SIGNATURE ROLL ONS (22 SCENTS) ---
   {
     id: "winter-musk-roll-on",
     name: "Winter Musk Roll On",
@@ -237,8 +237,6 @@ export const perfumes: Perfume[] = [
     price: "₹450.00",
     ingredients: ["Himalayan Cedarwood", "Indian Tulsi", "Patchouli"]
   },
-
-  // --- ADDITIONAL FRAGRANCES ---
   {
     id: "golden-amber-roll-on",
     name: "Golden Amber Roll On",
@@ -324,6 +322,91 @@ export const perfumes: Perfume[] = [
     price: "₹450.00",
     ingredients: ["Vetiver", "Patchouli", "Black Pepper"]
   },
+  {
+    id: "olibanum-citrus-roll-on",
+    name: "Olibanum Citrus Roll On",
+    type: "Perfume Oil",
+    category: "Perfume Oil & Roll On",
+    description: "Bright, zesty citrus notes blended with the sacred warmth of Olibanum resin for clarity and revitalization.",
+    maromaUrl: "https://www.maroma.com/product/natural-olibanum-citrus-perfume-for-men-10ml-2/",
+    imageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-olibanum-citrus-men-100-natural-hair-body-wash-henna-leaf-fenugreek-220ml-01.webp",
+    topNotes: ["Lemon", "Citrus Zest"],
+    heartNotes: ["Marine Notes"],
+    baseNotes: ["Olibanum", "Balsamic Resin"],
+    noteFamilies: ["Citrus", "Resinous"],
+    warmth: 45, freshness: 90, sweetness: 20, earthiness: 40,
+    season: ["Spring", "Summer"], mood: ["Clean", "Bright"], occasion: ["Daytime"],
+    price: "₹450.00",
+    ingredients: ["Lemon", "Olibanum", "Bergamot"]
+  },
+  {
+    id: "summer-berries-roll-on",
+    name: "Summer Berries Roll On",
+    type: "Perfume Oil",
+    category: "Perfume Oil & Roll On",
+    description: "A warm, sun-kissed blend capturing the essence of ripe summer berries and honeyed sweetness.",
+    maromaUrl: "https://www.maroma.com/product/summer-berries-roll-on-perfume-oil/",
+    imageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-summer-berries-roll-on-perfume-oil-01.webp",
+    topNotes: ["Melon"],
+    heartNotes: ["Honey"],
+    baseNotes: ["Vanilla"],
+    noteFamilies: ["Fruity", "Sweet"],
+    warmth: 75, freshness: 60, sweetness: 90, earthiness: 20,
+    season: ["Summer"], mood: ["Cheerful", "Joyful"], occasion: ["Daytime"],
+    price: "₹450.00",
+    ingredients: ["Orange", "Vanilla", "Melon"]
+  },
+  {
+    id: "patchouli-roll-on",
+    name: "Patchouli Roll On",
+    type: "Perfume Oil",
+    category: "Perfume Oil & Roll On",
+    description: "Deep, earthy, and unmistakable. Pure Patchouli essential oil creates a scent that is both primal and spiritual.",
+    maromaUrl: "https://www.maroma.com/product/maroma-perfume-patchouli-10ml/",
+    imageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/exotic-patchouliroll-on-p-scaled.webp",
+    topNotes: ["Green Leaves"],
+    heartNotes: ["Patchouli"],
+    baseNotes: ["Earthy Woods"],
+    noteFamilies: ["Earthy", "Woody"],
+    warmth: 75, freshness: 30, sweetness: 20, earthiness: 90,
+    season: ["Autumn", "Winter"], mood: ["Grounding", "Deep"], occasion: ["Evening"],
+    price: "₹450.00",
+    ingredients: ["Patchouli", "Cedarwood"]
+  },
+  {
+    id: "jasmine-roll-on",
+    name: "Jasmine Roll On",
+    type: "Perfume Oil",
+    category: "Perfume Oil & Roll On",
+    description: "The pure essence of Indian Jasmine. Intoxicating, floral, and deeply romantic.",
+    maromaUrl: "https://www.maroma.com/product/maroma-perfume-jasmine-10ml/",
+    imageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-night-jasmine-roll-on-perfume-oil-01.webp",
+    topNotes: ["Green Floral"],
+    heartNotes: ["Jasmine Petals"],
+    baseNotes: ["Soft Musk"],
+    noteFamilies: ["Floral"],
+    warmth: 50, freshness: 70, sweetness: 60, earthiness: 25,
+    season: ["Spring", "Summer"], mood: ["Romantic", "Uplifting"], occasion: ["Daytime"],
+    price: "₹450.00",
+    ingredients: ["Jasmine", "Ylang Ylang"]
+  },
+  {
+    id: "rose-roll-on",
+    name: "Rose Roll On",
+    type: "Perfume Oil",
+    category: "Perfume Oil & Roll On",
+    description: "A classic, elegant Rose fragrance that captures the dewy freshness of a garden in the morning.",
+    maromaUrl: "https://www.maroma.com/product/maroma-perfume-rose-10ml/",
+    imageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-spring-rose-roll-on-perfume-oil-01.webp",
+    topNotes: ["Bergamot"],
+    heartNotes: ["Rose Petals"],
+    baseNotes: ["Soft Woods"],
+    noteFamilies: ["Floral"],
+    warmth: 55, freshness: 65, sweetness: 60, earthiness: 30,
+    season: ["Spring", "Summer"], mood: ["Elegant", "Romantic"], occasion: ["Daytime"],
+    price: "₹450.00",
+    ingredients: ["Rose", "Geranium", "Bergamot"]
+  },
 
   // --- SOLID PERFUMES ---
   {
@@ -377,6 +460,57 @@ export const perfumes: Perfume[] = [
     price: "₹350.00",
     ingredients: ["Beeswax", "Red Cherry", "Peach"]
   },
+  {
+    id: "solid-perfume-summer-berries",
+    name: "Solid Perfume - Summer Berries",
+    type: "Solid Perfume",
+    category: "Solid Perfume",
+    description: "A sun-kissed fruity balm capturing the essence of ripe summer berries.",
+    maromaUrl: "https://www.maroma.com/product/solid-perfume-summer-berries-8gms/",
+    imageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-summer-berries-roll-on-perfume-oil-01.webp",
+    topNotes: ["Berries"],
+    heartNotes: ["Honey"],
+    baseNotes: ["Vanilla"],
+    noteFamilies: ["Fruity", "Sweet"],
+    warmth: 75, freshness: 60, sweetness: 90, earthiness: 20,
+    season: ["Summer"], mood: ["Cheerful"], occasion: ["Travel"],
+    price: "₹350.00",
+    ingredients: ["Beeswax", "Orange", "Vanilla"]
+  },
+  {
+    id: "solid-perfume-strawberry-blush",
+    name: "Solid Perfume - Strawberry Blush",
+    type: "Solid Perfume",
+    category: "Solid Perfume",
+    description: "Playful and elegant strawberry essence in a convenient solid format.",
+    maromaUrl: "https://www.maroma.com/product/solid-perfume-strawberry-blush-8gms/",
+    imageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-strawberry-blush-roll-on-perfume-oil-01.webp",
+    topNotes: ["Orange"],
+    heartNotes: ["Strawberry"],
+    baseNotes: ["Mango"],
+    noteFamilies: ["Fruity", "Sweet"],
+    warmth: 40, freshness: 80, sweetness: 95, earthiness: 10,
+    season: ["Spring", "Summer"], mood: ["Playful"], occasion: ["Daytime"],
+    price: "₹350.00",
+    ingredients: ["Beeswax", "Strawberry", "Peach"]
+  },
+  {
+    id: "solid-perfume-cherry-blossom",
+    name: "Solid Perfume - Cherry Blossom",
+    type: "Solid Perfume",
+    category: "Solid Perfume",
+    description: "A romantic and delicate floral balm that captures the sparkle of spring.",
+    maromaUrl: "https://www.maroma.com/product/solid-perfume-cherry-blossom-8gms/",
+    imageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-cherry-blossom-roll-on-perfume-oil-01.webp",
+    topNotes: ["Bergamot"],
+    heartNotes: ["Pink Rose"],
+    baseNotes: ["Tonka"],
+    noteFamilies: ["Floral", "Fresh"],
+    warmth: 40, freshness: 80, sweetness: 50, earthiness: 20,
+    season: ["Spring"], mood: ["Romantic"], occasion: ["Travel"],
+    price: "₹350.00",
+    ingredients: ["Beeswax", "Rose", "Tonka Bean"]
+  },
 
   // --- AROMATHERAPY ---
   {
@@ -413,6 +547,108 @@ export const perfumes: Perfume[] = [
     price: "₹550.00",
     ingredients: ["Peppermint", "Orange", "Cedarwood"]
   },
+  {
+    id: "aromatherapy-stress-away",
+    name: "Aromatherapy - Stress Away",
+    type: "Pulse Point Roll On",
+    category: "Aromatherapy",
+    description: "Melt away tension with Lavender and Clary Sage.",
+    maromaUrl: "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-stressaway-10ml/",
+    imageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-men-elevate-cedar-lavender-solid-deodorant-50gm-01.webp",
+    topNotes: ["Lavender"],
+    heartNotes: ["Clary Sage"],
+    baseNotes: ["Vetiver"],
+    noteFamilies: ["Herbal", "Earthy"],
+    warmth: 45, freshness: 80, sweetness: 15, earthiness: 70,
+    season: ["All Seasons"], mood: ["Calm", "Peaceful"], occasion: ["Night"],
+    price: "₹550.00",
+    ingredients: ["Lavender", "Clary Sage", "Vetiver"]
+  },
+  {
+    id: "aromatherapy-serene",
+    name: "Aromatherapy - Serene",
+    type: "Pulse Point Roll On",
+    category: "Aromatherapy",
+    description: "Find inner peace with a delicate blend of Petitgrain and Neroli.",
+    maromaUrl: "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-serene-10ml/",
+    imageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-men-elevate-cedar-lavender-solid-deodorant-50gm-01.webp",
+    topNotes: ["Petitgrain"],
+    heartNotes: ["Neroli"],
+    baseNotes: ["Rosewood"],
+    noteFamilies: ["Citrus", "Floral"],
+    warmth: 55, freshness: 85, sweetness: 30, earthiness: 30,
+    season: ["Spring"], mood: ["Calm", "Elegant"], occasion: ["Daytime"],
+    price: "₹550.00",
+    ingredients: ["Petitgrain", "Neroli", "Rosewood"]
+  },
+  {
+    id: "aromatherapy-nurture",
+    name: "Aromatherapy - Nurture",
+    type: "Pulse Point Roll On",
+    category: "Aromatherapy",
+    description: "Soothing care with Rose and Palmarosa for emotional balance.",
+    maromaUrl: "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-nurture-10ml/",
+    imageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-men-elevate-cedar-lavender-solid-deodorant-50gm-01.webp",
+    topNotes: ["Rose"],
+    heartNotes: ["Palmarosa"],
+    baseNotes: ["Sandalwood"],
+    noteFamilies: ["Floral", "Woody"],
+    warmth: 65, freshness: 60, sweetness: 40, earthiness: 50,
+    season: ["All Seasons"], mood: ["Comfort", "Calm"], occasion: ["Evening"],
+    price: "₹550.00",
+    ingredients: ["Rose", "Palmarosa", "Sandalwood"]
+  },
+  {
+    id: "aromatherapy-dream",
+    name: "Aromatherapy - Dream",
+    type: "Pulse Point Roll On",
+    category: "Aromatherapy",
+    description: "Prepare for rest with Lavender and Chamomile.",
+    maromaUrl: "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-dream-10ml/",
+    imageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-men-elevate-cedar-lavender-solid-deodorant-50gm-01.webp",
+    topNotes: ["Chamomile"],
+    heartNotes: ["Lavender"],
+    baseNotes: ["Ylang Ylang"],
+    noteFamilies: ["Herbal", "Floral"],
+    warmth: 40, freshness: 85, sweetness: 35, earthiness: 30,
+    season: ["Night"], mood: ["Meditative", "Calm"], occasion: ["Sleep"],
+    price: "₹550.00",
+    ingredients: ["Chamomile", "Lavender", "Ylang Ylang"]
+  },
+  {
+    id: "aromatherapy-bliss",
+    name: "Aromatherapy - Bliss",
+    type: "Pulse Point Roll On",
+    category: "Aromatherapy",
+    description: "Uplift your spirit with Orange and Ylang Ylang.",
+    maromaUrl: "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-bliss-10ml/",
+    imageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-men-elevate-cedar-lavender-solid-deodorant-50gm-01.webp",
+    topNotes: ["Orange"],
+    heartNotes: ["Ylang Ylang"],
+    baseNotes: ["Vanilla"],
+    noteFamilies: ["Citrus", "Floral", "Sweet"],
+    warmth: 75, freshness: 70, sweetness: 85, earthiness: 20,
+    season: ["Spring", "Summer"], mood: ["Joyful", "Radiant"], occasion: ["Daytime"],
+    price: "₹550.00",
+    ingredients: ["Orange", "Ylang Ylang", "Vanilla"]
+  },
+  {
+    id: "aromatherapy-delight",
+    name: "Aromatherapy - Delight",
+    type: "Pulse Point Roll On",
+    category: "Aromatherapy",
+    description: "A joyful blend of Grapefruit and Geranium.",
+    maromaUrl: "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-delight-10ml/",
+    imageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-men-elevate-cedar-lavender-solid-deodorant-50gm-01.webp",
+    topNotes: ["Grapefruit"],
+    heartNotes: ["Geranium"],
+    baseNotes: ["Bergamot"],
+    noteFamilies: ["Citrus", "Floral"],
+    warmth: 40, freshness: 95, sweetness: 40, earthiness: 20,
+    season: ["Summer"], mood: ["Cheerful", "Uplifting"], occasion: ["Morning"],
+    price: "₹550.00",
+    ingredients: ["Grapefruit", "Geranium", "Bergamot"]
+  },
 
   // --- EAU DE TOILETTE ---
   {
@@ -448,5 +684,39 @@ export const perfumes: Perfume[] = [
     season: ["Winter"], mood: ["Resilient"], occasion: ["Formal"],
     price: "₹1,250.00",
     ingredients: ["Vetiver", "Tonka Bean", "Bergamot"]
+  },
+  {
+    id: "olibanum-citrus-edt",
+    name: "Olibanum Citrus Perfume for Men",
+    type: "Eau de Toilette",
+    category: "Eau de Toilette",
+    description: "A crisp, refreshing Eau de Toilette combining bright citrus with sacred resins.",
+    maromaUrl: "https://www.maroma.com/product/natural-olibanum-citrus-perfume-for-men-10ml-2/",
+    imageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-olibanum-citrus-men-100-natural-hair-body-wash-henna-leaf-fenugreek-220ml-01.webp",
+    topNotes: ["Lemon"],
+    heartNotes: ["Olibanum"],
+    baseNotes: ["Cedarwood"],
+    noteFamilies: ["Citrus", "Resinous"],
+    warmth: 45, freshness: 95, sweetness: 10, earthiness: 50,
+    season: ["Spring", "Summer"], mood: ["Clean", "Uplifting"], occasion: ["Daytime"],
+    price: "₹1,250.00",
+    ingredients: ["Lemon", "Olibanum", "Cedarwood"]
+  },
+  {
+    id: "orange-patchouli-edt",
+    name: "Orange Patchouli Perfume for Men",
+    type: "Eau de Toilette",
+    category: "Eau de Toilette",
+    description: "Vibrant orange meets the deep, mysterious allure of Patchouli.",
+    maromaUrl: "https://www.maroma.com/product/natural-orange-patchouli-perfume-for-men-10ml/",
+    imageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-men-elevate-cedar-lavender-solid-deodorant-50gm-01.webp",
+    topNotes: ["Orange"],
+    heartNotes: ["Patchouli"],
+    baseNotes: ["Black Pepper"],
+    noteFamilies: ["Citrus", "Earthy", "Spice"],
+    warmth: 70, freshness: 65, sweetness: 30, earthiness: 80,
+    season: ["Autumn"], mood: ["Bold", "Mysterious"], occasion: ["Evening"],
+    price: "₹1,250.00",
+    ingredients: ["Orange", "Patchouli", "Black Pepper"]
   }
 ];
