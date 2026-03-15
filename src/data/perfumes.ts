@@ -22,12 +22,6 @@ export const categoryList = ["Perfume Oil & Roll On", "Solid Perfume", "Aromathe
 
 export const noteCategories = ["Floral", "Woody", "Earthy", "Fresh", "Citrus", "Spice", "Resinous", "Gourmand", "Fruity", "Herbal", "Musk", "Green", "Sweet", "Warm", "Minty"];
 
-export const moods = ["Grounding", "Calm", "Radiant", "Uplifting", "Elegant", "Meditative", "Comfort", "Sensual", "Mysterious", "Bold", "Intoxicating", "Cheerful", "Alluring", "Joyful", "Spiritual", "Deep", "Romantic", "Inspirational", "Energizing", "Sophisticated", "Resilient", "Clean"];
-
-export const ingredientsList = [
-  "Amyris", "Balsam Copaiba", "Basil", "Benzoin", "Bergamot", "Bitter Orange", "Cananga", "Cardamom", "Cassia", "Cedarwood", "Chamomile", "Cinnamon", "Clary Sage", "Clove", "Cypriol", "Elemi", "Frankincense", "Galbanum Resin", "Geranium", "Grapefruit", "Grapeseed", "Guaiac Wood", "Himalayan Cedarwood", "Indian Borage", "Indian Tulsi", "Jasmine", "Labdanum", "Lavandin", "Lavender", "Lemon", "Lime", "Mandarin", "Neroli", "Nutmeg", "Olibanum", "Orange", "Palmarosa", "Patchouli", "Peppermint", "Petitgrain", "Rockrose", "Rose", "Rosemary", "Sandalwood", "Shiu", "Spikenard", "Sweet Orange", "Tonka Bean", "Vanilla", "Vetiver", "Ylang Ylang"
-];
-
 export const perfumes: Perfume[] = [
   {
     id: "winter-musk-roll-on",

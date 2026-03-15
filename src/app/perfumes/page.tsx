@@ -7,8 +7,7 @@ import { PerfumeCard } from "@/components/perfumes/PerfumeCard";
 import { useState, useMemo, useEffect, Suspense } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Search, Filter, X, Loader2, Check, ChevronUp } from "lucide-react";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Search, Filter, X, Loader2, Check } from "lucide-react";
 import { useCollection, useFirestore, useMemoFirebase } from "@/firebase";
 import { collection } from "firebase/firestore";
 import { useSearchParams } from "next/navigation";
@@ -95,124 +94,90 @@ function DiscoveryContent() {
     return tiles.find(t => t.label.toLowerCase().includes(activeNoteName.toLowerCase()));
   }, [activeNoteName, tiles]);
 
-  const FilterPanel = ({ horizontal = false }: { horizontal?: boolean }) => (
-    <div className={cn(
-      "relative bg-white/30 backdrop-blur-2xl border border-white/40 shadow-2xl shadow-primary/5",
-      horizontal 
-        ? "w-full py-4 px-8 rounded-2xl flex flex-col md:flex-row items-center gap-8 pr-20" 
-        : "p-8 rounded-[2.5rem] space-y-10"
-    )}>
-      {horizontal && (
-        <Button 
-          variant="ghost" 
-          size="icon" 
-          className="absolute right-4 top-1/2 -translate-y-1/2 h-10 w-10 text-primary/60 hover:text-primary hover:bg-white/40 rounded-full transition-all"
-          onClick={() => setShowFilters(false)}
-        >
-          <X className="w-5 h-5" />
-        </Button>
-      )}
+  const FilterPanel = () => (
+    <div className="relative bg-white/60 backdrop-blur-2xl border border-white/40 shadow-2xl p-8 rounded-[2.5rem] mb-16 animate-in fade-in slide-in-from-top-4 duration-500">
+      <Button 
+        variant="ghost" 
+        size="icon" 
+        className="absolute right-6 top-6 h-8 w-8 text-primary/40 hover:text-primary rounded-full"
+        onClick={() => setShowFilters(false)}
+      >
+        <X className="w-5 h-5" />
+      </Button>
 
-      <div className={cn("relative group", horizontal ? "w-full md:w-72" : "space-y-4 w-full")}>
-        {!horizontal && <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-[0_1.5px_2px_rgba(0,0,0,0.5)]">Olfactory Search</h4>}
-        <div className="relative">
-          <Input 
-            placeholder="Search essences..." 
-            className={cn(
-              "rounded-full border-primary/10 focus-visible:ring-primary/20 bg-white/40 backdrop-blur-sm transition-all duration-300 group-hover:bg-white/60 shadow-[inset_0_2px_4px_rgba(0,0,0,0.08)]",
-              horizontal ? "h-10 text-[11px] pl-10 pr-10" : "h-14 text-xs pl-12 pr-12"
-            )}
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-          />
-          <Search className={cn("absolute left-4 top-1/2 -translate-y-1/2 text-primary/60", horizontal ? "w-3.5 h-3.5" : "w-5 h-5")} />
-          {searchTerm && (
-            <button onClick={() => setSearchTerm("")} className="absolute right-4 top-1/2 -translate-y-1/2 text-primary/40 hover:text-primary transition-colors">
-              <X className={cn(horizontal ? "w-3 h-3" : "w-4 h-4")} />
-            </button>
-          )}
-        </div>
-      </div>
-
-      <div className={cn("flex flex-col gap-8", horizontal ? "flex-1 md:flex-row md:items-center overflow-hidden" : "w-full")}>
-        <div className={cn("flex items-center gap-6", horizontal ? "border-l border-primary/10 pl-8 shrink-0" : "flex-col items-start space-y-4")}>
-          {!horizontal && <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-[0_1.5px_2px_rgba(0,0,0,0.5)]">Collection</h4>}
-          <div className="flex flex-wrap gap-4">
-            {categoryList.map(cat => (
-              <label key={cat} className="flex items-center gap-3 cursor-pointer group">
-                <div className={cn(
-                  "rounded-full border border-primary/20 flex items-center justify-center transition-all duration-300",
-                  horizontal ? "w-5 h-5" : "w-6 h-6",
-                  selectedCategories.includes(cat) ? "bg-primary border-primary shadow-lg scale-110" : "bg-white/20 group-hover:border-primary/40 shadow-inner"
-                )}>
-                  {selectedCategories.includes(cat) && <Check className={cn("text-white", horizontal ? "w-2.5 h-2.5" : "w-3.5 h-3.5")} />}
-                </div>
-                <input 
-                  type="checkbox" 
-                  className="hidden" 
-                  checked={selectedCategories.includes(cat)}
-                  onChange={() => toggleFilter(selectedCategories, setSelectedCategories, cat)}
-                />
-                <span className={cn(
-                  "uppercase tracking-[0.15em] transition-colors whitespace-nowrap font-bold drop-shadow-[0_1px_1px_rgba(0,0,0,0.1)]",
-                  horizontal ? "text-[10px]" : "text-[12px]",
-                  selectedCategories.includes(cat) ? "text-secondary" : "text-secondary/60 group-hover:text-secondary"
-                )}>{cat}</span>
-              </label>
-            ))}
+      <div className="space-y-10">
+        <div className="relative group space-y-4">
+          <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary">Olfactory Search</h4>
+          <div className="relative">
+            <Input 
+              placeholder="Search essences..." 
+              className="rounded-full border-primary/10 focus-visible:ring-primary/20 bg-white/40 h-14 pl-12 shadow-[inset_0_2px_4px_rgba(0,0,0,0.08)]"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+            />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-primary/60 w-5 h-5" />
           </div>
         </div>
 
-        <div className={cn("flex items-center gap-6", horizontal ? "border-l border-primary/10 pl-8 overflow-hidden" : "flex-col items-start space-y-4")}>
-          {!horizontal && <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-[0_1.5px_2px_rgba(0,0,0,0.5)]">Architecture</h4>}
-          <div className={cn("flex items-center gap-2", horizontal ? "overflow-x-auto no-scrollbar pb-1" : "flex-wrap")}>
-            {noteCategories.map(cat => (
-              <button
-                key={cat}
-                onClick={() => toggleFilter(selectedFamilies, setSelectedFamilies, cat)}
-                className={cn(
-                  "px-4 py-2 uppercase tracking-[0.2em] transition-all duration-300 border rounded-md font-bold whitespace-nowrap",
-                  horizontal ? "text-[9px]" : "text-[10px]",
-                  selectedFamilies.includes(cat) 
-                    ? "bg-secondary border-secondary text-white shadow-xl scale-[1.05]" 
-                    : "bg-white/30 border-white/20 text-secondary/60 hover:border-primary/30 hover:text-secondary shadow-[inset_0_1px_2px_rgba(0,0,0,0.05)]"
-                )}
-              >
-                {cat}
-              </button>
-            ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+          <div className="space-y-4">
+            <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary">Collection</h4>
+            <div className="flex flex-wrap gap-4">
+              {categoryList.map(cat => (
+                <label key={cat} className="flex items-center gap-3 cursor-pointer group">
+                  <div className={cn(
+                    "w-5 h-5 rounded-full border border-primary/20 flex items-center justify-center transition-all",
+                    selectedCategories.includes(cat) ? "bg-primary border-primary" : "bg-white/20"
+                  )}>
+                    {selectedCategories.includes(cat) && <Check className="text-white w-3 h-3" />}
+                  </div>
+                  <input 
+                    type="checkbox" 
+                    className="hidden" 
+                    checked={selectedCategories.includes(cat)}
+                    onChange={() => toggleFilter(selectedCategories, setSelectedCategories, cat)}
+                  />
+                  <span className={cn(
+                    "uppercase tracking-[0.15em] text-[10px] font-bold transition-colors",
+                    selectedCategories.includes(cat) ? "text-secondary" : "text-secondary/60"
+                  )}>{cat}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary">Families</h4>
+            <div className="flex flex-wrap gap-2">
+              {noteCategories.map(cat => (
+                <button
+                  key={cat}
+                  onClick={() => toggleFilter(selectedFamilies, setSelectedFamilies, cat)}
+                  className={cn(
+                    "px-4 py-2 uppercase tracking-[0.2em] text-[9px] transition-all border rounded-md font-bold",
+                    selectedFamilies.includes(cat) 
+                      ? "bg-secondary border-secondary text-white shadow-lg" 
+                      : "bg-white/30 border-white/20 text-secondary/60 hover:border-primary/30"
+                  )}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </div>
-
-      {(selectedFamilies.length > 0 || selectedCategories.length > 0 || searchTerm) && (
-        <div className={cn(horizontal ? "pl-6 border-l border-primary/10" : "pt-6 w-full flex justify-center")}>
-          <Button 
-            variant="ghost" 
-            size="sm"
-            className="h-10 rounded-full text-[10px] uppercase tracking-[0.2em] font-bold text-primary/80 hover:text-primary hover:bg-primary/5 px-6 shadow-sm"
-            onClick={() => {
-              setSelectedFamilies([]);
-              setSelectedCategories([]);
-              setSearchTerm("");
-            }}
-          >
-            <X className="w-4 h-4 mr-2" />
-            Reset laboratory
-          </Button>
-        </div>
-      )}
     </div>
   );
 
   return (
     <main className="container mx-auto px-4 py-32">
-      {/* Framed Discovery Header */}
-      <div className="mb-12 bg-white/30 backdrop-blur-2xl border border-white/40 shadow-2xl rounded-[3rem] p-12 md:p-16 animate-in fade-in slide-in-from-top-4 duration-1000">
+      {/* Frameless Discovery Header */}
+      <div className="mb-20 animate-in fade-in slide-in-from-top-4 duration-1000">
         <div className="flex flex-col md:flex-row justify-between items-center gap-10">
           <div className="flex items-center gap-10 text-left w-full justify-start">
             {activeTile && (
-              <div className="relative w-32 h-32 md:w-56 md:h-56 rounded-3xl overflow-hidden border border-primary/10 shadow-2xl shrink-0 animate-in zoom-in-95 duration-700">
+              <div className="relative w-32 h-32 md:w-56 md:h-56 rounded-3xl overflow-hidden shadow-2xl shrink-0">
                 <Image 
                   src={activeTile.url} 
                   alt={activeTile.label} 
@@ -225,60 +190,34 @@ function DiscoveryContent() {
             
             <div className="flex flex-col items-start text-left">
               <h1 className={cn(
-                "font-headline tracking-tight text-secondary transition-all duration-500 leading-tight text-left",
-                activeNoteName !== "The Essence Collection"
-                  ? "text-5xl md:text-8xl lowercase" 
-                  : "text-6xl md:text-9xl opacity-90"
+                "font-headline tracking-tight text-secondary transition-all duration-500 leading-tight text-left lowercase",
+                activeNoteName !== "The Essence Collection" ? "text-5xl md:text-8xl" : "text-4xl md:text-6xl"
               )}>
                 {activeNoteName}
               </h1>
             </div>
           </div>
           
-          <div className="flex flex-col md:items-end gap-6 shrink-0 text-left md:text-right w-full md:w-auto">
+          <div className="flex flex-col md:items-end gap-6 shrink-0">
             <Button 
               onClick={() => setShowFilters(!showFilters)}
               variant="outline" 
               size="icon"
-              className="border-primary/20 text-primary rounded-full h-14 w-14 bg-white/50 backdrop-blur-md shadow-xl transition-all hover:bg-primary hover:text-white group"
+              className="border-primary/20 text-primary rounded-full h-12 w-12 bg-white/50 backdrop-blur-md shadow-lg transition-all hover:bg-primary hover:text-white"
             >
-              <Filter className="w-6 h-6 group-hover:scale-110 transition-transform" />
+              <Filter className="w-5 h-5" />
             </Button>
           </div>
         </div>
       </div>
 
-      {showFilters && (
-        <div className="hidden md:block mb-16 animate-in fade-in slide-in-from-top-4 duration-500 ease-out fill-mode-both">
-          <FilterPanel horizontal />
-        </div>
-      )}
-
-      {/* Mobile Trigger */}
-      <div className="md:hidden flex justify-end mb-10">
-        <Sheet>
-          <SheetTrigger asChild>
-            <Button variant="outline" size="icon" className="border-primary/20 text-primary rounded-full h-14 w-14 bg-white/50 backdrop-blur-md shadow-xl">
-              <Filter className="w-5 h-5" />
-            </Button>
-          </SheetTrigger>
-          <SheetContent side="left" className="bg-background/95 backdrop-blur-2xl w-full sm:max-w-md border-r-primary/10 p-0 overflow-hidden">
-            <div className="h-full overflow-y-auto p-10">
-              <SheetHeader className="mb-14">
-                <SheetTitle className="font-headline text-5xl">Laboratory Filters</SheetTitle>
-              </SheetHeader>
-              <FilterPanel />
-            </div>
-          </SheetContent>
-        </Sheet>
-      </div>
+      {showFilters && <FilterPanel />}
       
       <div className="flex flex-col gap-16">
         <div className="flex-1">
           {isLoading ? (
             <div className="flex flex-col items-center justify-center py-56 gap-8">
               <Loader2 className="w-16 h-16 animate-spin text-primary opacity-30" />
-              <p className="text-[11px] uppercase tracking-[0.5em] text-primary font-bold drop-shadow-[0_1.5px_2px_rgba(0,0,0,0.5)]">Consulting the laboratory...</p>
             </div>
           ) : filteredPerfumes.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-28 justify-items-center">
@@ -287,11 +226,11 @@ function DiscoveryContent() {
               ))}
             </div>
           ) : (
-            <div className="py-56 text-center border border-dashed border-primary/20 bg-white/20 backdrop-blur-sm rounded-[4rem] animate-in zoom-in-95 duration-700">
+            <div className="py-56 text-center border border-dashed border-primary/20 bg-white/20 backdrop-blur-sm rounded-[4rem]">
               <p className="text-4xl italic text-muted-foreground mb-12 font-headline">No unique essences match your parameters.</p>
               <Button 
                 variant="outline" 
-                className="text-primary border-primary rounded-full uppercase tracking-[0.3em] text-[11px] px-14 h-16 hover:bg-primary hover:text-white transition-all shadow-xl"
+                className="text-primary border-primary rounded-full uppercase tracking-[0.3em] text-[11px] px-14 h-16 hover:bg-primary hover:text-white"
                 onClick={() => {
                   setSelectedFamilies([]);
                   setSelectedCategories([]);
