@@ -13,12 +13,17 @@ import { useCollection, useFirestore, useMemoFirebase } from "@/firebase";
 import { collection } from "firebase/firestore";
 import { useSearchParams } from "next/navigation";
 import { cn } from "@/lib/utils";
+import Image from "next/image";
 
 function DiscoveryContent() {
   const db = useFirestore();
   const searchParams = useSearchParams();
   const perfumesQuery = useMemoFirebase(() => collection(db, 'perfumes'), [db]);
   const { data: rawPerfumes, isLoading } = useCollection(perfumesQuery);
+
+  // Fetch carousel tiles to get images for selected notes
+  const tilesQuery = useMemoFirebase(() => collection(db, 'carouselTiles'), [db]);
+  const { data: tiles } = useCollection(tilesQuery);
 
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedFamilies, setSelectedFamilies] = useState<string[]>([]);
@@ -77,6 +82,13 @@ function DiscoveryContent() {
     }
   };
 
+  // Find the carousel graphic for the primary selected note
+  const activeTile = useMemo(() => {
+    if (selectedFamilies.length === 0 || !tiles) return null;
+    const primaryFamily = selectedFamilies[0];
+    return tiles.find(t => t.label.toLowerCase().includes(primaryFamily.toLowerCase()));
+  }, [selectedFamilies, tiles]);
+
   const FilterPanel = ({ horizontal = false }: { horizontal?: boolean }) => (
     <div className={cn(
       "bg-white/30 backdrop-blur-2xl border border-white/40 shadow-2xl shadow-primary/5",
@@ -84,7 +96,6 @@ function DiscoveryContent() {
         ? "w-full py-4 px-8 rounded-2xl flex flex-col md:flex-row items-center gap-8" 
         : "p-8 rounded-[2.5rem] space-y-10"
     )}>
-      {/* Olfactory Search */}
       <div className={cn("relative group", horizontal ? "w-full md:w-72" : "space-y-4 w-full")}>
         {!horizontal && <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)]">Olfactory Search</h4>}
         <div className="relative">
@@ -107,7 +118,6 @@ function DiscoveryContent() {
       </div>
 
       <div className={cn("flex flex-col gap-8", horizontal ? "flex-1 md:flex-row md:items-center overflow-hidden" : "w-full")}>
-        {/* Collection Bar */}
         <div className={cn("flex items-center gap-6", horizontal ? "border-l border-primary/10 pl-8 shrink-0" : "flex-col items-start space-y-4")}>
           {!horizontal && <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)]">Collection</h4>}
           <div className="flex flex-wrap gap-4">
@@ -136,7 +146,6 @@ function DiscoveryContent() {
           </div>
         </div>
 
-        {/* Architecture Bar */}
         <div className={cn("flex items-center gap-6", horizontal ? "border-l border-primary/10 pl-8 overflow-hidden" : "flex-col items-start space-y-4")}>
           {!horizontal && <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)]">Architecture</h4>}
           <div className={cn("flex items-center gap-2", horizontal ? "overflow-x-auto no-scrollbar pb-1" : "flex-wrap")}>
@@ -159,7 +168,6 @@ function DiscoveryContent() {
         </div>
       </div>
 
-      {/* Compact Actions */}
       {(selectedFamilies.length > 0 || selectedCategories.length > 0 || searchTerm) && (
         <div className={cn(horizontal ? "pl-6 border-l border-primary/10" : "pt-6 w-full flex justify-center")}>
           <Button 
@@ -182,11 +190,31 @@ function DiscoveryContent() {
 
   return (
     <main className="container mx-auto px-4 py-32">
-      {/* Framed Discovery Header */}
       <div className="mb-12 bg-white/30 backdrop-blur-2xl border border-white/40 shadow-2xl rounded-[3rem] p-12 md:p-16 animate-in fade-in slide-in-from-top-4 duration-1000">
-        <div className="flex flex-col md:flex-row justify-between items-baseline gap-10">
-          <div className="flex flex-col items-start text-left">
-            <h1 className="text-6xl md:text-8xl font-headline tracking-tight leading-[0.85] text-secondary">Discovery <br /> Laboratory</h1>
+        <div className="flex flex-col md:flex-row justify-between items-center gap-10">
+          <div className="flex items-center gap-8 text-left">
+            {/* Carousel Graphic for Selected Note */}
+            {activeTile && (
+              <div className="relative w-20 h-20 md:w-32 md:h-32 rounded-2xl overflow-hidden border border-primary/10 shadow-xl shrink-0 animate-in zoom-in-95 duration-500">
+                <Image 
+                  src={activeTile.url} 
+                  alt={activeTile.label} 
+                  fill 
+                  className="object-cover"
+                />
+              </div>
+            )}
+            
+            <div className="flex flex-col">
+              <h1 className={cn(
+                "font-headline tracking-tight text-secondary transition-all duration-500",
+                selectedFamilies.length > 0 
+                  ? "text-4xl md:text-6xl lowercase" 
+                  : "text-6xl md:text-8xl leading-[0.85]"
+              )}>
+                {selectedFamilies.length > 0 ? selectedFamilies.join(" & ") : "Discovery Laboratory"}
+              </h1>
+            </div>
           </div>
           
           <div className="flex flex-col md:items-end gap-8">
