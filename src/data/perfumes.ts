@@ -23,9 +23,9 @@ export interface Perfume {
 }
 
 export const perfumes: Perfume[] = [
-  // PERFUME OIL & ROLL ON (The Signature 12)
+  // --- PERFUME OIL & ROLL ON ---
   {
-    id: "winter-musk",
+    id: "winter-musk-roll-on",
     name: "Winter Musk Roll On",
     type: "Perfume Oil",
     category: "Perfume Oil & Roll On",
@@ -42,16 +42,16 @@ export const perfumes: Perfume[] = [
     ingredients: ["Jasmine", "Fern", "Moss", "Vetiver", "Musk"]
   },
   {
-    id: "desert-blooms",
+    id: "desert-blooms-roll-on",
     name: "Desert Blooms Roll On",
     type: "Perfume Oil",
     category: "Perfume Oil & Roll On",
     description: "Inspired by rare flowers kissed by sunlight. Bright citrus and mandarin oil lead into a balanced heart of fresh balsamic notes, ending in warm amber and patchouli.",
     maromaUrl: "https://www.maroma.com/product/desert-blooms-perfume-oil/",
     imageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-desert-bloomsm-perfume-oil-10ml-01.webp",
-    topNotes: ["Sparkling Citrus", "Mandarin"],
+    topNotes: ["Mandarin", "Citrus"],
     heartNotes: ["Balsamic Notes"],
-    baseNotes: ["Warm Amber", "Patchouli"],
+    baseNotes: ["Amber", "Patchouli"],
     noteFamilies: ["Warm", "Citrus"],
     warmth: 80, freshness: 70, sweetness: 20, earthiness: 60,
     season: ["Spring", "Summer"], mood: ["Radiant", "Uplifting"], occasion: ["Daytime"],
@@ -59,16 +59,16 @@ export const perfumes: Perfume[] = [
     ingredients: ["Mandarin", "Balsamic Notes", "Amber", "Patchouli"]
   },
   {
-    id: "spring-rose",
+    id: "spring-rose-roll-on",
     name: "Spring Rose Roll On",
     type: "Perfume Oil",
     category: "Perfume Oil & Roll On",
     description: "Bright, floral, and quietly powerful. Opens with sparkling citrus and light geranium, unfolding into rose absolute and green herbs, grounded by earthy vetiver.",
     maromaUrl: "https://www.maroma.com/product/spring-rose-roll-on-perfume-oil/",
     imageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-spring-rose-roll-on-perfume-oil-01.webp",
-    topNotes: ["Sparkling Citrus", "Geranium"],
+    topNotes: ["Citrus", "Geranium"],
     heartNotes: ["Rose Absolute", "Green Herbs"],
-    baseNotes: ["Earthy Vetiver", "Woods"],
+    baseNotes: ["Vetiver", "Woods"],
     noteFamilies: ["Floral", "Fresh"],
     warmth: 40, freshness: 85, sweetness: 45, earthiness: 60,
     season: ["Spring"], mood: ["Uplifting", "Elegant"], occasion: ["Daytime"],
@@ -76,15 +76,15 @@ export const perfumes: Perfume[] = [
     ingredients: ["Geranium", "Rose", "Vetiver", "Citrus"]
   },
   {
-    id: "mystical-sandal",
+    id: "mystical-sandal-roll-on",
     name: "Mystical Sandal Roll On",
     type: "Perfume Oil",
     category: "Perfume Oil & Roll On",
     description: "A quiet moment of inner delight. Vibrant citrus leads to a soft heart of rose, finishing with a warm, musky, and woody embrace of authentic sandalwood.",
     maromaUrl: "https://www.maroma.com/product/mystical-sandal-roll-on-perfume-oil/",
     imageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-mystic-sandal-roll-on-perfume-oil-01.webp",
-    topNotes: ["Fresh Citrus"],
-    heartNotes: ["Soft Rose"],
+    topNotes: ["Citrus"],
+    heartNotes: ["Rose"],
     baseNotes: ["Sandalwood", "Amber"],
     noteFamilies: ["Woody", "Earthy"],
     warmth: 85, freshness: 25, sweetness: 30, earthiness: 70,
@@ -93,14 +93,14 @@ export const perfumes: Perfume[] = [
     ingredients: ["Amyris", "Cedarwood", "Lemon", "Rose"]
   },
   {
-    id: "vanilla-passion",
+    id: "vanilla-passion-roll-on",
     name: "Vanilla Passion Roll On",
     type: "Perfume Oil",
     category: "Perfume Oil & Roll On",
     description: "Soft, warm, and irresistibly comforting. Creamy vanilla and sweet citrus emerge into warm spices of cinnamon and clove, with a base of smooth vanilla bean.",
     maromaUrl: "https://www.maroma.com/product/vanilla-passion-roll-on-perfume-oil/",
     imageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-vanilla-passion-roll-on-perfume-oil-01.webp",
-    topNotes: ["Sweet Citrus"],
+    topNotes: ["Vanilla Fruit", "Citrus"],
     heartNotes: ["Cinnamon", "Clove"],
     baseNotes: ["Vanilla Bean", "Amber"],
     noteFamilies: ["Gourmand", "Sweet"],
@@ -110,7 +110,7 @@ export const perfumes: Perfume[] = [
     ingredients: ["Vanilla", "Cinnamon", "Clove", "Citrus"]
   },
   {
-    id: "night-blossom",
+    id: "night-blossom-roll-on",
     name: "Night Blossom Roll On",
     type: "Perfume Oil",
     category: "Perfume Oil & Roll On",
@@ -127,14 +127,14 @@ export const perfumes: Perfume[] = [
     ingredients: ["Rose", "Tuberose", "Olibanum", "Guaiac Wood"]
   },
   {
-    id: "opium-flower",
+    id: "opium-flower-roll-on",
     name: "Opium Flower Roll On",
     type: "Perfume Oil",
     category: "Perfume Oil & Roll On",
     description: "Daring and sensual bold oriental floral. Warm cinnamon and exotic spice draw you into a heart of crimson rose and myrrh, with a smoldering base of cedarwood.",
     maromaUrl: "https://www.maroma.com/product/opium-flower-roll-on-perfume-oil/",
     imageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-opium-flower-roll-on-perfume-oil-01.webp",
-    topNotes: ["Warm Cinnamon", "Spice"],
+    topNotes: ["Cinnamon", "Spice"],
     heartNotes: ["Crimson Rose", "Myrrh"],
     baseNotes: ["Cedarwood", "Amber"],
     noteFamilies: ["Spice", "Floral"],
@@ -144,7 +144,7 @@ export const perfumes: Perfume[] = [
     ingredients: ["Cedarwood", "Mandarin", "Patchouli", "Cinnamon", "Myrrh", "Rose"]
   },
   {
-    id: "cranberry-mist",
+    id: "cranberry-mist-roll-on",
     name: "Cranberry Mist Roll On",
     type: "Perfume Oil",
     category: "Perfume Oil & Roll On",
@@ -161,7 +161,7 @@ export const perfumes: Perfume[] = [
     ingredients: ["Cassia", "Orange", "Vanilla", "Black Cherry", "Moss"]
   },
   {
-    id: "night-jasmine",
+    id: "night-jasmine-roll-on",
     name: "Night Jasmine Roll On",
     type: "Perfume Oil",
     category: "Perfume Oil & Roll On",
@@ -178,7 +178,7 @@ export const perfumes: Perfume[] = [
     ingredients: ["Cananga", "Elemi", "Jasmine", "Musk"]
   },
   {
-    id: "strawberry-blush",
+    id: "strawberry-blush-roll-on",
     name: "Strawberry Blush Roll On",
     type: "Perfume Oil",
     category: "Perfume Oil & Roll On",
@@ -186,8 +186,8 @@ export const perfumes: Perfume[] = [
     maromaUrl: "https://www.maroma.com/product/strawberry-blush-roll-on-perfume-oil/",
     imageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-strawberry-blush-roll-on-perfume-oil-01.webp",
     topNotes: ["Sweet Orange"],
-    heartNotes: ["Peach Nectar"],
-    baseNotes: ["Sweet Mango"],
+    heartNotes: ["Peach"],
+    baseNotes: ["Mango"],
     noteFamilies: ["Fruity", "Sweet"],
     warmth: 40, freshness: 80, sweetness: 95, earthiness: 10,
     season: ["Spring", "Summer"], mood: ["Playful", "Joyful"], occasion: ["Daytime"],
@@ -195,14 +195,14 @@ export const perfumes: Perfume[] = [
     ingredients: ["Lavandin", "Palmarosa", "Sweet Orange", "Peach", "Mango"]
   },
   {
-    id: "cherry-blossom-oil",
+    id: "cherry-blossom-roll-on",
     name: "Cherry Blossom Roll On",
     type: "Perfume Oil",
     category: "Perfume Oil & Roll On",
     description: "Romantic and gently uplifting. Sparkling bergamot and pink rose bloom over a velvety base of tonka bean and smooth vanilla.",
     maromaUrl: "https://www.maroma.com/product/cherry-blossom-roll-on-perfume-oil/",
     imageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-cherry-blossom-roll-on-perfume-oil-01.webp",
-    topNotes: ["Bergamot", "Citrus Zest"],
+    topNotes: ["Bergamot"],
     heartNotes: ["Pink Rose", "Geranium"],
     baseNotes: ["Tonka Bean", "Vanilla"],
     noteFamilies: ["Floral", "Fresh"],
@@ -212,76 +212,183 @@ export const perfumes: Perfume[] = [
     ingredients: ["Bergamot", "Geranium", "Tonka Bean", "Rose", "Vanilla"]
   },
   {
-    id: "exotic-patchouli",
+    id: "exotic-patchouli-roll-on",
     name: "Exotic Patchouli Roll On",
     type: "Perfume Oil",
     category: "Perfume Oil & Roll On",
     description: "Rich, earthy, and deeply grounding. Sun-warmed soil sets the tone, giving way to smooth balsamic warmth and a lasting woody intensity.",
     maromaUrl: "https://www.maroma.com/product/exotic-patchouli-roll-on-perfume-oil/",
     imageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/exotic-patchouliroll-on-p-scaled.webp",
-    topNotes: ["Dry Earthy"],
-    heartNotes: ["Balsamic"],
-    baseNotes: ["Woods"],
+    topNotes: ["Earthy Notes"],
+    heartNotes: ["Patchouli"],
+    baseNotes: ["Himalayan Cedarwood"],
     noteFamilies: ["Earthy", "Woody"],
     warmth: 80, freshness: 20, sweetness: 10, earthiness: 95,
     season: ["Autumn", "Winter"], mood: ["Grounding", "Meditative"], occasion: ["Meditation"],
     price: "₹450.00",
     ingredients: ["Himalayan Cedarwood", "Indian Tulsi", "Patchouli"]
   },
-
-  // SOLID PERFUME
   {
-    id: "solid-mystic-sandal",
+    id: "golden-amber-roll-on",
+    name: "Golden Amber Roll On",
+    type: "Perfume Oil",
+    category: "Perfume Oil & Roll On",
+    description: "Radiant and grounding. Rich fruity citrus opens into a tropical floral heart, settling into smooth woody amber and labdanum.",
+    maromaUrl: "https://www.maroma.com/product/golden-amber-roll-on-perfume-oil/",
+    imageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-golden-amber-roll-on-perfume-oil-01.webp",
+    topNotes: ["Citrus"],
+    heartNotes: ["Tropical Floral"],
+    baseNotes: ["Amber", "Labdanum"],
+    noteFamilies: ["Warm", "Resinous"],
+    warmth: 90, freshness: 30, sweetness: 50, earthiness: 60,
+    season: ["Autumn"], mood: ["Radiant", "Calm"], occasion: ["Evening"],
+    price: "₹450.00",
+    ingredients: ["Cypriol", "Labdanum", "Orange"]
+  },
+
+  // --- SOLID PERFUME ---
+  {
+    id: "solid-perfume-mystic-sandal",
     name: "Solid Perfume - Mystic Sandal",
     type: "Solid Perfume",
     category: "Solid Perfume",
-    description: "A compact, long-lasting solid balm that captures the meditative essence of sandalwood. Perfect for travel and subtle re-application.",
+    description: "A compact, long-lasting solid balm version of the classic Mystic Sandal. Perfect for travel and subtle re-application.",
     maromaUrl: "https://www.maroma.com/product/solid-perfume-mystic-sandal-8gms/",
     imageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-mystic-sandal-roll-on-perfume-oil-01.webp",
     topNotes: ["Citrus"], heartNotes: ["Rose"], baseNotes: ["Sandalwood"],
     noteFamilies: ["Woody"],
     warmth: 80, freshness: 30, sweetness: 20, earthiness: 70,
-    season: ["All Seasons"], mood: ["Meditative"], occasion: ["Daytime"],
+    season: ["All Seasons"], mood: ["Meditative"], occasion: ["Travel"],
     price: "₹350.00",
     ingredients: ["Beeswax", "Sandalwood", "Coconut Oil"]
   },
+  {
+    id: "solid-perfume-opium-flower",
+    name: "Solid Perfume - Opium Flower",
+    type: "Solid Perfume",
+    category: "Solid Perfume",
+    description: "The bold, oriental warmth of Opium Flower in a skin-nourishing solid base.",
+    maromaUrl: "https://www.maroma.com/product/solid-perfume-opium-flower-8gms/",
+    imageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-opium-flower-roll-on-perfume-oil-01.webp",
+    topNotes: ["Spice"], heartNotes: ["Rose"], baseNotes: ["Myrrh"],
+    noteFamilies: ["Spice", "Floral"],
+    warmth: 95, freshness: 15, sweetness: 40, earthiness: 75,
+    season: ["Winter"], mood: ["Bold"], occasion: ["Evening"],
+    price: "₹350.00",
+    ingredients: ["Beeswax", "Myrrh", "Spice Oils"]
+  },
+  {
+    id: "solid-perfume-wild-pomegranate",
+    name: "Solid Perfume - Wild Pomegranate",
+    type: "Solid Perfume",
+    category: "Solid Perfume",
+    description: "A succulent, fruity solid perfume that lingers with the tart sweetness of red cherry and green apple.",
+    maromaUrl: "https://www.maroma.com/product/solid-perfume-wild-pomegranate-8gms/",
+    imageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-wild-pomegranate-roll-on-perfume-oil-01.webp",
+    topNotes: ["Red Cherry"], heartNotes: ["Peach"], baseNotes: ["Green Apple"],
+    noteFamilies: ["Fruity"],
+    warmth: 35, freshness: 85, sweetness: 90, earthiness: 10,
+    season: ["Summer"], mood: ["Playful"], occasion: ["Daytime"],
+    price: "₹350.00",
+    ingredients: ["Beeswax", "Fruit Essences"]
+  },
 
-  // AROMATHERAPY
+  // --- AROMATHERAPY ---
   {
     id: "aromatherapy-pulse-inspire",
     name: "Aromatherapy Pulse Point - Inspire",
     type: "Pulse Point Roll On",
     category: "Aromatherapy",
-    description: "A functional aromatherapy blend designed to spark creativity and focus. Applied to pulse points for immediate sensory impact.",
+    description: "Spark creativity and focus with a blend of Lemon and Frankincense. Designed for immediate sensory impact.",
     maromaUrl: "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-inspire-10ml/",
     imageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-men-elevate-cedar-lavender-solid-deodorant-50gm-01.webp",
     topNotes: ["Lemon"], heartNotes: ["Rosemary"], baseNotes: ["Frankincense"],
-    noteFamilies: ["Herbal", "Citrus"],
+    noteFamilies: ["Citrus", "Herbal"],
     warmth: 50, freshness: 90, sweetness: 10, earthiness: 40,
-    season: ["All Seasons"], mood: ["Inspirational"], occasion: ["Study", "Intention Setting"],
+    season: ["All Seasons"], mood: ["Inspirational"], occasion: ["Study"],
     price: "₹550.00",
-    ingredients: ["Lemon", "Rosemary", "Frankincense", "Jojoba"]
+    ingredients: ["Lemon", "Rosemary", "Frankincense"]
+  },
+  {
+    id: "aromatherapy-pulse-recharge",
+    name: "Aromatherapy Pulse Point - Recharge",
+    type: "Pulse Point Roll On",
+    category: "Aromatherapy",
+    description: "Revitalize your energy with zesty Peppermint and Orange. The perfect pick-me-up for a long day.",
+    maromaUrl: "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-recharge-10ml/",
+    imageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-men-elevate-cedar-lavender-solid-deodorant-50gm-01.webp",
+    topNotes: ["Peppermint"], heartNotes: ["Lemon"], baseNotes: ["Cedarwood"],
+    noteFamilies: ["Fresh", "Minty"],
+    warmth: 40, freshness: 95, sweetness: 20, earthiness: 50,
+    season: ["All Seasons"], mood: ["Energizing"], occasion: ["Afternoon"],
+    price: "₹550.00",
+    ingredients: ["Peppermint", "Orange", "Cedarwood"]
+  },
+  {
+    id: "aromatherapy-pulse-stressaway",
+    name: "Aromatherapy Pulse Point - Stressaway",
+    type: "Pulse Point Roll On",
+    category: "Aromatherapy",
+    description: "Calm the mind and soothe the spirit with Lavender and Bergamot.",
+    maromaUrl: "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-stressaway-10ml/",
+    imageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-men-elevate-cedar-lavender-solid-deodorant-50gm-01.webp",
+    topNotes: ["Bergamot"], heartNotes: ["Lavender"], baseNotes: ["Ylang Ylang"],
+    noteFamilies: ["Floral", "Calm"],
+    warmth: 50, freshness: 80, sweetness: 40, earthiness: 30,
+    season: ["All Seasons"], mood: ["Calm"], occasion: ["Evening"],
+    price: "₹550.00",
+    ingredients: ["Lavender", "Bergamot", "Ylang Ylang"]
   },
 
-  // EAU DE TOILETTE / PARFUM
+  // --- EAU DE TOILETTE ---
   {
-    id: "olibanum-citrus-parfum",
-    name: "Olibanum Citrus Perfume",
-    type: "Eau de Parfum",
+    id: "cedar-lavender-perfume-men",
+    name: "Cedar Lavender Perfume for Men",
+    type: "Eau de Toilette",
     category: "Eau de Toilette",
-    description: "A sophisticated, high-projection perfume that balances the ancient resonance of Olibanum with modern, zesty citrus notes.",
+    description: "A classic, sophisticated masculine scent that blends the freshness of high-altitude lavender with the strength of Himalayan cedarwood.",
+    maromaUrl: "https://www.maroma.com/product/natural-cedar-lavender-perfume-for-men-10ml/",
+    imageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-cedar-lavender-men-100-natural-hair-body-wash-henna-leaf-fenugreek-220ml-01.webp",
+    topNotes: ["Lavender"], heartNotes: ["Geranium"], baseNotes: ["Cedarwood"],
+    noteFamilies: ["Woody", "Herbal"],
+    warmth: 60, freshness: 85, sweetness: 10, earthiness: 70,
+    season: ["Spring", "Autumn"], mood: ["Sophisticated"], occasion: ["Work"],
+    price: "₹1,250.00",
+    ingredients: ["Lavender", "Himalayan Cedarwood", "Geranium"]
+  },
+  {
+    id: "tonka-vetiver-perfume-men",
+    name: "Tonka Vetiver Perfume for Men",
+    type: "Eau de Toilette",
+    category: "Eau de Toilette",
+    description: "A deep, smoky Vetiver balanced by the creamy, gourmand sweetness of Tonka Bean.",
+    maromaUrl: "https://www.maroma.com/product/natural-tonka-vetiver-perfume-for-men-10ml/",
+    imageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-men-elevate-cedar-lavender-solid-deodorant-50gm-01.webp",
+    topNotes: ["Citrus"], heartNotes: ["Smoky Vetiver"], baseNotes: ["Tonka Bean"],
+    noteFamilies: ["Woody", "Gourmand"],
+    warmth: 75, freshness: 40, sweetness: 50, earthiness: 85,
+    season: ["Autumn", "Winter"], mood: ["Resilient"], occasion: ["Formal"],
+    price: "₹1,250.00",
+    ingredients: ["Vetiver", "Tonka Bean", "Bergamot"]
+  },
+  {
+    id: "olibanum-citrus-perfume-men",
+    name: "Olibanum Citrus Perfume",
+    type: "Eau de Toilette",
+    category: "Eau de Toilette",
+    description: "Ancient resin meets modern zest. A bright, marine opening that yields to a sacred heart of frankincense.",
     maromaUrl: "https://www.maroma.com/product/natural-olibanum-citrus-perfume-for-men-10ml-2/",
     imageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-olibanum-citrus-men-100-natural-hair-body-wash-henna-leaf-fenugreek-220ml-01.webp",
-    topNotes: ["Lemon", "Citrus Zest"], heartNotes: ["Marine", "Ozonic"], baseNotes: ["Olibanum", "Balsamic"],
+    topNotes: ["Lemon", "Marine"], heartNotes: ["Ozonic"], baseNotes: ["Olibanum"],
     noteFamilies: ["Citrus", "Marine", "Resinous"],
     warmth: 45, freshness: 95, sweetness: 15, earthiness: 40,
-    season: ["Spring", "Summer"], mood: ["Uplifting", "Clean"], occasion: ["Daytime"],
+    season: ["Summer"], mood: ["Clean"], occasion: ["Daytime"],
     price: "₹1,250.00",
     ingredients: ["Lemon", "Olibanum", "Bergamot"]
   }
 ];
 
-export const noteCategories = ["Woody", "Floral", "Citrus", "Spice", "Fresh", "Earthy", "Resinous", "Gourmand", "Sweet", "Herbal", "Marine"];
+export const noteCategories = ["Woody", "Floral", "Citrus", "Spice", "Fresh", "Earthy", "Resinous", "Gourmand", "Sweet", "Herbal", "Marine", "Minty"];
 export const ingredientsList = [
   "Amyris", "Aloe Vera", "Balsam Copaiba", "Basil", "Benzoin", "Bergamot", "Bitter Orange", 
   "Cananga", "Cardamom", "Cassia", "Cedarwood", "Chamomile", "Cinnamon", 
@@ -291,9 +398,9 @@ export const ingredientsList = [
   "Lavender", "Lemon", "Lime", "Mandarin", "Neroli", "Nutmeg", "Olibanum", 
   "Orange", "Palmarosa", "Patchouli", "Peppermint", "Petitgrain", "Rockrose", 
   "Rose", "Rosemary", "Sandalwood", "Shiu", "Spikenard", "Sweet Orange", 
-  "Tonka Bean", "Vanilla", "Vetiver", "Ylang Ylang", "Fern", "Moss", "Peach", "Mango", "Myrrh"
+  "Tonka Bean", "Vanilla", "Vetiver", "Ylang Ylang", "Fern", "Moss", "Peach", "Mango", "Myrrh", "Rice Bran", "Sunflower", "Coconut Oil"
 ];
-export const moods = ["Grounding", "Calm", "Uplifting", "Romantic", "Meditative", "Mysterious", "Bold", "Sensual", "Inspirational", "Resilient", "Cheerful", "Alluring", "Intoxicating"];
+export const moods = ["Grounding", "Calm", "Uplifting", "Romantic", "Meditative", "Mysterious", "Bold", "Sensual", "Inspirational", "Resilient", "Cheerful", "Alluring", "Intoxicating", "Energizing", "Sophisticated", "Clean"];
 export const seasons = ["Spring", "Summer", "Autumn", "Winter", "All Seasons"];
-export const occasions = ["Meditation", "Evening", "Morning Ritual", "Night", "Formal", "Outdoor", "Intention Setting", "Study", "Daytime", "Introspection"];
+export const occasions = ["Meditation", "Evening", "Morning Ritual", "Night", "Formal", "Outdoor", "Intention Setting", "Study", "Daytime", "Introspection", "Travel", "Afternoon", "Work"];
 export const categoryList = ["Perfume Oil & Roll On", "Solid Perfume", "Aromatherapy", "Eau de Toilette"];
