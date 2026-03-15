@@ -29,7 +29,6 @@ function DiscoveryContent() {
 
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedFamilies, setSelectedFamilies] = useState<string[]>([]);
-  const [selectedMoods, setSelectedMoods] = useState<string[]>([]);
   const [selectedIngredients, setSelectedIngredients] = useState<string[]>([]);
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
 
@@ -43,9 +42,12 @@ function DiscoveryContent() {
 
   const filteredPerfumes = useMemo(() => {
     if (!perfumes) return [];
-    return perfumes.filter(perfume => {
-      // 1. Prepare keywords from search term
-      // Split by common delimiters and spaces, filter out empty strings
+
+    // 1. Deduplicate by Name to prevent visual repetition if data is messy
+    const uniquePerfumes = Array.from(new Map(perfumes.map(p => [p.name, p])).values());
+
+    return uniquePerfumes.filter(perfume => {
+      // 2. Prepare keywords from search term (split by spaces and special characters)
       const searchKeywords = searchTerm.toLowerCase().split(/[\s&%]+/).filter(k => k.length > 0);
       
       const name = perfume.name || "";
@@ -63,11 +65,11 @@ function DiscoveryContent() {
         ...ing
       ].join(" ").toLowerCase();
 
-      // 2. Logic: Product must match ALL keywords in the search string
+      // 3. Logic: Product must match ALL keywords in the search string
       const matchesSearch = searchKeywords.length === 0 || 
                             searchKeywords.every(keyword => allText.includes(keyword));
       
-      // 3. Logic: Filter by sidebars (Category, Family, Mood, Ingredient)
+      // 4. Logic: Filter by sidebars (Category, Family, Mood, Ingredient)
       const matchesFamily = selectedFamilies.length === 0 || 
                             selectedFamilies.some(f => families.includes(f));
       
@@ -106,7 +108,7 @@ function DiscoveryContent() {
         </div>
       </div>
 
-      <Accordion type="multiple" defaultValue={["categories", "families", "ingredients"]}>
+      <Accordion type="multiple" defaultValue={["categories", "families"]}>
         <AccordionItem value="categories" className="border-primary/20">
           <AccordionTrigger className="text-xs uppercase tracking-[0.2em] font-bold hover:no-underline text-secondary">Collection</AccordionTrigger>
           <AccordionContent>
@@ -167,13 +169,12 @@ function DiscoveryContent() {
         </AccordionItem>
       </Accordion>
 
-      {(selectedFamilies.length > 0 || selectedMoods.length > 0 || selectedIngredients.length > 0 || selectedCategories.length > 0 || searchTerm) && (
+      {(selectedFamilies.length > 0 || selectedIngredients.length > 0 || selectedCategories.length > 0 || searchTerm) && (
         <Button 
           variant="ghost" 
           className="text-xs uppercase tracking-widest text-secondary p-0 h-auto hover:bg-transparent hover:text-primary"
           onClick={() => {
             setSelectedFamilies([]);
-            setSelectedMoods([]);
             setSelectedIngredients([]);
             setSelectedCategories([]);
             setSearchTerm("");
@@ -195,7 +196,7 @@ function DiscoveryContent() {
         </div>
         <div className="flex items-center gap-4">
           <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">
-            {isLoading ? "Loading Collection..." : `${filteredPerfumes.length} ${filteredPerfumes.length === 1 ? 'Product' : 'Products'} found`}
+            {isLoading ? "Loading Collection..." : `${filteredPerfumes.length} unique products`}
           </p>
           <Sheet>
             <SheetTrigger asChild>
@@ -232,13 +233,12 @@ function DiscoveryContent() {
             </div>
           ) : (
             <div className="py-32 text-center border border-dashed border-primary/20 bg-white/30 backdrop-blur-sm animate-in zoom-in-95 duration-500">
-              <p className="text-2xl italic text-muted-foreground mb-8 font-headline">No products match your current sensory selection.</p>
+              <p className="text-2xl italic text-muted-foreground mb-8 font-headline">No unique products match your current selection.</p>
               <Button 
                 variant="outline" 
                 className="text-primary border-primary rounded-none uppercase tracking-widest text-[10px] px-10 h-14 hover:bg-primary hover:text-white"
                 onClick={() => {
                   setSelectedFamilies([]);
-                  setSelectedMoods([]);
                   setSelectedIngredients([]);
                   setSelectedCategories([]);
                   setSearchTerm("");
