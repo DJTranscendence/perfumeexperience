@@ -197,46 +197,30 @@ function DiscoveryContent() {
 
   return (
     <main className="container mx-auto px-4 py-32">
-      <div className="flex flex-col md:flex-row justify-between items-baseline mb-12 gap-6 animate-in fade-in slide-in-from-top-4 duration-1000">
-        <div className="flex flex-col items-start">
-          <span className="text-[11px] uppercase tracking-[0.5em] text-primary font-bold mb-4 block drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]">The Maroma Archive</span>
-          <h1 className="text-6xl md:text-8xl font-headline tracking-normal leading-[0.9]">Discovery <br /> Laboratory</h1>
-        </div>
-        <div className="flex items-center gap-6">
-          <div className="text-right hidden sm:block">
-            <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold mb-1">
-              Currently Cataloged
-            </p>
-            <p className="text-2xl font-headline italic text-primary drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)]">
-              {isLoading ? "..." : `${filteredPerfumes.length} unique essences`}
-            </p>
+      {/* Framed Discovery Header */}
+      <div className="mb-12 bg-white/30 backdrop-blur-2xl border border-white/40 shadow-2xl rounded-[2.5rem] p-10 md:p-12 animate-in fade-in slide-in-from-top-4 duration-1000">
+        <div className="flex flex-col md:flex-row justify-between items-baseline gap-8">
+          <div className="flex flex-col items-start">
+            <span className="text-[11px] uppercase tracking-[0.5em] text-primary font-bold mb-6 block drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]">The Maroma Archive</span>
+            <h1 className="text-6xl md:text-8xl font-headline tracking-tight leading-[0.85] text-secondary">Discovery <br /> Laboratory</h1>
           </div>
           
-          <Button 
-            onClick={() => setShowFilters(!showFilters)}
-            variant="outline" 
-            className="hidden md:flex border-primary/20 text-primary rounded-full h-12 px-8 uppercase tracking-[0.3em] text-[10px] bg-white/50 backdrop-blur-md shadow-lg transition-all hover:bg-primary hover:text-white group"
-          >
-            {showFilters ? <ChevronUp className="w-4 h-4 mr-2" /> : <Filter className="w-4 h-4 mr-2 group-hover:scale-110 transition-transform" />}
-            {showFilters ? "Close Laboratory" : "Explore Library"}
-          </Button>
-
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button variant="outline" className="md:hidden border-primary/20 text-primary rounded-full h-12 px-8 uppercase tracking-[0.3em] text-[10px] bg-white/50 backdrop-blur-md shadow-lg">
-                <Filter className="w-4 h-4 mr-2" />
-                Refine
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="left" className="bg-background/95 backdrop-blur-2xl w-full sm:max-w-md border-r-primary/10 p-0 overflow-hidden">
-              <div className="h-full overflow-y-auto p-8">
-                <SheetHeader className="mb-12">
-                  <SheetTitle className="font-headline text-4xl">Laboratory Filters</SheetTitle>
-                </SheetHeader>
-                <FilterPanel />
-              </div>
-            </SheetContent>
-          </Sheet>
+          <div className="flex flex-col md:items-end gap-6">
+            <div className="text-left md:text-right">
+              <p className="text-2xl md:text-3xl font-headline italic text-primary drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)]">
+                {isLoading ? "Consulting Archives..." : `${filteredPerfumes.length} Unique Fragrances Found`}
+              </p>
+            </div>
+            
+            <Button 
+              onClick={() => setShowFilters(!showFilters)}
+              variant="outline" 
+              className="border-primary/20 text-primary rounded-full h-14 px-10 uppercase tracking-[0.3em] text-[10px] bg-white/50 backdrop-blur-md shadow-lg transition-all hover:bg-primary hover:text-white group font-bold"
+            >
+              {showFilters ? <ChevronUp className="w-4 h-4 mr-2" /> : <Filter className="w-4 h-4 mr-2 group-hover:scale-110 transition-transform" />}
+              {showFilters ? "Close Discovery Lab" : "Refine Selection"}
+            </Button>
+          </div>
         </div>
       </div>
 
@@ -246,6 +230,26 @@ function DiscoveryContent() {
           <FilterPanel horizontal />
         </div>
       )}
+
+      {/* MOBILE SHEET TRIGGER (Kept for responsive continuity) */}
+      <div className="md:hidden flex justify-end mb-8">
+        <Sheet>
+          <SheetTrigger asChild>
+            <Button variant="outline" className="border-primary/20 text-primary rounded-full h-12 px-8 uppercase tracking-[0.3em] text-[10px] bg-white/50 backdrop-blur-md shadow-lg">
+              <Filter className="w-4 h-4 mr-2" />
+              Laboratory Refinement
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="left" className="bg-background/95 backdrop-blur-2xl w-full sm:max-w-md border-r-primary/10 p-0 overflow-hidden">
+            <div className="h-full overflow-y-auto p-8">
+              <SheetHeader className="mb-12">
+                <SheetTitle className="font-headline text-4xl">Laboratory Filters</SheetTitle>
+              </SheetHeader>
+              <FilterPanel />
+            </div>
+          </SheetContent>
+        </Sheet>
+      </div>
       
       <div className="flex flex-col gap-12">
         <div className="flex-1">
