@@ -1,3 +1,4 @@
+
 [
   {
     "name": "Winter Musk Roll On",
@@ -168,6 +169,102 @@
     "ingredients": ["Benzoin", "Lime", "Tonka Bean"]
   },
   {
+    "name": "Lavender Roll On",
+    "url": "https://www.maroma.com/product/maroma-perfume-lavender-10ml/",
+    "image": "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-lavender-roll-on-perfume-oil-01.webp",
+    "description": "A timeless herbal classic. Fresh, floral, and deeply relaxing, capturing the essence of lavender fields at sunset.",
+    "category": "Perfume Oil & Roll On",
+    "warmth": 40,
+    "freshness": 85,
+    "sweetness": 20,
+    "earthiness": 30,
+    "ingredients": ["Lavender", "Bergamot", "Moss"]
+  },
+  {
+    "name": "Sandalwood Roll On",
+    "url": "https://www.maroma.com/product/maroma-perfume-sandalwood-10ml/",
+    "image": "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-mystic-sandal-roll-on-perfume-oil-01.webp",
+    "description": "Spiritual and deep. A rich, creamy wood scent that resonates with ancient wisdom and inner strength.",
+    "category": "Perfume Oil & Roll On",
+    "warmth": 85,
+    "freshness": 25,
+    "sweetness": 30,
+    "earthiness": 70,
+    "ingredients": ["Sandalwood", "Cedarwood", "Amyris"]
+  },
+  {
+    "name": "Vetiver Roll On",
+    "url": "https://www.maroma.com/product/maroma-perfume-vetiver-10ml/",
+    "image": "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-vetiver-roll-on-perfume-oil-01.webp",
+    "description": "Smoky, earthy, and powerful. Rooted in the soil, this scent provides an uncompromising foundation of character.",
+    "category": "Perfume Oil & Roll On",
+    "warmth": 70,
+    "freshness": 35,
+    "sweetness": 15,
+    "earthiness": 95,
+    "ingredients": ["Vetiver", "Patchouli", "Black Pepper"]
+  },
+  {
+    "name": "Olibanum Citrus Roll On",
+    "url": "https://www.maroma.com/product/natural-olibanum-citrus-perfume-for-men-10ml-2/",
+    "image": "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-olibanum-citrus-men-100-natural-hair-body-wash-henna-leaf-fenugreek-220ml-01.webp",
+    "description": "Bright, zesty citrus notes blended with the sacred warmth of Olibanum resin for clarity and revitalization.",
+    "category": "Perfume Oil & Roll On",
+    "warmth": 45,
+    "freshness": 90,
+    "sweetness": 20,
+    "earthiness": 40,
+    "ingredients": ["Lemon", "Olibanum", "Bergamot"]
+  },
+  {
+    "name": "Summer Berries Roll On",
+    "url": "https://www.maroma.com/product/summer-berries-roll-on-perfume-oil/",
+    "image": "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-summer-berries-roll-on-perfume-oil-01.webp",
+    "description": "A warm, sun-kissed blend capturing the essence of ripe summer berries and honeyed sweetness.",
+    "category": "Perfume Oil & Roll On",
+    "warmth": 75,
+    "freshness": 60,
+    "sweetness": 90,
+    "earthiness": 20,
+    "ingredients": ["Orange", "Vanilla", "Melon"]
+  },
+  {
+    "name": "Patchouli Roll On",
+    "url": "https://www.maroma.com/product/maroma-perfume-patchouli-10ml/",
+    "image": "https://www.maroma.com/wp-content/uploads/2025/08/exotic-patchouliroll-on-p-scaled.webp",
+    "description": "Deep, earthy, and unmistakable. Pure Patchouli essential oil creates a scent that is both primal and spiritual.",
+    "category": "Perfume Oil & Roll On",
+    "warmth": 75,
+    "freshness": 30,
+    "sweetness": 20,
+    "earthiness": 90,
+    "ingredients": ["Patchouli", "Cedarwood"]
+  },
+  {
+    "name": "Jasmine Roll On",
+    "url": "https://www.maroma.com/product/maroma-perfume-jasmine-10ml/",
+    "image": "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-night-jasmine-roll-on-perfume-oil-01.webp",
+    "description": "The pure essence of Indian Jasmine. Intoxicating, floral, and deeply romantic.",
+    "category": "Perfume Oil & Roll On",
+    "warmth": 50,
+    "freshness": 70,
+    "sweetness": 60,
+    "earthiness": 25,
+    "ingredients": ["Jasmine", "Ylang Ylang"]
+  },
+  {
+    "name": "Rose Roll On",
+    "url": "https://www.maroma.com/product/maroma-perfume-rose-10ml/",
+    "image": "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-spring-rose-roll-on-perfume-oil-01.webp",
+    "description": "A classic, elegant Rose fragrance that captures the dewy freshness of a garden in the morning.",
+    "category": "Perfume Oil & Roll On",
+    "warmth": 55,
+    "freshness": 65,
+    "sweetness": 60,
+    "earthiness": 30,
+    "ingredients": ["Rose", "Geranium", "Bergamot"]
+  },
+  {
     "name": "Solid Perfume - Mystic Sandal",
     "url": "https://www.maroma.com/product/solid-perfume-mystic-sandal-8gms/",
     "image": "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-mystic-sandal-roll-on-perfume-oil-01.webp",
@@ -192,6 +289,54 @@
     "ingredients": ["Beeswax", "Myrrh", "Spice Oils"]
   },
   {
+    "name": "Solid Perfume - Wild Pomegranate",
+    "url": "https://www.maroma.com/product/solid-perfume-wild-pomegranate-8gms/",
+    "image": "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-wild-pomegranate-roll-on-perfume-oil-01.webp",
+    "description": "A succulent, fruity solid perfume that lingers with tart sweetness.",
+    "category": "Solid Perfume",
+    "warmth": 35,
+    "freshness": 85,
+    "sweetness": 90,
+    "earthiness": 10,
+    "ingredients": ["Beeswax", "Red Cherry", "Peach"]
+  },
+  {
+    "name": "Solid Perfume - Summer Berries",
+    "url": "https://www.maroma.com/product/solid-perfume-summer-berries-8gms/",
+    "image": "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-summer-berries-roll-on-perfume-oil-01.webp",
+    "description": "A sun-kissed fruity balm capturing the essence of ripe summer berries.",
+    "category": "Solid Perfume",
+    "warmth": 75,
+    "freshness": 60,
+    "sweetness": 90,
+    "earthiness": 20,
+    "ingredients": ["Beeswax", "Orange", "Vanilla"]
+  },
+  {
+    "name": "Solid Perfume - Strawberry Blush",
+    "url": "https://www.maroma.com/product/solid-perfume-strawberry-blush-8gms/",
+    "image": "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-strawberry-blush-roll-on-perfume-oil-01.webp",
+    "description": "Playful and elegant strawberry essence in a convenient solid format.",
+    "category": "Solid Perfume",
+    "warmth": 40,
+    "freshness": 80,
+    "sweetness": 95,
+    "earthiness": 10,
+    "ingredients": ["Beeswax", "Strawberry", "Peach"]
+  },
+  {
+    "name": "Solid Perfume - Cherry Blossom",
+    "url": "https://www.maroma.com/product/solid-perfume-cherry-blossom-8gms/",
+    "image": "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-cherry-blossom-roll-on-perfume-oil-01.webp",
+    "description": "A romantic and delicate floral balm that captures the sparkle of spring.",
+    "category": "Solid Perfume",
+    "warmth": 40,
+    "freshness": 80,
+    "sweetness": 50,
+    "earthiness": 20,
+    "ingredients": ["Beeswax", "Rose", "Tonka Bean"]
+  },
+  {
     "name": "Aromatherapy - Inspire",
     "url": "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-inspire-10ml/",
     "image": "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-men-elevate-cedar-lavender-solid-deodorant-50gm-01.webp",
@@ -204,6 +349,138 @@
     "ingredients": ["Lemon", "Rosemary", "Frankincense"]
   },
   {
+    "name": "Aromatherapy - Recharge",
+    "url": "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-recharge-10ml/",
+    "image": "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-men-elevate-cedar-lavender-solid-deodorant-50gm-01.webp",
+    "description": "Revitalize your energy with zesty Peppermint and Orange.",
+    "category": "Aromatherapy",
+    "warmth": 40,
+    "freshness": 95,
+    "sweetness": 20,
+    "earthiness": 50,
+    "ingredients": ["Peppermint", "Orange", "Cedarwood"]
+  },
+  {
+    "name": "Aromatherapy - Stress Away",
+    "url": "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-stressaway-10ml/",
+    "image": "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-men-elevate-cedar-lavender-solid-deodorant-50gm-01.webp",
+    "description": "Melt away tension with Lavender and Clary Sage.",
+    "category": "Aromatherapy",
+    "warmth": 45,
+    "freshness": 80,
+    "sweetness": 15,
+    "earthiness": 70,
+    "ingredients": ["Lavender", "Clary Sage", "Vetiver"]
+  },
+  {
+    "name": "Aromatherapy - Serene",
+    "url": "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-serene-10ml/",
+    "image": "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-men-elevate-cedar-lavender-solid-deodorant-50gm-01.webp",
+    "description": "Find inner peace with a delicate blend of Petitgrain and Neroli.",
+    "category": "Aromatherapy",
+    "warmth": 55,
+    "freshness": 85,
+    "sweetness": 30,
+    "earthiness": 30,
+    "ingredients": ["Petitgrain", "Neroli", "Rosewood"]
+  },
+  {
+    "name": "Aromatherapy - Nurture",
+    "url": "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-nurture-10ml/",
+    "image": "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-men-elevate-cedar-lavender-solid-deodorant-50gm-01.webp",
+    "description": "Soothing care with Rose and Palmarosa for emotional balance.",
+    "category": "Aromatherapy",
+    "warmth": 65,
+    "freshness": 60,
+    "sweetness": 40,
+    "earthiness": 50,
+    "ingredients": ["Rose", "Palmarosa", "Sandalwood"]
+  },
+  {
+    "name": "Aromatherapy - Dream",
+    "url": "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-dream-10ml/",
+    "image": "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-men-elevate-cedar-lavender-solid-deodorant-50gm-01.webp",
+    "description": "Prepare for rest with Lavender and Chamomile.",
+    "category": "Aromatherapy",
+    "warmth": 40,
+    "freshness": 85,
+    "sweetness": 35,
+    "earthiness": 30,
+    "ingredients": ["Chamomile", "Lavender", "Ylang Ylang"]
+  },
+  {
+    "name": "Aromatherapy - Bliss",
+    "url": "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-bliss-10ml/",
+    "image": "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-men-elevate-cedar-lavender-solid-deodorant-50gm-01.webp",
+    "description": "Uplift your spirit with Orange and Ylang Ylang.",
+    "category": "Aromatherapy",
+    "warmth": 75,
+    "freshness": 70,
+    "sweetness": 85,
+    "earthiness": 20,
+    "ingredients": ["Orange", "Ylang Ylang", "Vanilla"]
+  },
+  {
+    "name": "Aromatherapy - Delight",
+    "url": "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-delight-10ml/",
+    "image": "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-men-elevate-cedar-lavender-solid-deodorant-50gm-01.webp",
+    "description": "A joyful blend of Grapefruit and Geranium.",
+    "category": "Aromatherapy",
+    "warmth": 40,
+    "freshness": 95,
+    "sweetness": 40,
+    "earthiness": 20,
+    "ingredients": ["Grapefruit", "Geranium", "Bergamot"]
+  },
+  {
+    "name": "Aromatherapy Spray - Clear Mind",
+    "url": "https://www.maroma.com/product/aromatherapy-spray-10ml-clear-mind/",
+    "image": "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-men-elevate-cedar-lavender-solid-deodorant-50gm-01.webp",
+    "description": "Refresh your environment and sharpen your focus with this crisp botanical spray.",
+    "category": "Aromatherapy",
+    "warmth": 30,
+    "freshness": 95,
+    "sweetness": 10,
+    "earthiness": 60,
+    "ingredients": ["Peppermint", "Lemon", "Eucalyptus"]
+  },
+  {
+    "name": "Aromatherapy Spray - Recharge",
+    "url": "https://www.maroma.com/product/aromatherapy-spray-10ml-recharge/",
+    "image": "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-men-elevate-cedar-lavender-solid-deodorant-50gm-01.webp",
+    "description": "An energizing mist designed to lift the spirit and revitalize the senses.",
+    "category": "Aromatherapy",
+    "warmth": 40,
+    "freshness": 95,
+    "sweetness": 20,
+    "earthiness": 50,
+    "ingredients": ["Orange", "Grapefruit", "Gingergrass"]
+  },
+  {
+    "name": "Aromatherapy Spray - Stress Away",
+    "url": "https://www.maroma.com/product/aromatherapy-spray-10ml-stress-away/",
+    "image": "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-men-elevate-cedar-lavender-solid-deodorant-50gm-01.webp",
+    "description": "A calming mist to soothe the atmosphere and invite a sense of peace.",
+    "category": "Aromatherapy",
+    "warmth": 45,
+    "freshness": 85,
+    "sweetness": 15,
+    "earthiness": 70,
+    "ingredients": ["Lavender", "Clary Sage", "Bergamot"]
+  },
+  {
+    "name": "Aromatherapy Spray - Uplifting",
+    "url": "https://www.maroma.com/product/aromatherapy-spray-10ml-uplifting/",
+    "image": "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-men-elevate-cedar-lavender-solid-deodorant-50gm-01.webp",
+    "description": "Brighten any room with this joyful blend of citrus and floral notes.",
+    "category": "Aromatherapy",
+    "warmth": 50,
+    "freshness": 90,
+    "sweetness": 30,
+    "earthiness": 40,
+    "ingredients": ["Lemon", "Neroli", "Vanilla"]
+  },
+  {
     "name": "Cedar Lavender Perfume for Men",
     "url": "https://www.maroma.com/product/natural-cedar-lavender-perfume-for-men-10ml/",
     "image": "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-cedar-lavender-men-100-natural-hair-body-wash-henna-leaf-fenugreek-220ml-01.webp",
@@ -214,5 +491,41 @@
     "sweetness": 10,
     "earthiness": 70,
     "ingredients": ["Lavender", "Himalayan Cedarwood", "Geranium"]
+  },
+  {
+    "name": "Tonka Vetiver Perfume for Men",
+    "url": "https://www.maroma.com/product/natural-tonka-vetiver-perfume-for-men-10ml/",
+    "image": "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-men-elevate-cedar-lavender-solid-deodorant-50gm-01.webp",
+    "description": "A deep, smoky Vetiver balanced by the creamy sweetness of Tonka Bean.",
+    "category": "Eau de Toilette",
+    "warmth": 40,
+    "freshness": 75,
+    "sweetness": 50,
+    "earthiness": 85,
+    "ingredients": ["Vetiver", "Tonka Bean", "Bergamot"]
+  },
+  {
+    "name": "Olibanum Citrus Perfume for Men",
+    "url": "https://www.maroma.com/product/natural-olibanum-citrus-perfume-for-men-10ml-2/",
+    "image": "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-olibanum-citrus-men-100-natural-hair-body-wash-henna-leaf-fenugreek-220ml-01.webp",
+    "description": "A crisp, refreshing Eau de Toilette combining bright citrus with sacred resins.",
+    "category": "Eau de Toilette",
+    "warmth": 45,
+    "freshness": 95,
+    "sweetness": 10,
+    "earthiness": 50,
+    "ingredients": ["Lemon", "Olibanum", "Cedarwood"]
+  },
+  {
+    "name": "Orange Patchouli Perfume for Men",
+    "url": "https://www.maroma.com/product/natural-orange-patchouli-perfume-for-men-10ml/",
+    "image": "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-men-elevate-cedar-lavender-solid-deodorant-50gm-01.webp",
+    "description": "Vibrant orange meets the deep, mysterious allure of Patchouli.",
+    "category": "Eau de Toilette",
+    "warmth": 70,
+    "freshness": 65,
+    "sweetness": 30,
+    "earthiness": 80,
+    "ingredients": ["Orange", "Patchouli", "Black Pepper"]
   }
 ]
