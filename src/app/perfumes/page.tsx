@@ -81,44 +81,44 @@ function DiscoveryContent() {
     <div className={cn(
       "bg-white/30 backdrop-blur-2xl border border-white/40 shadow-2xl shadow-primary/5",
       horizontal 
-        ? "w-full py-3 px-6 rounded-2xl flex flex-col md:flex-row items-center gap-6" 
+        ? "w-full py-4 px-8 rounded-2xl flex flex-col md:flex-row items-center gap-8" 
         : "p-8 rounded-[2.5rem] space-y-10"
     )}>
       {/* Olfactory Search */}
-      <div className={cn("relative group", horizontal ? "w-full md:w-64" : "space-y-4 w-full")}>
-        {!horizontal && <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)]">Olfactory Search</h4>}
+      <div className={cn("relative group", horizontal ? "w-full md:w-72" : "space-y-4 w-full")}>
+        {!horizontal && <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)]">Olfactory Search</h4>}
         <div className="relative">
           <Input 
             placeholder="Search essences..." 
             className={cn(
-              "rounded-full border-primary/10 focus-visible:ring-primary/20 bg-white/40 backdrop-blur-sm transition-all duration-300 group-hover:bg-white/60 shadow-[inset_0_1px_3px_rgba(0,0,0,0.05)]",
-              horizontal ? "h-9 text-[10px] pl-8 pr-8" : "h-12 text-xs pl-10 pr-10"
+              "rounded-full border-primary/10 focus-visible:ring-primary/20 bg-white/40 backdrop-blur-sm transition-all duration-300 group-hover:bg-white/60 shadow-[inset_0_2px_4px_rgba(0,0,0,0.08)]",
+              horizontal ? "h-10 text-[11px] pl-10 pr-10" : "h-14 text-xs pl-12 pr-12"
             )}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
-          <Search className={cn("absolute left-3 top-1/2 -translate-y-1/2 text-primary/60", horizontal ? "w-3 h-3" : "w-4 h-4")} />
+          <Search className={cn("absolute left-4 top-1/2 -translate-y-1/2 text-primary/60", horizontal ? "w-3.5 h-3.5" : "w-5 h-5")} />
           {searchTerm && (
-            <button onClick={() => setSearchTerm("")} className="absolute right-3 top-1/2 -translate-y-1/2 text-primary/40 hover:text-primary transition-colors">
-              <X className={cn(horizontal ? "w-2.5 h-2.5" : "w-3.5 h-3.5")} />
+            <button onClick={() => setSearchTerm("")} className="absolute right-4 top-1/2 -translate-y-1/2 text-primary/40 hover:text-primary transition-colors">
+              <X className={cn(horizontal ? "w-3 h-3" : "w-4 h-4")} />
             </button>
           )}
         </div>
       </div>
 
-      <div className={cn("flex flex-col gap-6", horizontal ? "flex-1 md:flex-row md:items-center overflow-hidden" : "w-full")}>
+      <div className={cn("flex flex-col gap-8", horizontal ? "flex-1 md:flex-row md:items-center overflow-hidden" : "w-full")}>
         {/* Collection Bar */}
-        <div className={cn("flex items-center gap-4", horizontal ? "border-l border-primary/10 pl-6 shrink-0" : "flex-col items-start space-y-4")}>
-          {!horizontal && <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)]">Collection</h4>}
-          <div className="flex flex-wrap gap-3">
+        <div className={cn("flex items-center gap-6", horizontal ? "border-l border-primary/10 pl-8 shrink-0" : "flex-col items-start space-y-4")}>
+          {!horizontal && <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)]">Collection</h4>}
+          <div className="flex flex-wrap gap-4">
             {categoryList.map(cat => (
-              <label key={cat} className="flex items-center gap-2 cursor-pointer group">
+              <label key={cat} className="flex items-center gap-3 cursor-pointer group">
                 <div className={cn(
                   "rounded-full border border-primary/20 flex items-center justify-center transition-all duration-300",
-                  horizontal ? "w-4 h-4" : "w-5 h-5",
-                  selectedCategories.includes(cat) ? "bg-primary border-primary shadow-lg" : "bg-white/20 group-hover:border-primary/40 shadow-inner"
+                  horizontal ? "w-5 h-5" : "w-6 h-6",
+                  selectedCategories.includes(cat) ? "bg-primary border-primary shadow-lg scale-110" : "bg-white/20 group-hover:border-primary/40 shadow-inner"
                 )}>
-                  {selectedCategories.includes(cat) && <Check className={cn("text-white", horizontal ? "w-2 h-2" : "w-3 h-3")} />}
+                  {selectedCategories.includes(cat) && <Check className={cn("text-white", horizontal ? "w-2.5 h-2.5" : "w-3.5 h-3.5")} />}
                 </div>
                 <input 
                   type="checkbox" 
@@ -127,8 +127,8 @@ function DiscoveryContent() {
                   onChange={() => toggleFilter(selectedCategories, setSelectedCategories, cat)}
                 />
                 <span className={cn(
-                  "uppercase tracking-[0.15em] transition-colors whitespace-nowrap font-bold",
-                  horizontal ? "text-[9px]" : "text-[11px]",
+                  "uppercase tracking-[0.15em] transition-colors whitespace-nowrap font-bold drop-shadow-[0_1px_1px_rgba(0,0,0,0.1)]",
+                  horizontal ? "text-[10px]" : "text-[12px]",
                   selectedCategories.includes(cat) ? "text-secondary" : "text-secondary/60 group-hover:text-secondary"
                 )}>{cat}</span>
               </label>
@@ -137,19 +137,19 @@ function DiscoveryContent() {
         </div>
 
         {/* Architecture Bar */}
-        <div className={cn("flex items-center gap-4", horizontal ? "border-l border-primary/10 pl-6 overflow-hidden" : "flex-col items-start space-y-4")}>
-          {!horizontal && <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)]">Architecture</h4>}
+        <div className={cn("flex items-center gap-6", horizontal ? "border-l border-primary/10 pl-8 overflow-hidden" : "flex-col items-start space-y-4")}>
+          {!horizontal && <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)]">Architecture</h4>}
           <div className={cn("flex items-center gap-2", horizontal ? "overflow-x-auto no-scrollbar pb-1" : "flex-wrap")}>
             {noteCategories.map(cat => (
               <button
                 key={cat}
                 onClick={() => toggleFilter(selectedFamilies, setSelectedFamilies, cat)}
                 className={cn(
-                  "px-3 py-1.5 uppercase tracking-[0.2em] transition-all duration-300 border rounded-md font-bold whitespace-nowrap",
-                  horizontal ? "text-[8px]" : "text-[9px]",
+                  "px-4 py-2 uppercase tracking-[0.2em] transition-all duration-300 border rounded-md font-bold whitespace-nowrap",
+                  horizontal ? "text-[9px]" : "text-[10px]",
                   selectedFamilies.includes(cat) 
-                    ? "bg-secondary border-secondary text-white shadow-md scale-[1.02]" 
-                    : "bg-white/30 border-white/20 text-secondary/60 hover:border-primary/20 hover:text-secondary shadow-inner"
+                    ? "bg-secondary border-secondary text-white shadow-xl scale-[1.05]" 
+                    : "bg-white/30 border-white/20 text-secondary/60 hover:border-primary/30 hover:text-secondary shadow-[inset_0_1px_2px_rgba(0,0,0,0.05)]"
                 )}
               >
                 {cat}
@@ -161,19 +161,19 @@ function DiscoveryContent() {
 
       {/* Compact Actions */}
       {(selectedFamilies.length > 0 || selectedCategories.length > 0 || searchTerm) && (
-        <div className={cn(horizontal ? "pl-4 border-l border-primary/10" : "pt-4 w-full flex justify-center")}>
+        <div className={cn(horizontal ? "pl-6 border-l border-primary/10" : "pt-6 w-full flex justify-center")}>
           <Button 
             variant="ghost" 
             size="sm"
-            className="h-8 rounded-full text-[9px] uppercase tracking-[0.2em] font-bold text-primary/60 hover:text-primary hover:bg-primary/5 px-4"
+            className="h-10 rounded-full text-[10px] uppercase tracking-[0.2em] font-bold text-primary/80 hover:text-primary hover:bg-primary/5 px-6 shadow-sm"
             onClick={() => {
               setSelectedFamilies([]);
               setSelectedCategories([]);
               setSearchTerm("");
             }}
           >
-            <X className="w-3 h-3 mr-2" />
-            Reset
+            <X className="w-4 h-4 mr-2" />
+            Reset laboratory
           </Button>
         </div>
       )}
@@ -183,16 +183,16 @@ function DiscoveryContent() {
   return (
     <main className="container mx-auto px-4 py-32">
       {/* Framed Discovery Header */}
-      <div className="mb-12 bg-white/30 backdrop-blur-2xl border border-white/40 shadow-2xl rounded-[2.5rem] p-10 md:p-12 animate-in fade-in slide-in-from-top-4 duration-1000">
-        <div className="flex flex-col md:flex-row justify-between items-baseline gap-8">
+      <div className="mb-12 bg-white/30 backdrop-blur-2xl border border-white/40 shadow-2xl rounded-[3rem] p-12 md:p-16 animate-in fade-in slide-in-from-top-4 duration-1000">
+        <div className="flex flex-col md:flex-row justify-between items-baseline gap-10">
           <div className="flex flex-col items-start text-left">
-            <span className="text-[11px] uppercase tracking-[0.5em] text-primary font-bold mb-6 block drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]">The Maroma Archive</span>
+            <span className="text-[11px] uppercase tracking-[0.5em] text-primary font-bold mb-6 block drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)]">The Maroma Archive</span>
             <h1 className="text-6xl md:text-8xl font-headline tracking-tight leading-[0.85] text-secondary">Discovery <br /> Laboratory</h1>
           </div>
           
-          <div className="flex flex-col md:items-end gap-6">
+          <div className="flex flex-col md:items-end gap-8">
             <div className="text-left md:text-right">
-              <p className="text-2xl md:text-3xl font-headline italic text-primary drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)]">
+              <p className="text-3xl md:text-4xl font-headline italic text-primary drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]">
                 {isLoading ? "Consulting Archives..." : `${filteredPerfumes.length} Unique Fragrances Found`}
               </p>
             </div>
@@ -200,9 +200,9 @@ function DiscoveryContent() {
             <Button 
               onClick={() => setShowFilters(!showFilters)}
               variant="outline" 
-              className="border-primary/20 text-primary rounded-full h-14 px-10 uppercase tracking-[0.3em] text-[10px] bg-white/50 backdrop-blur-md shadow-lg transition-all hover:bg-primary hover:text-white group font-bold"
+              className="border-primary/20 text-primary rounded-full h-16 px-12 uppercase tracking-[0.3em] text-[11px] bg-white/50 backdrop-blur-md shadow-xl transition-all hover:bg-primary hover:text-white group font-bold"
             >
-              {showFilters ? <ChevronUp className="w-4 h-4 mr-2" /> : <Filter className="w-4 h-4 mr-2 group-hover:scale-110 transition-transform" />}
+              {showFilters ? <ChevronUp className="w-5 h-5 mr-2" /> : <Filter className="w-5 h-5 mr-2 group-hover:scale-110 transition-transform" />}
               {showFilters ? "Close Discovery Lab" : "Refine Selection"}
             </Button>
           </div>
@@ -215,18 +215,18 @@ function DiscoveryContent() {
         </div>
       )}
 
-      <div className="md:hidden flex justify-end mb-8">
+      <div className="md:hidden flex justify-end mb-10">
         <Sheet>
           <SheetTrigger asChild>
-            <Button variant="outline" className="border-primary/20 text-primary rounded-full h-12 px-8 uppercase tracking-[0.3em] text-[10px] bg-white/50 backdrop-blur-md shadow-lg">
-              <Filter className="w-4 h-4 mr-2" />
+            <Button variant="outline" className="border-primary/20 text-primary rounded-full h-14 px-10 uppercase tracking-[0.3em] text-[11px] bg-white/50 backdrop-blur-md shadow-xl">
+              <Filter className="w-5 h-5 mr-2" />
               Laboratory Refinement
             </Button>
           </SheetTrigger>
           <SheetContent side="left" className="bg-background/95 backdrop-blur-2xl w-full sm:max-w-md border-r-primary/10 p-0 overflow-hidden">
-            <div className="h-full overflow-y-auto p-8">
-              <SheetHeader className="mb-12">
-                <SheetTitle className="font-headline text-4xl">Laboratory Filters</SheetTitle>
+            <div className="h-full overflow-y-auto p-10">
+              <SheetHeader className="mb-14">
+                <SheetTitle className="font-headline text-5xl">Laboratory Filters</SheetTitle>
               </SheetHeader>
               <FilterPanel />
             </div>
@@ -234,25 +234,25 @@ function DiscoveryContent() {
         </Sheet>
       </div>
       
-      <div className="flex flex-col gap-12">
+      <div className="flex flex-col gap-16">
         <div className="flex-1">
           {isLoading ? (
-            <div className="flex flex-col items-center justify-center py-48 gap-6">
-              <Loader2 className="w-12 h-12 animate-spin text-primary opacity-30" />
-              <p className="text-[10px] uppercase tracking-[0.4em] text-primary font-bold drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)]">Opening the Archives...</p>
+            <div className="flex flex-col items-center justify-center py-56 gap-8">
+              <Loader2 className="w-16 h-16 animate-spin text-primary opacity-30" />
+              <p className="text-[11px] uppercase tracking-[0.5em] text-primary font-bold drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]">Opening the Archives...</p>
             </div>
           ) : filteredPerfumes.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-24 justify-items-center">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-28 justify-items-center">
               {filteredPerfumes.map(perfume => (
                 <PerfumeCard key={perfume.id} perfume={perfume} />
               ))}
             </div>
           ) : (
-            <div className="py-48 text-center border border-dashed border-primary/20 bg-white/20 backdrop-blur-sm rounded-[3rem] animate-in zoom-in-95 duration-700">
-              <p className="text-3xl italic text-muted-foreground mb-10 font-headline">No unique essences match your parameters.</p>
+            <div className="py-56 text-center border border-dashed border-primary/20 bg-white/20 backdrop-blur-sm rounded-[4rem] animate-in zoom-in-95 duration-700">
+              <p className="text-4xl italic text-muted-foreground mb-12 font-headline">No unique essences match your parameters.</p>
               <Button 
                 variant="outline" 
-                className="text-primary border-primary rounded-full uppercase tracking-[0.3em] text-[10px] px-12 h-16 hover:bg-primary hover:text-white transition-all shadow-lg"
+                className="text-primary border-primary rounded-full uppercase tracking-[0.3em] text-[11px] px-14 h-16 hover:bg-primary hover:text-white transition-all shadow-xl"
                 onClick={() => {
                   setSelectedFamilies([]);
                   setSelectedCategories([]);

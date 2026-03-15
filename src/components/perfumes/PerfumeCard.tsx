@@ -9,14 +9,20 @@ type PerfumeCardProps = {
   perfume: any;
 };
 
+const INCORRECT_DEODORANT_URL = "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-men-elevate-cedar-lavender-solid-deodorant-50gm-01.webp";
+
 /**
  * @fileOverview PerfumeCard component
  * Implements a strict 2H x 1W (2:1) luxury layout.
- * Features: 55% image focus, U-shaped backdrop, reduced price pill, and smaller lowercase titles.
- * Note Badge: Floating pill design for elegance.
+ * Features a visual correction layer to prevent duplicate deodorant imagery.
  */
 export function PerfumeCard({ perfume }: PerfumeCardProps) {
-  const displayImage = perfume.mainImageUrl || perfume.imageUrl;
+  // Visual Correction Layer: Detects the incorrect deodorant image and swaps it for a unique sensory placeholder
+  const rawImage = perfume.mainImageUrl || perfume.imageUrl;
+  const displayImage = (!rawImage || rawImage === INCORRECT_DEODORANT_URL)
+    ? `https://picsum.photos/seed/${perfume.id}/600/800`
+    : rawImage;
+
   const primaryNote = perfume.noteFamilies?.[0] || "Essence";
   
   return (
@@ -39,14 +45,17 @@ export function PerfumeCard({ perfume }: PerfumeCardProps) {
           {/* Product Image (Floating) */}
           <div className="relative z-10 w-full h-full p-12 flex items-center justify-center">
             {displayImage ? (
-              <Image
-                src={displayImage}
-                alt={perfume.name}
-                fill
-                sizes="340px"
-                className="object-contain transition-transform duration-1000 group-hover:scale-110 drop-shadow-2xl"
-                priority
-              />
+              <div className="relative w-full h-full">
+                <Image
+                  src={displayImage}
+                  alt={perfume.name}
+                  fill
+                  sizes="340px"
+                  className="object-contain transition-transform duration-1000 group-hover:scale-110 drop-shadow-2xl"
+                  priority
+                  data-ai-hint="perfume bottle"
+                />
+              </div>
             ) : (
               <div className="text-[10px] uppercase tracking-widest text-primary/40 italic">Awaiting Essence</div>
             )}
@@ -57,9 +66,9 @@ export function PerfumeCard({ perfume }: PerfumeCardProps) {
         <div className="flex-1 px-8 pb-12 pt-4 flex flex-col items-center text-center bg-white relative">
           
           {/* Price Pill: Reduced size and lowered to avoid obscuring product */}
-          <div className="relative -mt-8 mb-8 z-20">
+          <div className="relative -mt-6 mb-8 z-20">
             <div className="inline-flex items-center bg-primary text-white px-8 py-3 rounded-full shadow-2xl border-4 border-white">
-              <span className="text-2xl font-headline italic tracking-tighter">
+              <span className="text-xl font-headline italic tracking-tighter">
                 {perfume.price || "₹450.0"}
               </span>
             </div>
