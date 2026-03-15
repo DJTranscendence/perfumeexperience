@@ -39,11 +39,9 @@ function DiscoveryContent() {
     }
   }, [searchParams]);
 
-  // STRICT DEDUPLICATION AND FILTERING
   const filteredPerfumes = useMemo(() => {
     if (!rawPerfumes) return [];
 
-    // 1. Deduplicate by Name immediately to avoid any visual repeats
     const uniqueMap = new Map();
     rawPerfumes.forEach(p => {
       const normalizedName = (p.name || "").toLowerCase().trim();
@@ -53,7 +51,6 @@ function DiscoveryContent() {
     });
     const uniquePerfumes = Array.from(uniqueMap.values());
 
-    // 2. Filter the unique set
     return uniquePerfumes.filter(perfume => {
       const searchKeywords = searchTerm.toLowerCase().split(/[\s&%]+/).filter(k => k.length > 0);
       
