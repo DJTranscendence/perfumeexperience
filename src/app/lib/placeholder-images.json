@@ -72,6 +72,24 @@
       "description": "Vetiver",
       "imageUrl": "https://picsum.photos/seed/p012/600/800",
       "imageHint": "earthy roots"
+    },
+    {
+      "id": "p013",
+      "description": "Aromatherapy Roll On",
+      "imageUrl": "https://picsum.photos/seed/p013/600/800",
+      "imageHint": "essential oils"
+    },
+    {
+      "id": "p014",
+      "description": "Aromatherapy Spray",
+      "imageUrl": "https://picsum.photos/seed/p014/600/800",
+      "imageHint": "mist spray"
+    },
+    {
+      "id": "p015",
+      "description": "Men's EDT",
+      "imageUrl": "https://picsum.photos/seed/p015/600/800",
+      "imageHint": "mens perfume"
     }
   ]
 }
