@@ -190,6 +190,7 @@ function DiscoveryContent() {
 
   return (
     <main className="container mx-auto px-4 py-32">
+      {/* Framed Discovery Header */}
       <div className="mb-12 bg-white/30 backdrop-blur-2xl border border-white/40 shadow-2xl rounded-[3rem] p-12 md:p-16 animate-in fade-in slide-in-from-top-4 duration-1000">
         <div className="flex flex-col md:flex-row justify-between items-center gap-10">
           <div className="flex items-center gap-8 text-left">
@@ -242,6 +243,7 @@ function DiscoveryContent() {
         </div>
       )}
 
+      {/* Mobile Trigger */}
       <div className="md:hidden flex justify-end mb-10">
         <Sheet>
           <SheetTrigger asChild>
