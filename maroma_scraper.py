@@ -4,42 +4,100 @@ import json
 import time
 
 BASE = "https://www.maroma.com"
-CATEGORY = "https://www.maroma.com/product-category/perfumes/"
 
-page = requests.get(CATEGORY)
-soup = BeautifulSoup(page.text, "html.parser")
+CATEGORIES = [
+    "https://www.maroma.com/product-category/perfumes/",
+    "https://www.maroma.com/product-category/roll-on-perfumes/",
+    "https://www.maroma.com/product-category/eau-de-parfum/",
+    "https://www.maroma.com/product-category/fragrance-oils/"
+]
+
+HEADERS = {
+    "User-Agent": "Mozilla/5.0"
+}
 
 products = []
+seen_urls = set()
 
-items = soup.select("li.product")
+def scrape_product_page(url):
+    try:
+        r = requests.get(url, headers=HEADERS)
+        soup = BeautifulSoup(r.text, "html.parser")
 
-for item in items:
+        desc = ""
+        d = soup.select_one(".woocommerce-product-details__short-description")
+        if d:
+            desc = d.text.strip()
 
-    name = item.select_one("h2").text.strip()
-    url = item.select_one("a")["href"]
-    image = item.select_one("img")["src"]
+        price = ""
+        p = soup.select_one(".price")
+        if p:
+            price = p.text.strip()
 
-    print("Scraping:", name)
+        return desc, price
 
-    product_page = requests.get(url)
-    product_soup = BeautifulSoup(product_page.text, "html.parser")
+    except Exception as e:
+        print("Error scraping product page:", e)
+        return "", ""
 
-    desc = ""
-    description = product_soup.select_one(".woocommerce-product-details__short-description")
 
-    if description:
-        desc = description.text.strip()
+for category in CATEGORIES:
 
-    products.append({
-        "name": name,
-        "url": url,
-        "image": image,
-        "description": desc
-    })
+    page_number = 1
 
-    time.sleep(1)
+    while True:
 
-with open("maroma_perfumes.json","w") as f:
+        url = f"{category}page/{page_number}/"
+        print("Scanning:", url)
+
+        r = requests.get(url, headers=HEADERS)
+        soup = BeautifulSoup(r.text, "html.parser")
+
+        items = soup.select("li.product")
+
+        if not items:
+            break
+
+        for item in items:
+
+            name_tag = item.select_one("h2")
+            link_tag = item.select_one("a")
+            img_tag = item.select_one("img")
+
+            if not name_tag or not link_tag:
+                continue
+
+            name = name_tag.text.strip()
+            link = link_tag["href"]
+
+            if link in seen_urls:
+                continue
+
+            seen_urls.add(link)
+
+            image = ""
+            if img_tag:
+                image = img_tag.get("src", "")
+
+            print("Scraping:", name)
+
+            description, price = scrape_product_page(link)
+
+            products.append({
+                "name": name,
+                "url": link,
+                "image": image,
+                "description": description,
+                "price": price
+            })
+
+            time.sleep(1)
+
+        page_number += 1
+
+
+with open("maroma_perfumes.json", "w") as f:
     json.dump(products, f, indent=2)
 
-print("Done. Data saved to maroma_perfumes.json")
+print("Total fragrances scraped:", len(products))
+print("Saved to maroma_perfumes.json")
