@@ -1,8 +1,8 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
 import { Header } from "@/components/layout/Header";
-import { perfumes } from "@/data/perfumes";
 import { 
   generatePerfumeRecommendations, 
   type GeneratePerfumeRecommendationsOutput 
@@ -11,23 +11,28 @@ import { Loader2, Sparkles, ShoppingBag } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { useUser, useFirestore } from "@/firebase";
-import { doc, getDoc } from "firebase/firestore";
+import { useUser, useFirestore, useCollection, useMemoFirebase } from "@/firebase";
+import { doc, getDoc, collection } from "firebase/firestore";
 
 export default function Recommendations() {
   const { user, isUserLoading: isAuthLoading } = useUser();
   const db = useFirestore();
 
+  const perfumesQuery = useMemoFirebase(() => collection(db, 'perfumes'), [db]);
+  const { data: catalog, isLoading: isCatalogLoading } = useCollection(perfumesQuery);
+
   const [recommendations, setRecommendations] = useState<GeneratePerfumeRecommendationsOutput | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isGenerating, setIsGenerating] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     async function getRecs() {
+      if (isCatalogLoading || isAuthLoading || !catalog) return;
+
       // Prioritize Firestore, fallback to LocalStorage
       let profileData = null;
 
-      if (user && db) {
+      if (user) {
         const docRef = doc(db, "users", user.uid);
         const docSnap = await getDoc(docRef);
         if (docSnap.exists()) {
@@ -49,33 +54,29 @@ export default function Recommendations() {
       }
 
       if (!profileData) {
-        setIsLoading(false);
-        if (!isAuthLoading) {
-          setError("No profile found. Please build your Maroma YOU profile first.");
-        }
+        setIsGenerating(false);
+        setError("No profile found. Please build your Maroma YOU profile first.");
         return;
       }
 
       try {
         const results = await generatePerfumeRecommendations({
           userProfile: profileData,
-          perfumeCatalog: perfumes,
+          perfumeCatalog: catalog,
         });
         setRecommendations(results);
       } catch (err) {
         console.error(err);
         setError("A sensory error occurred. Please try again later.");
       } finally {
-        setIsLoading(false);
+        setIsGenerating(false);
       }
     }
 
-    if (!isAuthLoading) {
-      getRecs();
-    }
-  }, [user, db, isAuthLoading]);
+    getRecs();
+  }, [user, db, isAuthLoading, isCatalogLoading, catalog]);
 
-  if (isLoading || isAuthLoading) {
+  if (isGenerating || isAuthLoading || isCatalogLoading) {
     return (
       <div className="min-h-screen bg-transparent">
         <Header />
@@ -109,7 +110,7 @@ export default function Recommendations() {
       <Header />
       <main className="container mx-auto px-4 py-16">
         <div className="text-center mb-20">
-          <span className="text-sm uppercase tracking-[0.3em] text-secondary mb-2 block">Curated Selection</span>
+          <span className="text-sm uppercase tracking-[0.3em] text-secondary mb-2 block font-bold">Curated Selection</span>
           <h1 className="text-5xl md:text-6xl font-headline mb-6">Your Perfect Matches</h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto italic">
             Based on your Maroma YOU profile, we've selected these fragrances 
@@ -119,7 +120,7 @@ export default function Recommendations() {
 
         <div className="space-y-32">
           {recommendations?.recommendations.map((rec, index) => {
-            const perfume = perfumes.find(p => p.id === rec.perfumeId);
+            const perfume = catalog?.find(p => p.id === rec.perfumeId);
             if (!perfume) return null;
 
             return (
@@ -129,9 +130,9 @@ export default function Recommendations() {
                 style={{ animationDelay: `${index * 200}ms` }}
               >
                 <div className="w-full lg:w-1/2 relative group">
-                  <div className="relative aspect-[4/5] overflow-hidden">
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-2xl shadow-xl border border-primary/5">
                     <Image 
-                      src={perfume.imageUrl} 
+                      src={perfume.mainImageUrl || perfume.imageUrl} 
                       alt={perfume.name} 
                       fill 
                       sizes="(max-width: 1024px) 100vw, 50vw"
@@ -144,7 +145,7 @@ export default function Recommendations() {
                 <div className="w-full lg:w-1/2 flex flex-col justify-center">
                   <div className="mb-8">
                     <div className="flex gap-2 mb-4">
-                      {perfume.noteFamilies.map(f => (
+                      {(perfume.noteFamilies || []).map((f: string) => (
                         <span key={f} className="text-[10px] uppercase tracking-widest font-bold text-secondary">{f}</span>
                       ))}
                     </div>
@@ -162,13 +163,16 @@ export default function Recommendations() {
 
                   <div className="flex gap-4">
                     <Link href={`/perfumes/${perfume.id}`} className="flex-1">
-                      <Button variant="outline" className="w-full h-14 rounded-none border-primary text-primary hover:bg-primary hover:text-white uppercase tracking-widest text-xs">
+                      <Button variant="outline" className="w-full h-14 rounded-none border-primary text-primary hover:bg-primary hover:text-white uppercase tracking-widest text-xs font-bold">
                         View Details
                       </Button>
                     </Link>
-                    <Button className="h-14 bg-secondary hover:bg-secondary/90 text-white rounded-none uppercase tracking-widest text-xs px-8">
-                      <ShoppingBag className="w-4 h-4" />
-                    </Button>
+                    <Link href={perfume.maromaUrl} target="_blank">
+                      <Button className="h-14 bg-secondary hover:bg-secondary/90 text-white rounded-none uppercase tracking-widest text-xs px-8 font-bold">
+                        <ShoppingBag className="w-4 h-4 mr-2" />
+                        Shop Now
+                      </Button>
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -176,10 +180,10 @@ export default function Recommendations() {
           })}
         </div>
 
-        <div className="mt-32 pt-24 border-t text-center">
+        <div className="mt-32 pt-24 border-t border-primary/10 text-center">
           <h3 className="text-3xl font-headline mb-8">Not quite right?</h3>
           <Link href="/profile">
-            <Button variant="outline" className="rounded-none px-12 uppercase tracking-widest text-xs h-14">
+            <Button variant="outline" className="rounded-none px-12 uppercase tracking-widest text-xs h-14 border-primary text-primary hover:bg-primary hover:text-white">
               Refine Your Profile
             </Button>
           </Link>

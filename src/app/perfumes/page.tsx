@@ -2,7 +2,7 @@
 "use client";
 
 import { Header } from "@/components/layout/Header";
-import { perfumes, noteCategories, moods, ingredientsList, categoryList } from "@/data/perfumes";
+import { noteCategories, moods, ingredientsList, categoryList } from "@/data/perfumes";
 import { PerfumeCard } from "@/components/perfumes/PerfumeCard";
 import { useState, useMemo } from "react";
 import { Button } from "@/components/ui/button";
@@ -14,11 +14,17 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Input } from "@/components/ui/input";
-import { Search, Filter, X } from "lucide-react";
+import { Search, Filter, X, Loader2 } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { useCollection, useFirestore, useMemoFirebase } from "@/firebase";
+import { collection } from "firebase/firestore";
 
 export default function PerfumeDiscovery() {
+  const db = useFirestore();
+  const perfumesQuery = useMemoFirebase(() => collection(db, 'perfumes'), [db]);
+  const { data: perfumes, isLoading } = useCollection(perfumesQuery);
+
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedFamilies, setSelectedFamilies] = useState<string[]>([]);
   const [selectedMoods, setSelectedMoods] = useState<string[]>([]);
@@ -26,24 +32,35 @@ export default function PerfumeDiscovery() {
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
 
   const filteredPerfumes = useMemo(() => {
+    if (!perfumes) return [];
     return perfumes.filter(perfume => {
       const searchStr = searchTerm.toLowerCase();
-      const allNotes = [...perfume.topNotes, ...perfume.heartNotes, ...perfume.baseNotes, ...perfume.ingredients].map(n => n.toLowerCase());
+      // Safely handle potential missing arrays from Firestore
+      const top = perfume.topNotes || [];
+      const heart = perfume.heartNotes || [];
+      const base = perfume.baseNotes || [];
+      const ing = perfume.ingredients || [];
+      const families = perfume.noteFamilies || [];
+      const pMoods = perfume.mood || [];
+
+      const allSearchable = [
+        perfume.name, 
+        perfume.description, 
+        ...top, ...heart, ...base, ...ing
+      ].map(n => n?.toLowerCase() || "");
       
       const matchesSearch = !searchTerm || 
-                            perfume.name.toLowerCase().includes(searchStr) || 
-                            perfume.description.toLowerCase().includes(searchStr) ||
-                            allNotes.some(n => n.includes(searchStr));
+                            allSearchable.some(n => n.includes(searchStr));
       
       const matchesFamily = selectedFamilies.length === 0 || 
-                            selectedFamilies.some(f => perfume.noteFamilies.includes(f));
+                            selectedFamilies.some(f => families.includes(f));
       
       const matchesMood = selectedMoods.length === 0 || 
-                          selectedMoods.some(m => perfume.mood.includes(m));
+                          selectedMoods.some(m => pMoods.includes(m));
 
       const matchesIngredient = selectedIngredients.length === 0 || 
-                                selectedIngredients.some(ing => 
-                                  allNotes.some(note => note.includes(ing.toLowerCase()))
+                                selectedIngredients.some(i => 
+                                  ing.some((note: string) => note.toLowerCase().includes(i.toLowerCase()))
                                 );
       
       const matchesCategory = selectedCategories.length === 0 || 
@@ -51,7 +68,7 @@ export default function PerfumeDiscovery() {
 
       return matchesSearch && matchesFamily && matchesMood && matchesIngredient && matchesCategory;
     });
-  }, [searchTerm, selectedFamilies, selectedMoods, selectedIngredients, selectedCategories]);
+  }, [searchTerm, selectedFamilies, selectedMoods, selectedIngredients, selectedCategories, perfumes]);
 
   const toggleFilter = (list: string[], setList: (val: string[]) => void, item: string) => {
     if (list.includes(item)) {
@@ -186,7 +203,7 @@ export default function PerfumeDiscovery() {
           </div>
           <div className="flex items-center gap-4">
             <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">
-              {filteredPerfumes.length} {filteredPerfumes.length === 1 ? 'Product' : 'Products'} found
+              {isLoading ? "Loading Collection..." : `${filteredPerfumes.length} ${filteredPerfumes.length === 1 ? 'Product' : 'Products'} found`}
             </p>
             <Sheet>
               <SheetTrigger asChild>
@@ -211,7 +228,11 @@ export default function PerfumeDiscovery() {
           </aside>
           
           <div className="flex-1">
-            {filteredPerfumes.length > 0 ? (
+            {isLoading ? (
+              <div className="flex justify-center py-32">
+                <Loader2 className="w-12 h-12 animate-spin text-primary opacity-50" />
+              </div>
+            ) : filteredPerfumes.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-16">
                 {filteredPerfumes.map(perfume => (
                   <PerfumeCard key={perfume.id} perfume={perfume} />
