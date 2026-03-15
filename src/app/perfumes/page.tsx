@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Header } from "@/components/layout/Header";
@@ -43,33 +44,33 @@ function DiscoveryContent() {
   const filteredPerfumes = useMemo(() => {
     if (!perfumes) return [];
     return perfumes.filter(perfume => {
-      const searchStr = searchTerm.toLowerCase();
+      // 1. Prepare keywords from search term
+      // Split by common delimiters and spaces, filter out empty strings
+      const searchKeywords = searchTerm.toLowerCase().split(/[\s&%]+/).filter(k => k.length > 0);
+      
       const name = perfume.name || "";
       const desc = perfume.description || "";
-      const top = perfume.topNotes || [];
-      const heart = perfume.heartNotes || [];
-      const base = perfume.baseNotes || [];
-      const ing = perfume.ingredients || [];
-      const families = perfume.noteFamilies || [];
-      const pMoods = perfume.mood || [];
       const category = perfume.category || "";
-
-      const allSearchable = [
+      const families = perfume.noteFamilies || [];
+      const ing = perfume.ingredients || [];
+      
+      // Combined text blob for searching
+      const allText = [
         name, 
         desc, 
         category,
-        ...top, ...heart, ...base, ...ing, ...families
-      ].map(n => n?.toLowerCase() || "");
+        ...families,
+        ...ing
+      ].join(" ").toLowerCase();
+
+      // 2. Logic: Product must match ALL keywords in the search string
+      const matchesSearch = searchKeywords.length === 0 || 
+                            searchKeywords.every(keyword => allText.includes(keyword));
       
-      const matchesSearch = !searchTerm || 
-                            allSearchable.some(n => n.includes(searchStr));
-      
+      // 3. Logic: Filter by sidebars (Category, Family, Mood, Ingredient)
       const matchesFamily = selectedFamilies.length === 0 || 
                             selectedFamilies.some(f => families.includes(f));
       
-      const matchesMood = selectedMoods.length === 0 || 
-                          selectedMoods.some(m => pMoods.includes(m));
-
       const matchesIngredient = selectedIngredients.length === 0 || 
                                 selectedIngredients.some(i => 
                                   ing.some((note: string) => note.toLowerCase().includes(i.toLowerCase()))
@@ -78,9 +79,9 @@ function DiscoveryContent() {
       const matchesCategory = selectedCategories.length === 0 || 
                               selectedCategories.includes(category);
 
-      return matchesSearch && matchesFamily && matchesMood && matchesIngredient && matchesCategory;
+      return matchesSearch && matchesFamily && matchesIngredient && matchesCategory;
     });
-  }, [searchTerm, selectedFamilies, selectedMoods, selectedIngredients, selectedCategories, perfumes]);
+  }, [searchTerm, selectedFamilies, selectedIngredients, selectedCategories, perfumes]);
 
   const toggleFilter = (list: string[], setList: (val: string[]) => void, item: string) => {
     if (list.includes(item)) {
@@ -105,7 +106,7 @@ function DiscoveryContent() {
         </div>
       </div>
 
-      <Accordion type="multiple" defaultValue={["categories", "families", "moods", "ingredients"]}>
+      <Accordion type="multiple" defaultValue={["categories", "families", "ingredients"]}>
         <AccordionItem value="categories" className="border-primary/20">
           <AccordionTrigger className="text-xs uppercase tracking-[0.2em] font-bold hover:no-underline text-secondary">Collection</AccordionTrigger>
           <AccordionContent>
@@ -162,25 +163,6 @@ function DiscoveryContent() {
                 ))}
               </div>
             </ScrollArea>
-          </AccordionContent>
-        </AccordionItem>
-
-        <AccordionItem value="moods" className="border-primary/20">
-          <AccordionTrigger className="text-xs uppercase tracking-[0.2em] font-bold hover:no-underline text-secondary">Desired Mood</AccordionTrigger>
-          <AccordionContent>
-            <div className="space-y-3 pt-2">
-              {moods.map(mood => (
-                <div key={mood} className="flex items-center space-x-2">
-                  <Checkbox 
-                    id={`mood-${mood}`} 
-                    checked={selectedMoods.includes(mood)}
-                    onCheckedChange={() => toggleFilter(selectedMoods, setSelectedMoods, mood)}
-                    className="border-primary data-[state=checked]:bg-primary"
-                  />
-                  <label htmlFor={`mood-${mood}`} className="text-sm cursor-pointer hover:text-primary transition-colors text-secondary/80">{mood}</label>
-                </div>
-              ))}
-            </div>
           </AccordionContent>
         </AccordionItem>
       </Accordion>

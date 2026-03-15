@@ -6,8 +6,7 @@ const path = require('path');
 /**
  * MAROMA PERFUME IMPORT SCRIPT
  * 
- * This script imports the full Maroma perfume range across all 4 categories:
- * Aromatherapy, Eau de Toilette, Perfume Oil & Roll On, and Solid Perfume.
+ * Synchronizes the full catalog into Firestore.
  */
 
 try {
@@ -45,7 +44,7 @@ async function importPerfumes() {
   const batch = db.batch();
 
   perfumes.forEach((perfume) => {
-    const docId = perfume.name
+    const docId = perfume.id || perfume.name
       .toLowerCase()
       .trim()
       .replace(/[^a-z0-9]+/g, '-') 
@@ -56,8 +55,8 @@ async function importPerfumes() {
     const data = {
       id: docId,
       name: perfume.name || "Unnamed Scent",
-      maromaUrl: perfume.url || "",
-      mainImageUrl: perfume.image || "",
+      maromaUrl: perfume.url || perfume.maromaUrl || "",
+      mainImageUrl: perfume.image || perfume.mainImageUrl || "",
       description: perfume.description || "",
       category: perfume.category || "Perfume Oil & Roll On",
       freshness: Number(perfume.freshness) || 50,
@@ -65,9 +64,11 @@ async function importPerfumes() {
       sweetness: Number(perfume.sweetness) || 50,
       earthiness: Number(perfume.earthiness) || 50,
       ingredients: Array.isArray(perfume.ingredients) ? perfume.ingredients : [],
-      profile_1: perfume.profile_1 || "",
-      profile_2: perfume.profile_2 || "",
-      profile_3: perfume.profile_3 || "",
+      noteFamilies: Array.isArray(perfume.noteFamilies) ? perfume.noteFamilies : [],
+      topNotes: Array.isArray(perfume.topNotes) ? perfume.topNotes : [],
+      heartNotes: Array.isArray(perfume.heartNotes) ? perfume.heartNotes : [],
+      baseNotes: Array.isArray(perfume.baseNotes) ? perfume.baseNotes : [],
+      price: perfume.price || "₹450.00",
       updatedAt: admin.firestore.FieldValue.serverTimestamp()
     };
 
@@ -76,7 +77,7 @@ async function importPerfumes() {
 
   try {
     await batch.commit();
-    console.log("Success: Full Maroma catalog successfully synchronized.");
+    console.log(`Success: Full Maroma catalog of ${perfumes.length} items successfully synchronized.`);
   } catch (error) {
     console.error("Error committing batch:", error.message);
   }
