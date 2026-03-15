@@ -10,25 +10,30 @@ type PerfumeCardProps = {
   perfume: any;
 };
 
+/**
+ * @fileOverview PerfumeCard component
+ * Implements a strict 2:1 (H:W) luxury card design with lowercase titles
+ * and prominent image focus.
+ */
 export function PerfumeCard({ perfume }: PerfumeCardProps) {
   const displayImage = perfume.mainImageUrl || perfume.imageUrl;
   const primaryNote = perfume.noteFamilies?.[0] || perfume.category?.split(' ')[0] || "Essence";
   
   return (
-    <div className="group w-full animate-in fade-in duration-1000">
-      {/* STANDARD DIMENSION LUXURY CARD */}
-      <div className="relative flex flex-col bg-white/50 backdrop-blur-xl border border-primary/10 rounded-3xl overflow-hidden transition-all duration-500 hover:shadow-[0_20px_50px_rgba(221,180,80,0.15)] hover:-translate-y-1 h-[580px] shadow-lg">
+    <div className="group w-full flex justify-center animate-in fade-in duration-1000">
+      {/* 2H x 1W Frame: 640px x 320px */}
+      <div className="relative flex flex-col bg-white/60 backdrop-blur-xl border border-primary/10 rounded-[3.5rem] overflow-hidden transition-all duration-500 hover:shadow-[0_40px_80px_rgba(221,180,80,0.15)] hover:-translate-y-2 h-[640px] w-[320px] shadow-xl">
         
-        {/* IMAGE FRAME (60% height) */}
-        <div className="relative w-full h-[60%] bg-neutral-50/50 flex items-center justify-center p-8 transition-colors duration-500 group-hover:bg-white/80">
+        {/* IMAGE SECTION (60% Height) */}
+        <div className="relative w-full h-[60%] flex items-center justify-center p-12 bg-gradient-to-b from-primary/5 to-transparent">
           <Link href={`/perfumes/${perfume.id}`} className="relative w-full h-full">
             {displayImage ? (
               <Image
                 src={displayImage}
                 alt={perfume.name}
                 fill
-                sizes="(max-width: 768px) 100vw, 300px"
-                className="object-contain transition-transform duration-700 group-hover:scale-105"
+                sizes="300px"
+                className="object-contain transition-transform duration-1000 group-hover:scale-110"
                 priority
               />
             ) : (
@@ -38,50 +43,53 @@ export function PerfumeCard({ perfume }: PerfumeCardProps) {
             )}
           </Link>
           
-          {/* Subtle note badge overlay */}
-          <div className="absolute top-4 left-4">
-            <span className="px-3 py-1 bg-white/80 backdrop-blur-md border border-primary/10 rounded-full text-[9px] uppercase tracking-widest font-bold text-primary">
+          {/* Floating Note Badge */}
+          <div className="absolute top-10 left-10">
+            <span className="px-5 py-2 bg-white/95 backdrop-blur-md border border-primary/10 rounded-full text-[10px] uppercase tracking-[0.3em] font-bold text-primary shadow-sm">
               {primaryNote}
             </span>
           </div>
         </div>
 
-        {/* INFO SECTION (40% height) */}
-        <div className="flex-1 p-6 flex flex-col items-center text-center">
-          {/* Product Name - Lowercase Serif */}
-          <Link href={`/perfumes/${perfume.id}`} className="mb-3">
-            <h3 className="text-2xl font-headline lowercase tracking-tight text-secondary leading-tight transition-colors hover:text-primary">
+        {/* CONTENT SECTION (40% Height) */}
+        <div className="flex-1 px-10 pb-10 pt-4 flex flex-col items-center text-center">
+          {/* Lowercase Title */}
+          <Link href={`/perfumes/${perfume.id}`} className="mb-4">
+            <h3 className="text-3xl font-headline lowercase tracking-tight text-secondary leading-[1.1] transition-colors hover:text-primary">
               {perfume.name}
             </h3>
           </Link>
           
-          {/* Description - Readability focus */}
-          <p className="text-[13px] text-muted-foreground italic leading-relaxed font-body line-clamp-3 mb-4 px-2">
+          {/* Readable Description */}
+          <p className="text-[14px] text-muted-foreground italic leading-relaxed font-body line-clamp-3 mb-6 px-2">
             {perfume.description}
           </p>
           
-          {/* Price & Actions */}
-          <div className="mt-auto w-full flex flex-col items-center gap-4">
-            <p className="text-xl font-headline text-primary italic tracking-wider">
+          {/* Price & Divider */}
+          <div className="mt-auto w-full space-y-6">
+            <p className="text-4xl font-headline text-primary italic tracking-tighter">
               {perfume.price || "₹450.00"}
             </p>
             
-            <div className="flex items-center justify-between w-full pt-4 border-t border-primary/5">
+            <div className="w-12 h-[1px] bg-primary/20 mx-auto" />
+
+            {/* Bottom Actions */}
+            <div className="flex items-center justify-between w-full pt-2">
               <Link 
                 href={`/perfumes/${perfume.id}`} 
-                className="text-[10px] uppercase tracking-[0.2em] font-bold text-secondary/60 hover:text-primary transition-colors flex items-center"
+                className="text-[11px] uppercase tracking-[0.3em] font-bold text-secondary/60 hover:text-primary transition-colors flex items-center group/link"
               >
                 Details
-                <ArrowRight className="ml-1 w-3 h-3" />
+                <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover/link:translate-x-1" />
               </Link>
               
               <Link href={perfume.maromaUrl} target="_blank">
                 <Button 
                   size="sm" 
-                  className="h-9 bg-secondary hover:bg-primary text-white rounded-full px-5 text-[10px] uppercase tracking-widest font-bold transition-all"
+                  className="h-14 bg-secondary hover:bg-primary text-white rounded-l-full rounded-r-none pr-10 pl-8 -mr-10 text-[11px] uppercase tracking-[0.3em] font-bold transition-all flex items-center gap-3 shadow-xl active:scale-95"
                 >
-                  <ShoppingBag className="w-3 h-3 mr-2" />
-                  Buy Now
+                  <ShoppingBag className="w-4.5 h-4.5" />
+                  Buy
                 </Button>
               </Link>
             </div>
