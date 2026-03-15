@@ -75,21 +75,69 @@
     },
     {
       "id": "p013",
-      "description": "Aromatherapy Roll On",
+      "description": "Aromatherapy - Bliss",
       "imageUrl": "https://picsum.photos/seed/p013/600/800",
-      "imageHint": "essential oils"
+      "imageHint": "orange blossom"
     },
     {
       "id": "p014",
-      "description": "Aromatherapy Spray",
+      "description": "Aromatherapy - Recharge",
       "imageUrl": "https://picsum.photos/seed/p014/600/800",
-      "imageHint": "mist spray"
+      "imageHint": "peppermint leaves"
     },
     {
       "id": "p015",
-      "description": "Men's EDT",
+      "description": "Aromatherapy - Dream",
       "imageUrl": "https://picsum.photos/seed/p015/600/800",
-      "imageHint": "mens perfume"
+      "imageHint": "chamomile flowers"
+    },
+    {
+      "id": "p016",
+      "description": "Aromatherapy - Focus",
+      "imageUrl": "https://picsum.photos/seed/p016/600/800",
+      "imageHint": "rosemary herb"
+    },
+    {
+      "id": "p017",
+      "description": "Aromatherapy - Serene",
+      "imageUrl": "https://picsum.photos/seed/p017/600/800",
+      "imageHint": "neroli petal"
+    },
+    {
+      "id": "p018",
+      "description": "Aromatherapy - Nurture",
+      "imageUrl": "https://picsum.photos/seed/p018/600/800",
+      "imageHint": "palmarosa oil"
+    },
+    {
+      "id": "p019",
+      "description": "Aromatherapy - Clear Mind",
+      "imageUrl": "https://picsum.photos/seed/p019/600/800",
+      "imageHint": "eucalyptus mist"
+    },
+    {
+      "id": "p020",
+      "description": "Aromatherapy - Delight",
+      "imageUrl": "https://picsum.photos/seed/p020/600/800",
+      "imageHint": "grapefruit zest"
+    },
+    {
+      "id": "p021",
+      "description": "Men's - Cedar Lavender",
+      "imageUrl": "https://picsum.photos/seed/p021/600/800",
+      "imageHint": "cedar wood"
+    },
+    {
+      "id": "p022",
+      "description": "Men's - Tonka Vetiver",
+      "imageUrl": "https://picsum.photos/seed/p022/600/800",
+      "imageHint": "tonka bean"
+    },
+    {
+      "id": "p023",
+      "description": "Men's - Orange Patchouli",
+      "imageUrl": "https://picsum.photos/seed/p023/600/800",
+      "imageHint": "patchouli leaf"
     }
   ]
 }

@@ -186,235 +186,76 @@ export const perfumes: Perfume[] = [
     price: "₹450.00"
   },
   {
-    id: "golden-amber-roll-on",
-    name: "Golden Amber Roll On",
-    description: "Radiant and grounding. 100% natural fruity citrus opens into a tropical floral heart, settling into smooth woody amber and labdanum.",
-    maromaUrl: "https://www.maroma.com/product/golden-amber-roll-on-perfume-oil/",
-    mainImageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-golden-amber-roll-on-perfume-oil-01.webp",
-    category: "Perfume Oil & Roll On",
-    warmth: 90, freshness: 30, sweetness: 50, earthiness: 60,
-    ingredients: ["Cypriol", "Labdanum", "Orange"],
-    noteFamilies: ["Warm", "Resinous"]
-  },
-  {
-    id: "wild-pomegranate-roll-on",
-    name: "Wild Pomegranate Roll On",
-    description: "A bold, captivating 100% natural fragrance that celebrates the luscious depth of Pomegranate. Juicy, ruby-red notes open with a sparkling brightness.",
-    maromaUrl: "https://www.maroma.com/product/wild-pomegranate-roll-on-perfume-oil/",
-    mainImageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-wild-pomegranate-roll-on-perfume-oil-01.webp",
-    category: "Perfume Oil & Roll On",
-    warmth: 35, freshness: 85, sweetness: 90, earthiness: 10,
-    ingredients: ["Benzoin", "Lime", "Tonka Bean"],
-    noteFamilies: ["Fruity"]
-  },
-  {
-    id: "lavender-roll-on",
-    name: "Lavender Roll On",
-    description: "A timeless 100% natural herbal classic. Fresh, floral, and deeply relaxing, capturing the essence of lavender fields at sunset.",
-    maromaUrl: "https://www.maroma.com/product/maroma-perfume-lavender-10ml/",
-    mainImageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-lavender-roll-on-perfume-oil-01.webp",
-    category: "Perfume Oil & Roll On",
-    warmth: 40, freshness: 85, sweetness: 20, earthiness: 30,
-    ingredients: ["Lavender", "Bergamot", "Moss"],
-    noteFamilies: ["Herbal", "Fresh", "Floral"]
-  },
-  {
-    id: "sandalwood-roll-on",
-    name: "Sandalwood Roll On",
-    description: "Spiritual and deep. A rich, creamy 100% natural wood scent that resonates with ancient wisdom and inner strength.",
-    maromaUrl: "https://www.maroma.com/product/maroma-perfume-sandalwood-10ml/",
-    mainImageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-mystic-sandal-roll-on-perfume-oil-01.webp",
-    category: "Perfume Oil & Roll On",
-    warmth: 85, freshness: 25, sweetness: 30, earthiness: 70,
-    ingredients: ["Sandalwood", "Cedarwood", "Amyris"],
-    noteFamilies: ["Woody", "Earthy"]
-  },
-  {
-    id: "vetiver-roll-on",
-    name: "Vetiver Roll On",
-    description: "Smoky, earthy, and powerful. 100% natural fragrance rooted in the soil, this scent provides an uncompromising foundation of character.",
-    maromaUrl: "https://www.maroma.com/product/maroma-perfume-vetiver-10ml/",
-    mainImageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-vetiver-roll-on-perfume-oil-01.webp",
-    category: "Perfume Oil & Roll On",
-    warmth: 70, freshness: 35, sweetness: 15, earthiness: 95,
-    ingredients: ["Vetiver", "Patchouli", "Black Pepper"],
-    noteFamilies: ["Earthy", "Woody"]
-  },
-  {
-    id: "olibanum-citrus-roll-on",
-    name: "Olibanum Citrus Roll On",
-    description: "Bright, zesty 100% natural citrus notes blended with the sacred warmth of Olibanum resin for clarity and revitalization.",
-    maromaUrl: "https://www.maroma.com/product/natural-olibanum-citrus-perfume-for-men-10ml-2/",
-    mainImageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-olibanum-citrus-men-100-natural-hair-body-wash-henna-leaf-fenugreek-220ml-01.webp",
-    category: "Perfume Oil & Roll On",
-    warmth: 45, freshness: 90, sweetness: 20, earthiness: 40,
-    ingredients: ["Lemon", "Olibanum", "Bergamot"],
-    noteFamilies: ["Citrus", "Resinous"]
-  },
-  {
-    id: "patchouli-roll-on",
-    name: "Patchouli Roll On",
-    description: "Deep, earthy, and unmistakable. Pure 100% natural Patchouli essential oil creates a scent that is both primal and spiritual.",
-    maromaUrl: "https://www.maroma.com/product/maroma-perfume-patchouli-10ml/",
-    mainImageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/exotic-patchouliroll-on-p-scaled.webp",
-    category: "Perfume Oil & Roll On",
-    warmth: 75, freshness: 30, sweetness: 20, earthiness: 90,
-    ingredients: ["Patchouli", "Cedarwood"],
-    noteFamilies: ["Earthy", "Woody"]
-  },
-  {
-    id: "jasmine-roll-on",
-    name: "Jasmine Roll On",
-    description: "The pure essence of Indian Jasmine. 100% natural, intoxicating, floral, and deeply romantic.",
-    maromaUrl: "https://www.maroma.com/product/maroma-perfume-jasmine-10ml/",
-    mainImageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-night-jasmine-roll-on-perfume-oil-01.webp",
-    category: "Perfume Oil & Roll On",
-    warmth: 50, freshness: 70, sweetness: 60, earthiness: 25,
-    ingredients: ["Jasmine", "Ylang Ylang"],
-    noteFamilies: ["Floral"]
-  },
-  {
-    id: "rose-roll-on",
-    name: "Rose Roll On",
-    description: "A classic, elegant 100% natural Rose fragrance that captures the dewy freshness of a garden in the morning.",
-    maromaUrl: "https://www.maroma.com/product/maroma-perfume-rose-10ml/",
-    mainImageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-spring-rose-roll-on-perfume-oil-01.webp",
-    category: "Perfume Oil & Roll On",
-    warmth: 55, freshness: 65, sweetness: 60, earthiness: 30,
-    ingredients: ["Rose", "Geranium", "Bergamot"],
-    noteFamilies: ["Floral"]
-  },
-  {
-    id: "solid-perfume-mystic-sandal",
-    name: "Solid Perfume - Mystic Sandal",
-    description: "A compact, long-lasting 100% natural solid balm version of the classic Sandalwood scent.",
-    maromaUrl: "https://www.maroma.com/product/solid-perfume-mystic-sandal-8gms/",
-    mainImageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-mystic-sandal-roll-on-perfume-oil-01.webp",
-    category: "Solid Perfume",
-    warmth: 80, freshness: 30, sweetness: 20, earthiness: 70,
-    ingredients: ["Beeswax", "Sandalwood", "Coconut Oil"],
-    noteFamilies: ["Woody"]
-  },
-  {
-    id: "solid-perfume-opium-flower",
-    name: "Solid Perfume - Opium Flower",
-    description: "The bold, 100% natural oriental warmth of Opium Flower in a skin-nourishing solid base.",
-    maromaUrl: "https://www.maroma.com/product/solid-perfume-opium-flower-8gms/",
-    mainImageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-opium-flower-roll-on-perfume-oil-01.webp",
-    category: "Solid Perfume",
-    warmth: 95, freshness: 15, sweetness: 40, earthiness: 75,
-    ingredients: ["Beeswax", "Myrrh", "Spice Oils"],
-    noteFamilies: ["Spice", "Resinous"]
-  },
-  {
-    id: "solid-perfume-wild-pomegranate",
-    name: "Solid Perfume - Wild Pomegranate",
-    description: "A succulent, 100% natural fruity solid perfume that lingers with tart sweetness.",
-    maromaUrl: "https://www.maroma.com/product/solid-perfume-wild-pomegranate-8gms/",
-    mainImageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-wild-pomegranate-roll-on-perfume-oil-01.webp",
-    category: "Solid Perfume",
-    warmth: 35, freshness: 85, sweetness: 90, earthiness: 10,
-    ingredients: ["Beeswax", "Red Cherry", "Peach"],
-    noteFamilies: ["Fruity"]
-  },
-  {
-    id: "solid-perfume-summer-berries",
-    name: "Solid Perfume - Summer Berries",
-    description: "A sun-kissed 100% natural fruity balm capturing the essence of ripe summer berries.",
-    maromaUrl: "https://www.maroma.com/product/solid-perfume-summer-berries-8gms/",
-    mainImageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-summer-berries-roll-on-perfume-oil-01.webp",
-    category: "Solid Perfume",
-    warmth: 75, freshness: 60, sweetness: 90, earthiness: 20,
-    ingredients: ["Beeswax", "Orange", "Vanilla"],
-    noteFamilies: ["Fruity", "Sweet"]
-  },
-  {
-    id: "solid-perfume-strawberry-blush",
-    name: "Solid Perfume - Strawberry Blush",
-    description: "Playful and elegant 100% natural strawberry essence in a convenient solid format.",
-    maromaUrl: "https://www.maroma.com/product/solid-perfume-strawberry-blush-8gms/",
-    mainImageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-strawberry-blush-roll-on-perfume-oil-01.webp",
-    category: "Solid Perfume",
-    warmth: 40, freshness: 80, sweetness: 95, earthiness: 10,
-    ingredients: ["Beeswax", "Strawberry", "Peach"],
-    noteFamilies: ["Fruity", "Sweet"]
-  },
-  {
-    id: "solid-perfume-cherry-blossom",
-    name: "Solid Perfume - Cherry Blossom",
-    description: "A romantic and delicate 100% natural floral balm that captures the sparkle of spring.",
-    maromaUrl: "https://www.maroma.com/product/solid-perfume-cherry-blossom-8gms/",
-    mainImageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-cherry-blossom-roll-on-perfume-oil-01.webp",
-    category: "Solid Perfume",
-    warmth: 40, freshness: 80, sweetness: 50, earthiness: 20,
-    ingredients: ["Beeswax", "Rose", "Tonka Bean"],
-    noteFamilies: ["Floral", "Fresh"]
-  },
-  {
     id: "aromatherapy-inspire",
     name: "Aromatherapy - Inspire",
     description: "Spark 100% natural creativity and focus with a blend of Lemon and Frankincense.",
     maromaUrl: "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-inspire-10ml/",
-    mainImageUrl: "https://picsum.photos/seed/p013/600/800",
+    mainImageUrl: "https://picsum.photos/seed/p016/600/800",
     category: "Aromatherapy",
     warmth: 50, freshness: 90, sweetness: 10, earthiness: 40,
     ingredients: ["Lemon", "Rosemary", "Frankincense"],
-    noteFamilies: ["Citrus", "Herbal"]
+    noteFamilies: ["Citrus", "Herbal"],
+    price: "₹450.00"
   },
   {
     id: "aromatherapy-recharge",
     name: "Aromatherapy - Recharge",
     description: "Revitalize your 100% natural energy with zesty Peppermint and Orange.",
     maromaUrl: "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-recharge-10ml/",
-    mainImageUrl: "https://picsum.photos/seed/p013/600/800",
+    mainImageUrl: "https://picsum.photos/seed/p014/600/800",
     category: "Aromatherapy",
     warmth: 40, freshness: 95, sweetness: 20, earthiness: 50,
     ingredients: ["Peppermint", "Orange", "Cedarwood"],
-    noteFamilies: ["Fresh", "Minty"]
+    noteFamilies: ["Fresh", "Minty"],
+    price: "₹450.00"
   },
   {
     id: "aromatherapy-stress-away",
     name: "Aromatherapy - Stress Away",
     description: "Melt away 100% natural tension with Lavender and Clary Sage.",
     maromaUrl: "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-stressaway-10ml/",
-    mainImageUrl: "https://picsum.photos/seed/p013/600/800",
+    mainImageUrl: "https://picsum.photos/seed/p011/600/800",
     category: "Aromatherapy",
     warmth: 45, freshness: 80, sweetness: 15, earthiness: 70,
     ingredients: ["Lavender", "Clary Sage", "Vetiver"],
-    noteFamilies: ["Herbal", "Earthy"]
+    noteFamilies: ["Herbal", "Earthy"],
+    price: "₹450.00"
   },
   {
     id: "aromatherapy-serene",
     name: "Aromatherapy - Serene",
     description: "Find 100% natural inner peace with a delicate blend of Petitgrain and Neroli.",
     maromaUrl: "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-serene-10ml/",
-    mainImageUrl: "https://picsum.photos/seed/p013/600/800",
+    mainImageUrl: "https://picsum.photos/seed/p017/600/800",
     category: "Aromatherapy",
     warmth: 55, freshness: 85, sweetness: 30, earthiness: 30,
     ingredients: ["Petitgrain", "Neroli", "Rosewood"],
-    noteFamilies: ["Citrus", "Floral"]
+    noteFamilies: ["Citrus", "Floral"],
+    price: "₹450.00"
   },
   {
     id: "aromatherapy-nurture",
     name: "Aromatherapy - Nurture",
     description: "Soothing 100% natural care with Rose and Palmarosa for emotional balance.",
     maromaUrl: "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-nurture-10ml/",
-    mainImageUrl: "https://picsum.photos/seed/p013/600/800",
+    mainImageUrl: "https://picsum.photos/seed/p018/600/800",
     category: "Aromatherapy",
     warmth: 65, freshness: 60, sweetness: 40, earthiness: 50,
     ingredients: ["Rose", "Palmarosa", "Sandalwood"],
-    noteFamilies: ["Floral", "Woody"]
+    noteFamilies: ["Floral", "Woody"],
+    price: "₹450.00"
   },
   {
     id: "aromatherapy-dream",
     name: "Aromatherapy - Dream",
     description: "Prepare for 100% natural rest with Lavender and Chamomile.",
     maromaUrl: "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-dream-10ml/",
-    mainImageUrl: "https://picsum.photos/seed/p013/600/800",
+    mainImageUrl: "https://picsum.photos/seed/p015/600/800",
     category: "Aromatherapy",
     warmth: 40, freshness: 85, sweetness: 35, earthiness: 30,
     ingredients: ["Chamomile", "Lavender", "Ylang Ylang"],
-    noteFamilies: ["Herbal", "Floral"]
+    noteFamilies: ["Herbal", "Floral"],
+    price: "₹450.00"
   },
   {
     id: "aromatherapy-bliss",
@@ -425,105 +266,55 @@ export const perfumes: Perfume[] = [
     category: "Aromatherapy",
     warmth: 75, freshness: 70, sweetness: 85, earthiness: 20,
     ingredients: ["Orange", "Ylang Ylang", "Vanilla"],
-    noteFamilies: ["Citrus", "Floral", "Sweet"]
-  },
-  {
-    id: "aromatherapy-delight",
-    name: "Aromatherapy - Delight",
-    description: "A joyful 100% natural blend of Grapefruit and Geranium.",
-    maromaUrl: "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-delight-10ml/",
-    mainImageUrl: "https://picsum.photos/seed/p013/600/800",
-    category: "Aromatherapy",
-    warmth: 40, freshness: 95, sweetness: 40, earthiness: 20,
-    ingredients: ["Grapefruit", "Geranium", "Bergamot"],
-    noteFamilies: ["Citrus", "Floral"]
+    noteFamilies: ["Citrus", "Floral", "Sweet"],
+    price: "₹450.00"
   },
   {
     id: "aromatherapy-clear-mind-spray",
     name: "Aromatherapy Spray - Clear Mind",
     description: "Refresh your environment with this 100% natural crisp botanical spray.",
     maromaUrl: "https://www.maroma.com/product/aromatherapy-spray-10ml-clear-mind/",
-    mainImageUrl: "https://picsum.photos/seed/p014/600/800",
+    mainImageUrl: "https://picsum.photos/seed/p019/600/800",
     category: "Aromatherapy",
     warmth: 30, freshness: 95, sweetness: 10, earthiness: 60,
     ingredients: ["Peppermint", "Lemon", "Eucalyptus"],
-    noteFamilies: ["Fresh", "Minty"]
-  },
-  {
-    id: "aromatherapy-recharge-spray",
-    name: "Aromatherapy Spray - Recharge",
-    description: "An 100% natural energizing mist designed to lift the spirit.",
-    maromaUrl: "https://www.maroma.com/product/aromatherapy-spray-10ml-recharge/",
-    mainImageUrl: "https://picsum.photos/seed/p014/600/800",
-    category: "Aromatherapy",
-    warmth: 40, freshness: 95, sweetness: 20, earthiness: 50,
-    ingredients: ["Orange", "Grapefruit", "Gingergrass"],
-    noteFamilies: ["Citrus", "Fresh"]
-  },
-  {
-    id: "aromatherapy-stress-away-spray",
-    name: "Aromatherapy Spray - Stress Away",
-    description: "A 100% natural calming mist to soothe the atmosphere.",
-    maromaUrl: "https://www.maroma.com/product/aromatherapy-spray-10ml-stress-away/",
-    mainImageUrl: "https://picsum.photos/seed/p014/600/800",
-    category: "Aromatherapy",
-    warmth: 45, freshness: 85, sweetness: 15, earthiness: 70,
-    ingredients: ["Lavender", "Clary Sage", "Bergamot"],
-    noteFamilies: ["Herbal", "Fresh"]
-  },
-  {
-    id: "aromatherapy-uplifting-spray",
-    name: "Aromatherapy Spray - Uplifting",
-    description: "Brighten any room with this 100% natural joyful blend.",
-    maromaUrl: "https://www.maroma.com/product/aromatherapy-spray-10ml-uplifting/",
-    mainImageUrl: "https://picsum.photos/seed/p014/600/800",
-    category: "Aromatherapy",
-    warmth: 50, freshness: 90, sweetness: 30, earthiness: 40,
-    ingredients: ["Lemon", "Neroli", "Vanilla"],
-    noteFamilies: ["Citrus", "Floral"]
+    noteFamilies: ["Fresh", "Minty"],
+    price: "₹450.00"
   },
   {
     id: "cedar-lavender-edt",
     name: "Cedar Lavender Perfume for Men",
     description: "A classic, sophisticated 100% natural masculine scent.",
     maromaUrl: "https://www.maroma.com/product/natural-cedar-lavender-perfume-for-men-10ml/",
-    mainImageUrl: "https://picsum.photos/seed/p015/600/800",
+    mainImageUrl: "https://picsum.photos/seed/p021/600/800",
     category: "Eau de Toilette",
     warmth: 60, freshness: 85, sweetness: 10, earthiness: 70,
     ingredients: ["Lavender", "Himalayan Cedarwood", "Geranium"],
-    noteFamilies: ["Woody", "Herbal"]
+    noteFamilies: ["Woody", "Herbal"],
+    price: "₹450.00"
   },
   {
     id: "tonka-vetiver-edt",
     name: "Tonka Vetiver Perfume for Men",
     description: "A deep, smoky 100% natural Vetiver balanced by Tonka Bean.",
     maromaUrl: "https://www.maroma.com/product/natural-tonka-vetiver-perfume-for-men-10ml/",
-    mainImageUrl: "https://picsum.photos/seed/p015/600/800",
+    mainImageUrl: "https://picsum.photos/seed/p022/600/800",
     category: "Eau de Toilette",
     warmth: 40, freshness: 75, sweetness: 50, earthiness: 85,
     ingredients: ["Vetiver", "Tonka Bean", "Bergamot"],
-    noteFamilies: ["Woody", "Gourmand"]
-  },
-  {
-    id: "olibanum-citrus-edt",
-    name: "Olibanum Citrus Perfume for Men",
-    description: "A crisp, refreshing 100% natural Eau de Toilette.",
-    maromaUrl: "https://www.maroma.com/product/natural-olibanum-citrus-perfume-for-men-10ml-2/",
-    mainImageUrl: "https://picsum.photos/seed/p015/600/800",
-    category: "Eau de Toilette",
-    warmth: 45, freshness: 95, sweetness: 10, earthiness: 50,
-    ingredients: ["Lemon", "Olibanum", "Cedarwood"],
-    noteFamilies: ["Citrus", "Resinous"]
+    noteFamilies: ["Woody", "Gourmand"],
+    price: "₹450.00"
   },
   {
     id: "orange-patchouli-edt",
     name: "Orange Patchouli Perfume for Men",
     description: "Vibrant 100% natural orange meets the depth of Patchouli.",
     maromaUrl: "https://www.maroma.com/product/natural-orange-patchouli-perfume-for-men-10ml/",
-    mainImageUrl: "https://picsum.photos/seed/p015/600/800",
+    mainImageUrl: "https://picsum.photos/seed/p023/600/800",
     category: "Eau de Toilette",
     warmth: 70, freshness: 65, sweetness: 30, earthiness: 80,
     ingredients: ["Orange", "Patchouli", "Black Pepper"],
-    noteFamilies: ["Citrus", "Earthy", "Spice"]
+    noteFamilies: ["Citrus", "Earthy", "Spice"],
+    price: "₹450.00"
   }
 ]
