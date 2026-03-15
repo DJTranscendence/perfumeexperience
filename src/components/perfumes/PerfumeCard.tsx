@@ -12,7 +12,8 @@ type PerfumeCardProps = {
 /**
  * @fileOverview PerfumeCard component
  * Implements a strict 2H x 1W (2:1) luxury layout.
- * Features: 55-60% image focus, U-shaped backdrop, central price pill, and lowercase titles.
+ * Features: 55% image focus, U-shaped backdrop, central price pill, and lowercase titles.
+ * Note Badge: Floating pill design for elegance.
  */
 export function PerfumeCard({ perfume }: PerfumeCardProps) {
   const displayImage = perfume.mainImageUrl || perfume.imageUrl;
@@ -28,8 +29,8 @@ export function PerfumeCard({ perfume }: PerfumeCardProps) {
           {/* U-Shaped Arch Backdrop */}
           <div className="absolute top-0 w-[85%] h-full bg-primary/10 rounded-b-full transition-transform duration-700 group-hover:scale-105" />
           
-          {/* Note Badge (Top Left) */}
-          <div className="absolute top-8 left-0 bg-white/90 backdrop-blur-sm px-5 py-2 rounded-r-xl shadow-sm z-20 border-y border-r border-primary/10">
+          {/* Note Badge: Floating Pill (Rounded all corners) */}
+          <div className="absolute top-8 left-6 bg-white/95 backdrop-blur-md px-5 py-2 rounded-full shadow-sm z-20 border border-primary/10">
             <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-primary">
               {primaryNote}
             </span>
@@ -64,7 +65,7 @@ export function PerfumeCard({ perfume }: PerfumeCardProps) {
             </div>
           </div>
 
-          {/* Lowercase Title: Scaled for readability */}
+          {/* Lowercase Title: Large and centered */}
           <Link href={`/perfumes/${perfume.id}`} className="block mb-6 w-full">
             <h3 className="text-3xl md:text-4xl font-headline lowercase tracking-tight text-secondary leading-[1.1] transition-colors hover:text-primary">
               {perfume.name}
@@ -76,7 +77,7 @@ export function PerfumeCard({ perfume }: PerfumeCardProps) {
             {perfume.description}
           </p>
           
-          {/* Bottom Buy Button */}
+          {/* Bottom Buy Button: Pill shape */}
           <div className="mt-auto w-full">
             <Link href={perfume.maromaUrl} target="_blank">
               <Button 
