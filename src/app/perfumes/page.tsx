@@ -100,7 +100,7 @@ function DiscoveryContent() {
     )}>
       {/* 1. Compact Search */}
       <div className={cn("relative group", horizontal ? "w-full md:w-64" : "space-y-4 w-full")}>
-        {!horizontal && <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-[0_1px_1px_rgba(0,0,0,0.2)]">Olfactory Search</h4>}
+        {!horizontal && <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)]">Olfactory Search</h4>}
         <div className="relative">
           <Input 
             placeholder="Search essences..." 
@@ -123,7 +123,7 @@ function DiscoveryContent() {
       <div className={cn("flex flex-col gap-6", horizontal ? "flex-1 md:flex-row md:items-center overflow-hidden" : "w-full")}>
         {/* 2. Collection Bar */}
         <div className={cn("flex items-center gap-4", horizontal ? "border-l border-primary/10 pl-6 shrink-0" : "flex-col items-start space-y-4")}>
-          {!horizontal && <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary">Collection</h4>}
+          {!horizontal && <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)]">Collection</h4>}
           <div className="flex flex-wrap gap-3">
             {categoryList.map(cat => (
               <label key={cat} className="flex items-center gap-2 cursor-pointer group">
@@ -152,7 +152,7 @@ function DiscoveryContent() {
 
         {/* 3. Architecture Bar */}
         <div className={cn("flex items-center gap-4", horizontal ? "border-l border-primary/10 pl-6 overflow-hidden" : "flex-col items-start space-y-4")}>
-          {!horizontal && <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary">Architecture</h4>}
+          {!horizontal && <h4 className="text-[11px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)]">Architecture</h4>}
           <div className={cn("flex items-center gap-2", horizontal ? "overflow-x-auto no-scrollbar pb-1" : "flex-wrap")}>
             {noteCategories.map(cat => (
               <button
@@ -199,7 +199,7 @@ function DiscoveryContent() {
     <main className="container mx-auto px-4 py-32">
       <div className="flex flex-col md:flex-row justify-between items-baseline mb-12 gap-6 animate-in fade-in slide-in-from-top-4 duration-1000">
         <div>
-          <span className="text-[11px] uppercase tracking-[0.5em] text-primary font-bold mb-4 block">The Maroma Archive</span>
+          <span className="text-[11px] uppercase tracking-[0.5em] text-primary font-bold mb-4 block drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]">The Maroma Archive</span>
           <h1 className="text-6xl md:text-8xl font-headline tracking-tighter leading-[0.9]">Discovery <br /> Laboratory</h1>
         </div>
         <div className="flex items-center gap-6">
@@ -207,7 +207,7 @@ function DiscoveryContent() {
             <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold mb-1">
               Currently Cataloged
             </p>
-            <p className="text-2xl font-headline italic text-primary">
+            <p className="text-2xl font-headline italic text-primary drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)]">
               {isLoading ? "..." : `${filteredPerfumes.length} unique essences`}
             </p>
           </div>
@@ -252,7 +252,7 @@ function DiscoveryContent() {
           {isLoading ? (
             <div className="flex flex-col items-center justify-center py-48 gap-6">
               <Loader2 className="w-12 h-12 animate-spin text-primary opacity-30" />
-              <p className="text-[10px] uppercase tracking-[0.4em] text-primary font-bold">Opening the Archives...</p>
+              <p className="text-[10px] uppercase tracking-[0.4em] text-primary font-bold drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)]">Opening the Archives...</p>
             </div>
           ) : filteredPerfumes.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-24 justify-items-center">
