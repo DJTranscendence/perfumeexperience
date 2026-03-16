@@ -101,7 +101,7 @@ export default function ProfileBuilder() {
   return (
     <div className="min-h-screen bg-transparent">
       <Header />
-      <main className="container mx-auto px-4 pt-48 pb-32 max-w-[1600px]">
+      <main className="container mx-auto px-4 pt-48 pb-32 w-full max-w-none">
         <div className="text-center mb-24 animate-in fade-in slide-in-from-top-8 duration-1000">
           <h1 className="text-6xl md:text-8xl font-headline mb-6 text-secondary">Maroma Intuition</h1>
           <p className="text-xl md:text-2xl text-muted-foreground max-w-4xl mx-auto italic leading-relaxed">
@@ -110,9 +110,8 @@ export default function ProfileBuilder() {
         </div>
 
         <div className="space-y-24">
-          {/* FULL WIDTH SLIDERS SECTION */}
           <Card className="rounded-none border-primary/10 shadow-none bg-white/60 backdrop-blur-2xl p-8 md:p-24 animate-in fade-in slide-in-from-bottom-8 duration-1000">
-            <CardHeader className="px-0 pt-0 mb-16">
+            <CardHeader className="px-0 pt-0 mb-16 text-center">
               <CardTitle className="font-headline text-5xl md:text-6xl mb-4">Intuition Sliders</CardTitle>
               <CardDescription className="uppercase tracking-[0.4em] text-xs font-bold text-primary">
                 Adjust the levels below to create your perfect scent profile.
@@ -206,7 +205,6 @@ export default function ProfileBuilder() {
             </CardContent>
           </Card>
 
-          {/* FULL WIDTH RESULT SECTION */}
           {result && (
             <div className="animate-in fade-in slide-in-from-bottom-12 duration-1000">
               <div className="relative p-12 md:p-24 bg-white shadow-2xl border border-primary/10 overflow-hidden min-h-[500px] flex flex-col justify-center text-center">
