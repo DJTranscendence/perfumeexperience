@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
@@ -14,7 +13,6 @@ import { doc, getDoc, serverTimestamp } from "firebase/firestore";
 import { setDocumentNonBlocking } from "@/firebase/non-blocking-updates";
 import { initiateAnonymousSignIn } from "@/firebase/non-blocking-login";
 import { useToast } from "@/hooks/use-toast";
-import Image from "next/image";
 
 export default function ProfileBuilder() {
   const { user, isUserLoading } = useUser();
@@ -104,128 +102,136 @@ export default function ProfileBuilder() {
     <div className="min-h-screen bg-transparent">
       <Header />
       <main className="container mx-auto px-4 pt-48 pb-32 max-w-[1600px]">
-        <div className="text-center mb-16">
-          <h1 className="text-5xl md:text-7xl font-headline mb-4">Maroma Intuition</h1>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto italic">
-            Find your perfect fragrance by feeling. Let your intuition guide you to adjust the sliders below and we will recommend the perfect scent based on your sensory DNA.
+        <div className="text-center mb-24 animate-in fade-in slide-in-from-top-8 duration-1000">
+          <h1 className="text-6xl md:text-8xl font-headline mb-6 text-secondary">Maroma Intuition</h1>
+          <p className="text-xl md:text-2xl text-muted-foreground max-w-4xl mx-auto italic leading-relaxed">
+            "Find your perfect fragrance by feeling. Let your intuition guide you to reveal your unique sensory DNA."
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-start">
-          <Card className="rounded-none border-primary/20 shadow-none bg-white/60 backdrop-blur-sm p-12">
-            <CardHeader className="px-0 pt-0 mb-12">
-              <CardTitle className="font-headline text-4xl">Intuition Sliders</CardTitle>
-              <CardDescription className="uppercase tracking-widest text-xs font-bold text-primary/60">Adjust the levels below to create your perfect scent profile.</CardDescription>
+        <div className="space-y-24">
+          {/* FULL WIDTH SLIDERS SECTION */}
+          <Card className="rounded-none border-primary/10 shadow-none bg-white/60 backdrop-blur-2xl p-8 md:p-24 animate-in fade-in slide-in-from-bottom-8 duration-1000">
+            <CardHeader className="px-0 pt-0 mb-16">
+              <CardTitle className="font-headline text-5xl md:text-6xl mb-4">Intuition Sliders</CardTitle>
+              <CardDescription className="uppercase tracking-[0.4em] text-xs font-bold text-primary">
+                Adjust the levels below to create your perfect scent profile.
+              </CardDescription>
             </CardHeader>
-            <CardContent className="px-0 space-y-20">
-              <div className="space-y-6">
-                <div className="flex justify-between items-center text-sm uppercase tracking-widest font-bold">
-                  <span>Freshness</span>
-                  <span className="text-primary font-spartan text-2xl">{profile.freshness}%</span>
+            <CardContent className="px-0">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-32 gap-y-20">
+                <div className="space-y-8">
+                  <div className="flex justify-between items-center text-sm uppercase tracking-[0.3em] font-bold">
+                    <span>Freshness</span>
+                    <span className="text-primary font-spartan text-3xl">{profile.freshness}%</span>
+                  </div>
+                  <Slider 
+                    value={[profile.freshness]} 
+                    onValueChange={(val) => handleSliderChange("freshness", val)} 
+                    max={100} step={1} 
+                    rangeStyle={{ backgroundColor: getFreshnessColor(profile.freshness) }}
+                    thumbStyle={{ backgroundColor: getFreshnessColor(profile.freshness) }}
+                  />
+                  <div className="flex justify-between text-[11px] text-muted-foreground uppercase tracking-[0.4em] font-bold italic">
+                    <span>Deep / Dark</span>
+                    <span>Light / Crisp</span>
+                  </div>
                 </div>
-                <Slider 
-                  value={[profile.freshness]} 
-                  onValueChange={(val) => handleSliderChange("freshness", val)} 
-                  max={100} step={1} 
-                  rangeStyle={{ backgroundColor: getFreshnessColor(profile.freshness) }}
-                  thumbStyle={{ backgroundColor: getFreshnessColor(profile.freshness) }}
-                />
-                <div className="flex justify-between text-[11px] text-muted-foreground uppercase tracking-widest font-bold italic">
-                  <span>Deep / Dark</span>
-                  <span>Light / Crisp</span>
+
+                <div className="space-y-8">
+                  <div className="flex justify-between items-center text-sm uppercase tracking-[0.3em] font-bold">
+                    <span>Warmth</span>
+                    <span className="text-primary font-spartan text-3xl">{profile.warmth}%</span>
+                  </div>
+                  <Slider 
+                    value={[profile.warmth]} 
+                    onValueChange={(val) => handleSliderChange("warmth", val)} 
+                    max={100} step={1} 
+                    rangeStyle={{ backgroundColor: getWarmthColor(profile.warmth) }}
+                    thumbStyle={{ backgroundColor: getWarmthColor(profile.warmth) }}
+                  />
+                  <div className="flex justify-between text-[11px] text-muted-foreground uppercase tracking-[0.4em] font-bold italic">
+                    <span>Cool / Breezy</span>
+                    <span>Amber / Solar</span>
+                  </div>
+                </div>
+
+                <div className="space-y-8">
+                  <div className="flex justify-between items-center text-sm uppercase tracking-[0.3em] font-bold">
+                    <span>Sweetness</span>
+                    <span className="text-primary font-spartan text-3xl">{profile.sweetness}%</span>
+                  </div>
+                  <Slider 
+                    value={[profile.sweetness]} 
+                    onValueChange={(val) => handleSliderChange("sweetness", val)} 
+                    max={100} step={1} 
+                    rangeStyle={{ backgroundColor: getSweetnessColor(profile.sweetness) }}
+                    thumbStyle={{ backgroundColor: getSweetnessColor(profile.sweetness) }}
+                  />
+                  <div className="flex justify-between text-[11px] text-muted-foreground uppercase tracking-[0.4em] font-bold italic">
+                    <span>Dry / Sharp</span>
+                    <span>Honeyed / Gourmand</span>
+                  </div>
+                </div>
+
+                <div className="space-y-8">
+                  <div className="flex justify-between items-center text-sm uppercase tracking-[0.3em] font-bold">
+                    <span>Earthiness</span>
+                    <span className="text-primary font-spartan text-3xl">{profile.earthiness}%</span>
+                  </div>
+                  <Slider 
+                    value={[profile.earthiness]} 
+                    onValueChange={(val) => handleSliderChange("earthiness", val)} 
+                    max={100} step={1} 
+                    rangeStyle={{ backgroundColor: getEarthinessColor(profile.earthiness) }}
+                    thumbStyle={{ backgroundColor: getEarthinessColor(profile.earthiness) }}
+                  />
+                  <div className="flex justify-between text-[11px] text-muted-foreground uppercase tracking-[0.4em] font-bold italic">
+                    <span>Airy / Synthetic</span>
+                    <span>Rooted / Forest-like</span>
+                  </div>
                 </div>
               </div>
 
-              <div className="space-y-6">
-                <div className="flex justify-between items-center text-sm uppercase tracking-widest font-bold">
-                  <span>Warmth</span>
-                  <span className="text-primary font-spartan text-2xl">{profile.warmth}%</span>
-                </div>
-                <Slider 
-                  value={[profile.warmth]} 
-                  onValueChange={(val) => handleSliderChange("warmth", val)} 
-                  max={100} step={1} 
-                  rangeStyle={{ backgroundColor: getWarmthColor(profile.warmth) }}
-                  thumbStyle={{ backgroundColor: getWarmthColor(profile.warmth) }}
-                />
-                <div className="flex justify-between text-[11px] text-muted-foreground uppercase tracking-widest font-bold italic">
-                  <span>Cool / Breezy</span>
-                  <span>Amber / Solar</span>
-                </div>
+              <div className="flex justify-center mt-24">
+                <Button 
+                  onClick={handleGenerate} 
+                  disabled={isGenerating || isUserLoading}
+                  className="w-full max-w-2xl h-24 bg-primary hover:bg-primary/90 text-white rounded-none uppercase tracking-[0.5em] text-sm font-bold shadow-2xl transition-all active:scale-95"
+                >
+                  {isGenerating ? <Loader2 className="w-6 h-6 mr-6 animate-spin" /> : <Sparkles className="w-6 h-6 mr-6" />}
+                  {isGenerating ? "Synthesizing DNA..." : "Generate Scent Summary"}
+                </Button>
               </div>
-
-              <div className="space-y-6">
-                <div className="flex justify-between items-center text-sm uppercase tracking-widest font-bold">
-                  <span>Sweetness</span>
-                  <span className="text-primary font-spartan text-2xl">{profile.sweetness}%</span>
-                </div>
-                <Slider 
-                  value={[profile.sweetness]} 
-                  onValueChange={(val) => handleSliderChange("sweetness", val)} 
-                  max={100} step={1} 
-                  rangeStyle={{ backgroundColor: getSweetnessColor(profile.sweetness) }}
-                  thumbStyle={{ backgroundColor: getSweetnessColor(profile.sweetness) }}
-                />
-                <div className="flex justify-between text-[11px] text-muted-foreground uppercase tracking-widest font-bold italic">
-                  <span>Dry / Sharp</span>
-                  <span>Honeyed / Gourmand</span>
-                </div>
-              </div>
-
-              <div className="space-y-6">
-                <div className="flex justify-between items-center text-sm uppercase tracking-widest font-bold">
-                  <span>Earthiness</span>
-                  <span className="text-primary font-spartan text-2xl">{profile.earthiness}%</span>
-                </div>
-                <Slider 
-                  value={[profile.earthiness]} 
-                  onValueChange={(val) => handleSliderChange("earthiness", val)} 
-                  max={100} step={1} 
-                  rangeStyle={{ backgroundColor: getEarthinessColor(profile.earthiness) }}
-                  thumbStyle={{ backgroundColor: getEarthinessColor(profile.earthiness) }}
-                />
-                <div className="flex justify-between text-[11px] text-muted-foreground uppercase tracking-widest font-bold italic">
-                  <span>Airy / Synthetic</span>
-                  <span>Rooted / Forest-like</span>
-                </div>
-              </div>
-
-              <Button 
-                onClick={handleGenerate} 
-                disabled={isGenerating || isUserLoading}
-                className="w-full h-20 bg-primary hover:bg-primary/90 text-white rounded-none uppercase tracking-[0.4em] text-sm font-bold shadow-2xl transition-all active:scale-95 mt-12"
-              >
-                {isGenerating ? <Loader2 className="w-6 h-6 mr-4 animate-spin" /> : <Sparkles className="w-6 h-6 mr-4" />}
-                {isGenerating ? "Synthesizing DNA..." : "Generate Scent Summary"}
-              </Button>
             </CardContent>
           </Card>
 
-          <div className="lg:sticky lg:top-48 h-full min-h-[600px]">
-            {result && (
-              <div className="animate-in fade-in slide-in-from-right-12 duration-1000 h-full">
-                <div className="relative p-16 bg-white shadow-2xl border border-primary/10 overflow-hidden h-full flex flex-col justify-center min-h-[600px]">
-                  <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full -translate-y-32 translate-x-32"></div>
-                  <div className="absolute bottom-0 left-0 w-80 h-80 bg-secondary/5 rounded-full translate-y-40 -translate-x-40"></div>
-                  
-                  <h3 className="font-headline text-4xl mb-12 relative">Your Fragrance DNA</h3>
-                  <p className="text-3xl font-headline italic leading-relaxed text-muted-foreground mb-16 relative">
-                    "{result.summary}"
-                  </p>
-                  
-                  <Link href="/recommendations" className="relative">
-                    <Button size="lg" className="w-full bg-secondary hover:bg-secondary/90 text-white rounded-none h-20 uppercase tracking-[0.3em] text-xs font-bold shadow-xl">
+          {/* FULL WIDTH RESULT SECTION */}
+          {result && (
+            <div className="animate-in fade-in slide-in-from-bottom-12 duration-1000">
+              <div className="relative p-12 md:p-24 bg-white shadow-2xl border border-primary/10 overflow-hidden min-h-[500px] flex flex-col justify-center text-center">
+                <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full -translate-y-48 translate-x-48"></div>
+                <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-secondary/5 rounded-full translate-y-64 -translate-x-64"></div>
+                
+                <h3 className="font-headline text-5xl md:text-6xl mb-12 relative">Your Fragrance DNA</h3>
+                <p className="text-3xl md:text-5xl font-headline italic leading-relaxed text-muted-foreground mb-20 relative max-w-6xl mx-auto">
+                  "{result.summary}"
+                </p>
+                
+                <div className="relative flex justify-center">
+                  <Link href="/recommendations" className="w-full max-w-xl">
+                    <Button size="lg" className="w-full bg-secondary hover:bg-secondary/90 text-white rounded-none h-20 uppercase tracking-[0.4em] text-xs font-bold shadow-xl">
                       View Personalized Recommendations
                       <Send className="w-5 h-5 ml-4" />
                     </Button>
                   </Link>
                 </div>
-                <p className="mt-8 text-center text-[10px] uppercase tracking-widest text-muted-foreground font-bold italic">
-                  Your profile is securely saved in the Maroma Cloud.
-                </p>
               </div>
-            )}
-          </div>
+              <p className="mt-12 text-center text-[11px] uppercase tracking-[0.4em] text-muted-foreground font-bold italic">
+                Your profile is securely saved in the Maroma Cloud.
+              </p>
+            </div>
+          )}
         </div>
       </main>
     </div>
