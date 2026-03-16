@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from "next/link";
@@ -35,12 +36,12 @@ export function DiscoveryPathways() {
               </div>
               <h3 className="text-4xl font-headline mb-6 text-secondary tracking-tight">The Intuition Selector</h3>
               <p className="text-muted-foreground text-lg leading-relaxed italic mb-8">
-                "Discover by feeling. Let your sensory DNA guide you through our intuitive laboratory to reveal your ideal fragrance profile."
+                "Discover by feeling. Let your sensory profile guide you through our intuitive laboratory to reveal your ideal fragrance profile."
               </p>
               <ul className="space-y-3 text-[10px] uppercase tracking-widest font-bold text-secondary/60">
                 <li className="flex items-center gap-3">
                   <div className="w-1 h-1 bg-primary rounded-full" />
-                  Sensory DNA Analysis
+                  Sensory Profile Analysis
                 </li>
                 <li className="flex items-center gap-3">
                   <div className="w-1 h-1 bg-primary rounded-full" />

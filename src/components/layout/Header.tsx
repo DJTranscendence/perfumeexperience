@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -39,7 +40,7 @@ export function Header() {
   const EMBLEM_LOGO = "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Maroma%20Logo%2FLOGO%20only%20NEW%20TRANS%202025.png?alt=media&token=8e61bd32-9371-47aa-ad9e-fd22aea3413d";
 
   return (
-    <header className="fixed top-0 z-[100] w-full bg-background/60 backdrop-blur-2xl border-b border-primary/20">
+    <header className="fixed top-0 z-[100] w-full bg-background/60 backdrop-blur-2xl">
       <div className="container mx-auto px-4 h-20 flex items-center justify-between relative">
         
         {/* Left Section: Logo */}
