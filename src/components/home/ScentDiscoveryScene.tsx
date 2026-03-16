@@ -34,7 +34,7 @@ const DEFAULT_NOTES: NoteInfo[] = [
   },
   {
     label: "Fruity",
-    description: "Succulent, sun-ripened fruits that add a playful, modern sparkle to your individual fragrance DNA.",
+    description: "Succulent, sun-ripened fruits that add a playful, modern sparkle to your individual fragrance profile.",
     url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FFruity.png?alt=media&token=7575f2e9-14bc-4e00-aaaa-35ed159f7ba6"
   },
   {
@@ -308,16 +308,18 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
       const hits = ray.intersectObjects(scene.children, true);
       if (hits.length) {
         const hitObject = hits[0].object;
-        if (hitObject.userData.isButton) {
-          let obj: any = hitObject;
-          while (obj.parent && !(obj instanceof THREE.Group)) obj = obj.parent;
-          if (obj instanceof THREE.Group) {
-            onSelectNote({
-              label: obj.userData.label,
-              description: obj.userData.description,
-              url: obj.userData.url
-            });
-          }
+        
+        let obj: any = hitObject;
+        while (obj && !(obj instanceof THREE.Group && obj.userData.label)) {
+          obj = obj.parent;
+        }
+
+        if (obj && obj.userData.label) {
+          onSelectNote({
+            label: obj.userData.label,
+            description: obj.userData.description,
+            url: obj.userData.url
+          });
         }
       }
     };
