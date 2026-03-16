@@ -62,11 +62,7 @@ export function ScentExperienceHero() {
 
       </div>
 
-      {/* 3. Hero Text - Scrolls in */}
-      <div className="container mx-auto px-4 z-40 text-center mt-12 max-w-3xl animate-in fade-in slide-in-from-bottom-12 duration-1000 delay-500">
-        <h2 className="text-6xl md:text-8xl font-headline mb-4 tracking-tight text-secondary">I am Sensual</h2>
-        <p className="text-[10px] md:text-xs uppercase tracking-[0.6em] text-secondary/60 mb-12 font-spartan font-bold italic">eau de parfum</p>
-      </div>
+      {/* 3. Hero Text removed per user request */}
 
       {/* Olfactory Discovery Modal */}
       <Dialog open={!!selectedNote} onOpenChange={(open) => !open && setSelectedNote(null)}>
