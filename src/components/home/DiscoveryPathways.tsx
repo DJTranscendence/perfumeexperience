@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 
 export function DiscoveryPathways() {
   return (
-    <section className="relative py-32 bg-background overflow-hidden border-t border-primary/10">
+    <section className="relative pt-32 pb-48 bg-background overflow-hidden border-t border-primary/10">
       {/* Decorative Sensory Background Elements */}
       <div className="absolute top-0 left-0 w-64 h-64 bg-primary/5 rounded-full -translate-x-32 -translate-y-32 blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-secondary/5 rounded-full translate-x-32 translate-y-32 blur-3xl pointer-events-none" />

@@ -9,13 +9,20 @@ import { DiscoveryPathways } from "@/components/home/DiscoveryPathways";
 export default function Home() {
   useEffect(() => {
     // Smoothly scroll to the discovery interactive section on mount
-    // A small delay ensures the Three.js scene and layout are stabilized
+    // Using window.scrollTo with an offset for perfect framing and breathing room
     const timer = setTimeout(() => {
       const element = document.getElementById('discovery');
       if (element) {
-        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const headerOffset = 100;
+        const elementPosition = element.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth'
+        });
       }
-    }, 600);
+    }, 800);
     
     return () => clearTimeout(timer);
   }, []);
