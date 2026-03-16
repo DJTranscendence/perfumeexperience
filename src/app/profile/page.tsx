@@ -138,7 +138,7 @@ export default function ProfileBuilder() {
       <main className="container mx-auto px-4 pt-48 pb-32 w-full max-w-[1600px]">
         <div className="text-center mb-24 animate-in fade-in slide-in-from-top-8 duration-1000">
           <h1 className="text-6xl md:text-8xl font-headline mb-6 text-secondary">Maroma Intuition</h1>
-          <p className="text-xl md:text-2xl text-muted-foreground max-w-4xl mx-auto italic leading-relaxed">
+          <p className="text-xl md:text-2xl text-muted-foreground max-w-4xl mx-auto italic leading-relaxed text-center">
             Find your fragrance by feeling. Let your intuition <br /> guide you to discover the perfect scent for you.
           </p>
         </div>
@@ -146,8 +146,8 @@ export default function ProfileBuilder() {
         <div className="space-y-24">
           <Card className="rounded-none border-primary/10 shadow-none bg-white/60 backdrop-blur-2xl p-8 md:p-24 animate-in fade-in slide-in-from-bottom-8 duration-1000">
             <CardHeader className="px-0 pt-0 mb-16 text-center">
-              <CardTitle className="font-headline text-5xl md:text-6xl mb-4">Intuition Sliders</CardTitle>
-              <CardDescription className="uppercase tracking-[0.4em] text-xs font-bold text-primary">
+              <CardTitle className="font-headline text-5xl md:text-6xl mb-4 text-center">Intuition Sliders</CardTitle>
+              <CardDescription className="uppercase tracking-[0.4em] text-xs font-bold text-primary text-center">
                 Adjust the levels below to create <br /> your perfect scent profile.
               </CardDescription>
             </CardHeader>
@@ -233,7 +233,7 @@ export default function ProfileBuilder() {
                   className="w-full h-24 bg-primary hover:bg-primary/90 text-white rounded-none uppercase tracking-[0.5em] text-sm font-bold shadow-2xl transition-all active:scale-95 flex items-center justify-center gap-6"
                 >
                   {isGenerating ? <Loader2 className="w-6 h-6 animate-spin" /> : <Sparkles className="w-6 h-6" />}
-                  {isGenerating ? "SYNTHESIZING DNA..." : "CREATING YOUR SCENT PROFILE"}
+                  {isGenerating ? "CREATING YOUR SCENT PROFILE" : "CREATE YOUR SCENT PROFILE"}
                 </Button>
               </div>
             </CardContent>
@@ -277,7 +277,7 @@ export default function ProfileBuilder() {
                 <div className="space-y-24">
                   <div className="text-center">
                     <span className="text-sm uppercase tracking-[0.3em] text-primary font-bold mb-4 block">Personalized Curation</span>
-                    <h2 className="text-5xl md:text-7xl font-headline text-secondary">Your Perfect Matches</h2>
+                    <h2 className="text-5xl md:text-7xl font-headline text-secondary text-center">Your Perfect Matches</h2>
                   </div>
                   
                   <div className="space-y-32">
@@ -343,7 +343,7 @@ export default function ProfileBuilder() {
                 </div>
               )}
               
-              <p className="text-center text-[11px] uppercase tracking-[0.4em] text-muted-foreground font-bold italic pb-12">
+              <p className="text-center text-[11px] uppercase tracking-[0.4em] text-muted-foreground font-bold italic pb-12 text-center">
                 Your profile is securely saved in the Maroma Cloud.
               </p>
             </div>
