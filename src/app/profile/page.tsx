@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
@@ -58,7 +57,7 @@ export default function ProfileBuilder() {
   };
 
   const handleGenerate = async () => {
-    if (!catalog) {
+    if (!catalog || catalog.length === 0) {
       toast({
         title: "Preparing Lab",
         description: "The essence catalog is still loading. Please wait a moment.",
@@ -77,7 +76,16 @@ export default function ProfileBuilder() {
         generateScentProfileSummary(profile),
         generatePerfumeRecommendations({
           userProfile: profile,
-          perfumeCatalog: catalog,
+          perfumeCatalog: catalog.map(p => ({
+            id: p.id,
+            name: p.name,
+            description: p.description,
+            noteFamilies: p.noteFamilies || [],
+            warmth: p.warmth || 50,
+            freshness: p.freshness || 50,
+            sweetness: p.sweetness || 50,
+            earthiness: p.earthiness || 50,
+          })),
         })
       ]);
 

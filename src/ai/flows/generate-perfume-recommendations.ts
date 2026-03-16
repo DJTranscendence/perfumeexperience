@@ -10,6 +10,7 @@ import {z} from 'genkit';
 
 /**
  * Represents a single perfume in the catalog with numeric DNA.
+ * Updated to match the actual Maroma catalog fields.
  */
 const PerfumeSchema = z.object({
   id: z.string().describe('Unique identifier for the perfume.'),
@@ -20,7 +21,6 @@ const PerfumeSchema = z.object({
   freshness: z.number().describe('Numeric freshness value (0-100).'),
   sweetness: z.number().describe('Numeric sweetness value (0-100).'),
   earthiness: z.number().describe('Numeric earthiness value (0-100).'),
-  mood: z.array(z.string()).describe('Associated moods.'),
 });
 
 const GeneratePerfumeRecommendationsInputSchema = z.object({
