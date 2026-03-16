@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Header } from "@/components/layout/Header";
@@ -32,7 +33,7 @@ function DiscoveryContent() {
     if (urlSearch) {
       setSearchTerm(urlSearch);
     }
-  }, [searchParams]);
+  }, [urlSearch]);
 
   const filteredPerfumes = useMemo(() => {
     if (!rawPerfumes) return [];

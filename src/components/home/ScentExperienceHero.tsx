@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from "react";
@@ -7,10 +8,6 @@ import { ScentDiscoveryScene } from "./ScentDiscoveryScene";
 import {
   Dialog,
   DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogFooter,
 } from "@/components/ui/dialog";
 import { useRouter } from "next/navigation";
 import { X } from "lucide-react";
@@ -29,7 +26,6 @@ export function ScentExperienceHero() {
         <h1 className="font-spartan text-[20px] md:text-[22px] uppercase tracking-[0.5em] text-foreground/60 mb-4 font-bold leading-relaxed">
           Your Perfume Experience <br /> Starts Here
         </h1>
-        <div className="w-16 h-[1px] bg-primary/30 mx-auto"></div>
       </div>
 
       {/* 2. Main Visual Area */}
@@ -103,9 +99,6 @@ export function ScentExperienceHero() {
               "{selectedNote?.description}"
             </p>
             
-            {/* Divider Line */}
-            <div className="w-full max-w-[280px] h-[1px] bg-primary/20 mb-10" />
-
             {/* CTA Question */}
             <div className="mb-10 text-center">
               <p className="text-[10px] uppercase tracking-[0.4em] font-bold text-secondary">
