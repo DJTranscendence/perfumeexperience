@@ -1,23 +1,10 @@
 'use client';
 
-import { useEffect } from "react";
 import { Header } from "@/components/layout/Header";
 import { ScentExperienceHero } from "@/components/home/ScentExperienceHero";
 import { DiscoveryPathways } from "@/components/home/DiscoveryPathways";
 
 export default function Home() {
-  useEffect(() => {
-    // Scroll to the bottom of the page on load as requested
-    const timer = setTimeout(() => {
-      window.scrollTo({
-        top: document.body.scrollHeight,
-        behavior: 'smooth'
-      });
-    }, 1000);
-    
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
     <div className="min-h-screen bg-transparent overflow-hidden">
       <Header />
