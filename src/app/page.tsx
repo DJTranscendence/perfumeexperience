@@ -1,8 +1,24 @@
+'use client';
+
+import { useEffect } from "react";
 import { Header } from "@/components/layout/Header";
 import { ScentExperienceHero } from "@/components/home/ScentExperienceHero";
 import { DiscoveryPathways } from "@/components/home/DiscoveryPathways";
 
 export default function Home() {
+  useEffect(() => {
+    // Smoothly scroll to the discovery section on mount
+    // A small delay ensures the Three.js scene and layout are stabilized
+    const timer = setTimeout(() => {
+      const element = document.getElementById('discovery');
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, 600);
+    
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <div className="min-h-screen bg-transparent overflow-hidden">
       <Header />
