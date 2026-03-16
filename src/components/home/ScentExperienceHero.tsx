@@ -13,6 +13,7 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { useRouter } from "next/navigation";
+import { X } from "lucide-react";
 
 const BOTTLE_IMAGE_URL = "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Perfume%20bottle%20%2B%20quantity.png?alt=media&token=a78e8217-29c3-4fcc-8003-a33b2e647d14";
 
@@ -34,12 +35,12 @@ export function ScentExperienceHero() {
       {/* 2. Main Visual Area */}
       <div className="relative w-full flex-1 flex items-center justify-center min-h-[500px]">
         
-        {/* Three.js Discovery Scene - Scrolls in on load */}
+        {/* Three.js Discovery Scene */}
         <div className="absolute inset-0 z-10 animate-in fade-in slide-in-from-bottom-32 duration-1000">
           <ScentDiscoveryScene onSelectNote={(note) => setSelectedNote(note)} />
         </div>
 
-        {/* Central Perfume Bottle - Fixed Anchor and Always Visible */}
+        {/* Central Perfume Bottle */}
         <div className="relative z-30 flex items-center justify-center pointer-events-none transition-all duration-1000 animate-in fade-in zoom-in-95 delay-300">
           <div style={{ filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.12))' }}>
             <div className="absolute inset-0 bg-primary/5 blur-[200px] -z-10 rounded-full scale-125"></div>
@@ -59,15 +60,21 @@ export function ScentExperienceHero() {
             </div>
           </div>
         </div>
-
       </div>
 
-      {/* 3. Hero Text removed per user request */}
-
-      {/* Olfactory Discovery Modal */}
+      {/* Olfactory Discovery Modal - Overhauled for high-fidelity sensory design */}
       <Dialog open={!!selectedNote} onOpenChange={(open) => !open && setSelectedNote(null)}>
-        <DialogContent className="max-w-md rounded-none border-primary/20 bg-background/95 backdrop-blur-xl p-0 overflow-hidden">
-          <div className="relative w-full aspect-video bg-muted">
+        <DialogContent className="max-w-[95vw] md:max-w-[600px] rounded-none border-none bg-[#F9F5ED] p-0 overflow-hidden shadow-2xl animate-in zoom-in-95 duration-300">
+          {/* Custom Close Button */}
+          <button 
+            onClick={() => setSelectedNote(null)}
+            className="absolute right-6 top-6 z-50 text-secondary/40 hover:text-secondary transition-colors"
+          >
+            <X className="w-6 h-6" />
+          </button>
+
+          {/* Top Visual Header */}
+          <div className="relative w-full aspect-[4/3] bg-muted overflow-hidden">
             {selectedNote?.url && (
               <Image 
                 src={selectedNote.url} 
@@ -76,34 +83,47 @@ export function ScentExperienceHero() {
                 className="object-cover"
               />
             )}
-            <div className="absolute inset-0 bg-gradient-to-t from-background/95 to-transparent"></div>
+            {/* Soft Fog Overlay at bottom of image */}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#F9F5ED] via-transparent to-transparent opacity-100"></div>
           </div>
           
-          <div className="px-8 pb-8 -mt-12 relative z-10">
-            <DialogHeader className="text-center">
-              <span className="text-xs uppercase tracking-[0.3em] text-secondary mb-2 block">Olfactory Note</span>
-              <DialogTitle className="text-4xl font-headline mb-4">{selectedNote?.label}</DialogTitle>
-              <DialogDescription className="text-lg text-muted-foreground leading-relaxed italic">
-                "{selectedNote?.description}"
-              </DialogDescription>
-            </DialogHeader>
+          <div className="px-10 pb-12 -mt-16 relative z-10 flex flex-col items-center">
+            {/* Note Label */}
+            <span className="text-[11px] uppercase tracking-[0.4em] font-bold text-secondary/60 mb-6 block text-center">
+              Olfactory Note
+            </span>
+
+            {/* Note Title */}
+            <h2 className="text-6xl md:text-7xl font-headline text-secondary mb-6 text-center leading-tight">
+              {selectedNote?.label}
+            </h2>
+
+            {/* Note Description */}
+            <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed italic text-center font-headline px-4 mb-10">
+              "{selectedNote?.description}"
+            </p>
             
-            <div className="py-6 text-center border-t border-primary/10 mt-6">
-              <p className="text-[10px] uppercase tracking-[0.2em] font-bold text-foreground">
+            {/* Divider Line */}
+            <div className="w-full max-w-[280px] h-[1px] bg-primary/20 mb-10" />
+
+            {/* CTA Question */}
+            <div className="mb-10 text-center">
+              <p className="text-[10px] uppercase tracking-[0.4em] font-bold text-secondary">
                 Explore fragrances with this essence?
               </p>
             </div>
 
-            <DialogFooter className="flex flex-col sm:flex-row gap-4 justify-center sm:justify-center pt-2">
+            {/* Action Buttons */}
+            <div className="flex flex-col sm:flex-row gap-6 w-full justify-center">
               <Button 
                 variant="outline" 
-                className="rounded-full border-primary text-primary hover:bg-primary/5 uppercase tracking-widest text-[10px] px-8 h-12"
+                className="rounded-full border-2 border-primary text-primary hover:bg-primary/5 uppercase tracking-[0.3em] text-[10px] font-bold px-10 h-16 transition-all active:scale-95"
                 onClick={() => setSelectedNote(null)}
               >
                 Keep Exploring
               </Button>
               <Button 
-                className="rounded-full bg-secondary hover:bg-secondary/90 text-white uppercase tracking-widest text-[10px] px-8 h-12 font-bold"
+                className="rounded-full bg-secondary hover:bg-secondary/90 text-white uppercase tracking-[0.3em] text-[10px] font-bold px-10 h-16 transition-all active:scale-95 shadow-xl"
                 onClick={() => {
                   if (selectedNote) {
                     router.push(`/perfumes?search=${encodeURIComponent(selectedNote.label)}`);
@@ -113,7 +133,7 @@ export function ScentExperienceHero() {
               >
                 View Collection
               </Button>
-            </DialogFooter>
+            </div>
           </div>
         </DialogContent>
       </Dialog>
