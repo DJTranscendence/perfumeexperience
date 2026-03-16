@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -11,13 +10,10 @@ type PerfumeCardProps = {
 
 /**
  * @fileOverview PerfumeCard component
- * Implements a strict 2H x 1W (2:1) luxury layout.
- * Exclusively uses Maroma product imagery.
+ * Implements a strict high-fidelity luxury layout as per the provided screenshot.
  */
 export function PerfumeCard({ perfume }: PerfumeCardProps) {
-  // Use the Maroma source image directly without placeholder fallbacks
   const displayImage = perfume.mainImageUrl || perfume.imageUrl || perfume.image;
-
   const primaryNote = perfume.noteFamilies?.[0] || "Essence";
   
   return (
@@ -30,14 +26,14 @@ export function PerfumeCard({ perfume }: PerfumeCardProps) {
           {/* U-Shaped Arch Backdrop */}
           <div className="absolute top-0 w-[85%] h-full bg-primary/10 rounded-b-full transition-transform duration-700 group-hover:scale-105" />
           
-          {/* Note Badge: Fully Rounded Inset Pill */}
-          <div className="absolute top-8 left-8 bg-white/95 backdrop-blur-md px-5 py-2 rounded-full shadow-sm z-20 border border-primary/10">
+          {/* Note Badge: Top-left white pill */}
+          <div className="absolute top-8 left-8 bg-white px-5 py-2 rounded-full shadow-sm z-20">
             <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-primary">
               {primaryNote}
             </span>
           </div>
 
-          {/* Product Image (Floating) */}
+          {/* Product Image */}
           <div className="relative z-10 w-full h-full p-12 flex items-center justify-center">
             {displayImage ? (
               <div className="relative w-full h-full">
@@ -56,35 +52,35 @@ export function PerfumeCard({ perfume }: PerfumeCardProps) {
           </div>
         </div>
 
-        {/* BOTTOM SECTION: CONTENT & PRICING (45% Height) */}
-        <div className="flex-1 px-8 pb-12 pt-4 flex flex-col items-center text-center bg-white relative">
+        {/* BOTTOM SECTION: CONTENT & PRICING */}
+        <div className="flex-1 px-8 pb-10 pt-4 flex flex-col items-center text-center bg-white relative">
           
-          {/* Price Pill */}
+          {/* Price Pill: Yellow with white border */}
           <div className="relative -mt-6 mb-8 z-20">
             <div className="inline-flex items-center bg-primary text-white px-8 py-3 rounded-full shadow-2xl border-4 border-white">
               <span className="text-xl font-headline italic tracking-tighter">
-                {perfume.price || "₹450.0"}
+                {perfume.price || "₹450.00"}
               </span>
             </div>
           </div>
 
-          {/* Title */}
+          {/* Title: lowercase headline */}
           <Link href={`/perfumes/${perfume.id}`} className="block mb-4 w-full">
-            <h3 className="text-xl md:text-2xl font-headline lowercase tracking-tight text-secondary leading-[1.1] transition-colors hover:text-primary">
+            <h3 className="text-2xl font-headline lowercase tracking-tight text-secondary leading-[1.1] transition-colors hover:text-primary">
               {perfume.name}
             </h3>
           </Link>
           
-          {/* Readable Description */}
-          <p className="text-[14px] text-muted-foreground italic leading-relaxed font-body line-clamp-3 mb-8 px-2">
+          {/* Description: italic serif */}
+          <p className="text-[14px] text-muted-foreground italic leading-relaxed font-headline line-clamp-3 mb-8 px-2">
             {perfume.description}
           </p>
           
-          {/* Bottom Buy Button: Pill shape */}
+          {/* Buy Now Button: Dark pill */}
           <div className="mt-auto w-full">
             <Link href={perfume.maromaUrl || perfume.url} target="_blank">
               <Button 
-                className="w-full h-14 bg-secondary hover:bg-primary text-white rounded-full text-[10px] uppercase tracking-[0.4em] font-bold transition-all shadow-xl active:scale-95"
+                className="w-full h-14 bg-[#1A1C22] hover:bg-primary text-white rounded-full text-[10px] uppercase tracking-[0.4em] font-bold transition-all shadow-xl active:scale-95 border-none"
               >
                 Buy Now
               </Button>
