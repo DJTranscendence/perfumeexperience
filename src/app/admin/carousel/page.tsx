@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -43,7 +44,7 @@ const DEFAULT_NOTES = [
   },
   {
     label: "Fruity",
-    description: "Succulent, sun-ripened fruits that add a playful, modern sparkle to your individual fragrance DNA.",
+    description: "Succulent, sun-ripened fruits that add a playful, modern sparkle to your individual fragrance profile.",
     url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FFruity.png?alt=media&token=7575f2e9-14bc-4e00-aaaa-35ed159f7ba6",
     order: 4
   }
@@ -80,7 +81,7 @@ export default function CarouselEditor() {
       const colRef = collection(db, 'carouselTiles');
       const newTile = {
         label: "New Scent Note",
-        description: "Enter a sensory description here.",
+        description: "A delicate whisper of botanical magic that unfolds gently on the skin.",
         url: DEFAULT_IMAGE,
         order: (tiles?.length || 0)
       };

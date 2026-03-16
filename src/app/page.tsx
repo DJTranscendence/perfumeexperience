@@ -9,11 +9,11 @@ import { DiscoveryPathways } from "@/components/home/DiscoveryPathways";
 export default function Home() {
   useEffect(() => {
     // Smoothly scroll to the discovery interactive section on mount
-    // Using window.scrollTo with an offset for perfect framing and breathing room
+    // Adjusted offset to ensure the section is well-framed with breathing room for the bottom buttons
     const timer = setTimeout(() => {
       const element = document.getElementById('discovery');
       if (element) {
-        const headerOffset = 100;
+        const headerOffset = 80;
         const elementPosition = element.getBoundingClientRect().top;
         const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
 
@@ -22,7 +22,7 @@ export default function Home() {
           behavior: 'smooth'
         });
       }
-    }, 800);
+    }, 1000); // Slight delay increase to ensure layout is stable
     
     return () => clearTimeout(timer);
   }, []);

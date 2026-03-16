@@ -87,17 +87,21 @@ export function ScentExperienceHero() {
             
             {/* Information Section */}
             <div className="flex-1 px-8 md:px-24 pb-24 -mt-32 relative z-10 flex flex-col items-center max-w-7xl mx-auto">
-              {/* Note Label */}
-              <span className="text-[11px] uppercase tracking-[0.6em] font-bold text-primary mb-12 block text-center animate-in fade-in slide-in-from-bottom-4 delay-[1000ms] duration-[1500ms]">
-                The Essence Of
-              </span>
+              {/* Note Label in a small rounded frame for readability */}
+              <div className="animate-in fade-in slide-in-from-bottom-4 delay-[1000ms] duration-[1500ms] mb-12">
+                <div className="bg-white/20 backdrop-blur-md px-6 py-2 rounded-full border border-white/10">
+                  <span className="text-[11px] uppercase tracking-[0.6em] font-bold text-primary block text-center">
+                    The Essence Of
+                  </span>
+                </div>
+              </div>
 
-              {/* Note Title - Reduced font size by ~50% (from 8rem to 4rem) */}
+              {/* Note Title */}
               <h2 className="text-4xl md:text-6xl font-headline text-secondary mb-12 text-center leading-[0.8] tracking-tighter lowercase animate-in fade-in slide-in-from-bottom-8 delay-[1500ms] duration-[1500ms]">
                 {selectedNote?.label}
               </h2>
 
-              {/* Note Description - Reduced font size by ~50% (from 3xl to base/lg) */}
+              {/* Note Description */}
               <p className="text-base md:text-lg text-muted-foreground leading-relaxed italic text-center font-headline max-w-2xl mx-auto mb-20 animate-in fade-in slide-in-from-bottom-12 delay-[2000ms] duration-[1500ms]">
                 "{selectedNote?.description}"
               </p>
