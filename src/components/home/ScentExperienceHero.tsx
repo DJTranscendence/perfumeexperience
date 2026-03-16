@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from "react";
@@ -12,7 +13,7 @@ import { useRouter } from "next/navigation";
 const BOTTLE_IMAGE_URL = "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Perfume%20bottle%20%2B%20quantity.png?alt=media&token=a78e8217-29c3-4fcc-8003-a33b2e647d14";
 
 export function ScentExperienceHero() {
-  const [selectedNote, setSelectedNote] = useState<{ label: string; description: string; url: string } | null>(null);
+  const [selectedNote, setSelectedNote] = useState<{ label: string; subtitle: string; description: string; url: string } | null>(null);
   const router = useRouter();
 
   return (
@@ -56,7 +57,6 @@ export function ScentExperienceHero() {
       </div>
 
       {/* Full-Screen Olfactory Discovery Modal - 3s MAGICAL TRANSITION */}
-      {/* Hide the default close button using Tailwind and remove the custom one to satisfy "remove both" request */}
       <Dialog open={!!selectedNote} onOpenChange={(open) => !open && setSelectedNote(null)}>
         <DialogContent className="fixed inset-0 z-[200] w-screen h-screen max-w-none m-0 p-0 border-none bg-[#F9F5ED] rounded-none !translate-x-0 !translate-y-0 !left-0 !top-0 overflow-hidden animate-in fade-in zoom-in-95 duration-[3000ms] ease-in-out shadow-none [&>button]:hidden">
           
@@ -92,9 +92,9 @@ export function ScentExperienceHero() {
                 {selectedNote?.label}
               </h2>
 
-              {/* Sensory Description Placeholder */}
-              <p className="text-[10px] uppercase tracking-[0.3em] font-bold text-primary/40 mb-12 animate-in fade-in delay-[1800ms]">
-                Enter a sensory description here.
+              {/* Sensory Description Subtitle */}
+              <p className="text-[10px] md:text-[12px] uppercase tracking-[0.3em] font-bold text-primary/60 mb-12 text-center max-w-2xl animate-in fade-in delay-[1800ms]">
+                {selectedNote?.subtitle}
               </p>
 
               {/* Note Description */}

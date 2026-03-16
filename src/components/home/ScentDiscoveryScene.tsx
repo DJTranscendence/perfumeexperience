@@ -8,6 +8,7 @@ import { collection } from "firebase/firestore";
 
 interface NoteInfo {
   label: string;
+  subtitle: string;
   description: string;
   url: string;
 }
@@ -15,58 +16,68 @@ interface NoteInfo {
 const DEFAULT_NOTES: NoteInfo[] = [
   {
     label: "100% Natural",
+    subtitle: "Pure Botanical Essence",
     description: "Pure, botanical essences crafted without synthetic compromise for a truly organic sensory experience.",
     url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2F100%25%20Natural.png?alt=media&token=3f92bafb-c684-4f3d-b1df-34537c4d514c"
   },
   {
     label: "Citrus & Fresh",
+    subtitle: "Vibrant Mediterranean Morning",
     description: "Zesty, vibrant notes that capture the essence of Mediterranean sunlight and morning dew.",
     url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FCitrus%20%26%20Fresh.png?alt=media&token=22127941-ea73-4669-aa21-63f5067918e4"
   },
   {
     label: "Floral",
+    subtitle: "Romantic Garden Twilight",
     description: "Elegant blooms that evoke the romantic mystery of a garden at twilight, unfolding layer by layer.",
     url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FFloral.png?alt=media&token=baa5f1cd-ecef-48b1-a725-ed886b6a92fc"
   },
   {
     label: "Fresh & Herbal",
+    subtitle: "Aromatic Clarity & Focus",
     description: "Aromatic herbs and crisp mountain air designed for clarity, rejuvenation, and natural focus.",
     url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FFresh%20%26%20Herbal.png?alt=media&token=feea45c5-dd26-4f9c-8a1d-2dd302593363"
   },
   {
     label: "Fruity",
+    subtitle: "Playful Modern Sparkle",
     description: "Succulent, sun-ripened fruits that add a playful, modern sparkle to your individual sensory profile.",
     url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FFruity.png?alt=media&token=7575f2e9-14bc-4e00-aaaa-35ed159f7ba6"
   },
   {
     label: "Resinous",
+    subtitle: "Ancient Meditative Wisdom",
     description: "Sacred, warm resins that ground the spirit with ancient wisdom and deep, meditative comfort.",
     url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FResinous.png?alt=media&token=fe89046d-e26c-4c28-84e2-28ebb7c9b4ac"
   },
   {
     label: "Sweet & Warm",
+    subtitle: "Golden Solar Embrace",
     description: "Comforting, honeyed notes that wrap the senses in a golden, solar embrace of pure luxury.",
     url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FSweet%20%26%20Warm.png?alt=media&token=66372385-fb2b-49d2-a701-8cb1f0aa1a63"
   },
   {
     label: "Sweet",
-    description: "A delicate, gourmand whisper of spun sugar and ethereal vanilla, leaving a trail of soft enchantment and refined sensory delight.",
+    subtitle: "A soft, enveloping warmth reminiscent of vanilla, honey, and ripe fruit.",
+    description: "Sweet — a soft, enveloping warmth reminiscent of vanilla, honey, and ripe fruit. Sugary and comforting, with a creamy richness that feels indulgent and gently lingering.",
     url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FSweet.png?alt=media&token=1a0039bd-06d8-45b8-8bfa-acbfd52889b6"
   },
   {
     label: "Warm",
+    subtitle: "Timeless Natural Energy",
     description: "Solar, amber-rich accords that resonate with inner strength and the timeless energy of nature.",
     url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FWarm.png?alt=media&token=4c10fc6f-7e31-416c-8f30-782beb9ef182"
   },
   {
     label: "Woody & Earthy",
+    subtitle: "Deep Rooted Heritage",
     description: "Deep forest roots and ancient barks for a powerful, grounded presence that honors the earth's heritage.",
     url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FWoody%20%26%20Earthy.png?alt=media&token=84b79ecf-108b-4d97-9745-9b7e5bcee0ef"
   }
 ];
 
 interface ScentDiscoverySceneProps {
-  onSelectNote: (note: { label: string; description: string; url: string }) => void;
+  onSelectNote: (note: { label: string; subtitle: string; description: string; url: string }) => void;
 }
 
 export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) {
@@ -79,7 +90,12 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
   
   const activeNotes = useMemo(() => {
     if (remoteTiles && remoteTiles.length > 0) {
-      return [...remoteTiles].sort((a, b) => (a.order || 0) - (b.order || 0));
+      return [...remoteTiles].sort((a, b) => (a.order || 0) - (b.order || 0)).map(tile => ({
+        label: tile.label,
+        subtitle: tile.subtitle || "The Essence Collection",
+        description: tile.description,
+        url: tile.url
+      }));
     }
     return DEFAULT_NOTES;
   }, [remoteTiles]);
@@ -218,7 +234,7 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
 
     activeNotes.forEach((note, i) => {
       const group = new THREE.Group();
-      group.userData = { label: note.label, description: note.description, url: note.url, index: i };
+      group.userData = { label: note.label, subtitle: note.subtitle, description: note.description, url: note.url, index: i };
 
       const tex = loader.load(note.url, (t) => {
         t.colorSpace = THREE.SRGBColorSpace;
@@ -318,6 +334,7 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
         if (obj && obj.userData.label) {
           onSelectNote({
             label: obj.userData.label,
+            subtitle: obj.userData.subtitle,
             description: obj.userData.description,
             url: obj.userData.url
           });
