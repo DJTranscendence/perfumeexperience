@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -5,11 +6,13 @@ import { Header } from "@/components/layout/Header";
 import { Slider } from "@/components/ui/slider";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Loader2, Sparkles, Send } from "lucide-react";
+import { Loader2, Sparkles, ShoppingBag } from "lucide-react";
 import { generateScentProfileSummary, type MaromaYouProfileInput, type ScentProfileSummaryOutput } from "@/ai/flows/generate-scent-profile-summary";
+import { generatePerfumeRecommendations, type GeneratePerfumeRecommendationsOutput } from "@/ai/flows/generate-perfume-recommendations";
 import Link from "next/link";
-import { useUser, useFirestore, useAuth } from "@/firebase";
-import { doc, getDoc, serverTimestamp } from "firebase/firestore";
+import Image from "next/image";
+import { useUser, useFirestore, useAuth, useCollection, useMemoFirebase } from "@/firebase";
+import { doc, getDoc, serverTimestamp, collection } from "firebase/firestore";
 import { setDocumentNonBlocking } from "@/firebase/non-blocking-updates";
 import { initiateAnonymousSignIn } from "@/firebase/non-blocking-login";
 import { useToast } from "@/hooks/use-toast";
@@ -28,6 +31,10 @@ export default function ProfileBuilder() {
   });
   const [isGenerating, setIsGenerating] = useState(false);
   const [result, setResult] = useState<ScentProfileSummaryOutput | null>(null);
+  const [recommendations, setRecommendations] = useState<GeneratePerfumeRecommendationsOutput | null>(null);
+
+  const perfumesQuery = useMemoFirebase(() => collection(db, 'perfumes'), [db]);
+  const { data: catalog } = useCollection(perfumesQuery);
 
   useEffect(() => {
     if (user && db) {
@@ -51,14 +58,31 @@ export default function ProfileBuilder() {
   };
 
   const handleGenerate = async () => {
+    if (!catalog) {
+      toast({
+        title: "Preparing Lab",
+        description: "The essence catalog is still loading. Please wait a moment.",
+      });
+      return;
+    }
+
     setIsGenerating(true);
     try {
       if (!user) {
         initiateAnonymousSignIn(auth);
       }
 
-      const summary = await generateScentProfileSummary(profile);
+      // Parallelize AI calls for efficiency
+      const [summary, recs] = await Promise.all([
+        generateScentProfileSummary(profile),
+        generatePerfumeRecommendations({
+          userProfile: profile,
+          perfumeCatalog: catalog,
+        })
+      ]);
+
       setResult(summary);
+      setRecommendations(recs);
 
       if (user && db) {
         const userProfileRef = doc(db, "users", user.uid);
@@ -77,12 +101,12 @@ export default function ProfileBuilder() {
       }
       
       toast({
-        title: "DNA Synced",
-        description: "Your olfactory preferences have been saved to your profile.",
+        title: "Analysis Complete",
+        description: "Your personalized summary and recommendations are ready.",
       });
 
     } catch (error) {
-      console.error("Failed to generate profile summary", error);
+      console.error("Failed to generate profile results", error);
       toast({
         variant: "destructive",
         title: "Connection Error",
@@ -101,7 +125,7 @@ export default function ProfileBuilder() {
   return (
     <div className="min-h-screen bg-transparent">
       <Header />
-      <main className="container mx-auto px-4 pt-48 pb-32 w-full max-w-none">
+      <main className="container mx-auto px-4 pt-48 pb-32 w-full max-w-[1600px]">
         <div className="text-center mb-24 animate-in fade-in slide-in-from-top-8 duration-1000">
           <h1 className="text-6xl md:text-8xl font-headline mb-6 text-secondary">Maroma Intuition</h1>
           <p className="text-xl md:text-2xl text-muted-foreground max-w-4xl mx-auto italic leading-relaxed">
@@ -196,36 +220,100 @@ export default function ProfileBuilder() {
                 <Button 
                   onClick={handleGenerate} 
                   disabled={isGenerating || isUserLoading}
-                  className="w-full max-w-2xl h-24 bg-primary hover:bg-primary/90 text-white rounded-none uppercase tracking-[0.5em] text-sm font-bold shadow-2xl transition-all active:scale-95"
+                  className="w-full h-24 bg-primary hover:bg-primary/90 text-white rounded-none uppercase tracking-[0.5em] text-sm font-bold shadow-2xl transition-all active:scale-95 flex items-center justify-center gap-6"
                 >
-                  {isGenerating ? <Loader2 className="w-6 h-6 mr-6 animate-spin" /> : <Sparkles className="w-6 h-6 mr-6" />}
-                  {isGenerating ? "Synthesizing DNA..." : "Generate Scent Summary"}
+                  {isGenerating ? <Loader2 className="w-6 h-6 animate-spin" /> : <Sparkles className="w-6 h-6" />}
+                  {isGenerating ? "Synthesizing DNA..." : "GENERATE SCENT SUMMARY"}
                 </Button>
               </div>
             </CardContent>
           </Card>
 
           {result && (
-            <div className="animate-in fade-in slide-in-from-bottom-12 duration-1000">
+            <div className="space-y-32 animate-in fade-in slide-in-from-bottom-12 duration-1000">
+              {/* AI Scent DNA Summary Section */}
               <div className="relative p-12 md:p-24 bg-white shadow-2xl border border-primary/10 overflow-hidden min-h-[500px] flex flex-col justify-center text-center">
                 <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full -translate-y-48 translate-x-48"></div>
                 <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-secondary/5 rounded-full translate-y-64 -translate-x-64"></div>
                 
                 <h3 className="font-headline text-5xl md:text-6xl mb-12 relative">Your Fragrance DNA</h3>
-                <p className="text-3xl md:text-5xl font-headline italic leading-relaxed text-muted-foreground mb-20 relative max-w-6xl mx-auto">
+                <p className="text-3xl md:text-5xl font-headline italic leading-relaxed text-muted-foreground mb-8 relative max-w-6xl mx-auto">
                   "{result.summary}"
                 </p>
-                
-                <div className="relative flex justify-center">
-                  <Link href="/recommendations" className="w-full max-w-xl">
-                    <Button size="lg" className="w-full bg-secondary hover:bg-secondary/90 text-white rounded-none h-20 uppercase tracking-[0.4em] text-xs font-bold shadow-xl">
-                      View Personalized Recommendations
-                      <Send className="w-5 h-5 ml-4" />
-                    </Button>
-                  </Link>
-                </div>
               </div>
-              <p className="mt-12 text-center text-[11px] uppercase tracking-[0.4em] text-muted-foreground font-bold italic">
+
+              {/* AI Recommended Products Section */}
+              {recommendations && (
+                <div className="space-y-24">
+                  <div className="text-center">
+                    <span className="text-sm uppercase tracking-[0.3em] text-primary font-bold mb-4 block">Personalized Curation</span>
+                    <h2 className="text-5xl md:text-7xl font-headline text-secondary">Your Perfect Matches</h2>
+                  </div>
+                  
+                  <div className="space-y-32">
+                    {recommendations.recommendations.map((rec, index) => {
+                      const perfume = catalog?.find(p => p.id === rec.perfumeId);
+                      if (!perfume) return null;
+
+                      return (
+                        <div 
+                          key={rec.perfumeId} 
+                          className={`flex flex-col ${index % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"} gap-16 items-center`}
+                        >
+                          <div className="w-full lg:w-1/2 relative group">
+                            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl shadow-xl border border-primary/5">
+                              <Image 
+                                src={perfume.mainImageUrl || perfume.imageUrl} 
+                                alt={perfume.name} 
+                                fill 
+                                sizes="(max-width: 1024px) 100vw, 50vw"
+                                className="object-cover transition-transform duration-1000 group-hover:scale-105" 
+                              />
+                            </div>
+                            <div className="absolute -bottom-8 -right-8 w-32 h-32 bg-primary/10 border border-primary/20 -z-10"></div>
+                          </div>
+
+                          <div className="w-full lg:w-1/2 flex flex-col justify-center">
+                            <div className="mb-8">
+                              <div className="flex gap-2 mb-4">
+                                {(perfume.noteFamilies || []).map((f: string) => (
+                                  <span key={f} className="text-[10px] uppercase tracking-widest font-bold text-secondary">{f}</span>
+                                ))}
+                              </div>
+                              <h2 className="text-4xl font-headline mb-4">{perfume.name}</h2>
+                              <p className="text-xl font-headline italic text-primary">{perfume.price || "₹450.00"}</p>
+                            </div>
+
+                            <div className="bg-white/50 backdrop-blur-sm border border-primary/10 p-8 mb-8 relative">
+                              <Sparkles className="absolute top-4 right-4 w-5 h-5 text-primary opacity-30" />
+                              <h4 className="text-xs uppercase tracking-widest font-bold mb-4 text-primary">Olfactory Resonance:</h4>
+                              <p className="text-lg font-headline italic leading-relaxed text-muted-foreground">
+                                "{rec.explanation}"
+                              </p>
+                            </div>
+
+                            <div className="flex gap-4">
+                              <Link href={`/perfumes/${perfume.id}`} className="flex-1">
+                                <Button variant="outline" className="w-full h-14 rounded-none border-primary text-primary hover:bg-primary hover:text-white uppercase tracking-widest text-xs font-bold">
+                                  View Scent Details
+                                </Button>
+                              </Link>
+                              <Link href={perfume.maromaUrl} target="_blank">
+                                <Button className="h-14 bg-secondary hover:bg-secondary/90 text-white rounded-none uppercase tracking-widest text-xs px-8 font-bold">
+                                  <ShoppingBag className="w-4 h-4 mr-2" />
+                                  Experience Now
+                                </Button>
+                              </Link>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+              
+              <p className="text-center text-[11px] uppercase tracking-[0.4em] text-muted-foreground font-bold italic pb-12">
                 Your profile is securely saved in the Maroma Cloud.
               </p>
             </div>
