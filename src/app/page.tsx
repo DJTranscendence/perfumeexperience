@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useEffect } from "react";
@@ -8,21 +7,13 @@ import { DiscoveryPathways } from "@/components/home/DiscoveryPathways";
 
 export default function Home() {
   useEffect(() => {
-    // Smoothly scroll to the discovery interactive section on mount
-    // Adjusted offset to ensure the section is well-framed with breathing room for the bottom buttons
+    // Scroll to the bottom of the page on load as requested
     const timer = setTimeout(() => {
-      const element = document.getElementById('discovery');
-      if (element) {
-        const headerOffset = 80;
-        const elementPosition = element.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: 'smooth'
-        });
-      }
-    }, 1000); // Slight delay increase to ensure layout is stable
+      window.scrollTo({
+        top: document.body.scrollHeight,
+        behavior: 'smooth'
+      });
+    }, 1000);
     
     return () => clearTimeout(timer);
   }, []);

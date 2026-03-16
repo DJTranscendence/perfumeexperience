@@ -1,16 +1,13 @@
-
 'use client';
 
 import { useState } from "react";
 import Image from "next/image";
-import { Button } from "@/components/ui/button";
 import { ScentDiscoveryScene } from "./ScentDiscoveryScene";
 import {
   Dialog,
   DialogContent,
 } from "@/components/ui/dialog";
 import { useRouter } from "next/navigation";
-import { X } from "lucide-react";
 
 const BOTTLE_IMAGE_URL = "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Perfume%20bottle%20%2B%20quantity.png?alt=media&token=a78e8217-29c3-4fcc-8003-a33b2e647d14";
 
@@ -59,16 +56,10 @@ export function ScentExperienceHero() {
       </div>
 
       {/* Full-Screen Olfactory Discovery Modal - 3s MAGICAL TRANSITION */}
+      {/* Hide the default close button using Tailwind and remove the custom one to satisfy "remove both" request */}
       <Dialog open={!!selectedNote} onOpenChange={(open) => !open && setSelectedNote(null)}>
-        <DialogContent className="fixed inset-0 z-[200] w-screen h-screen max-w-none m-0 p-0 border-none bg-[#F9F5ED] rounded-none !translate-x-0 !translate-y-0 !left-0 !top-0 overflow-hidden animate-in fade-in zoom-in-95 duration-[3000ms] ease-in-out shadow-none">
-          {/* Custom Close Button */}
-          <button 
-            onClick={() => setSelectedNote(null)}
-            className="absolute right-12 top-12 z-[210] text-secondary/40 hover:text-secondary transition-colors"
-          >
-            <X className="w-8 h-8" />
-          </button>
-
+        <DialogContent className="fixed inset-0 z-[200] w-screen h-screen max-w-none m-0 p-0 border-none bg-[#F9F5ED] rounded-none !translate-x-0 !translate-y-0 !left-0 !top-0 overflow-hidden animate-in fade-in zoom-in-95 duration-[3000ms] ease-in-out shadow-none [&>button]:hidden">
+          
           <div className="flex flex-col h-full overflow-y-auto">
             {/* Immersive Top Visual Section (65% height) */}
             <div className="relative w-full h-[65vh] bg-muted overflow-hidden shrink-0">
@@ -87,32 +78,30 @@ export function ScentExperienceHero() {
             
             {/* Information Section */}
             <div className="flex-1 px-8 md:px-24 pb-24 -mt-32 relative z-10 flex flex-col items-center max-w-7xl mx-auto">
-              {/* Note Label in a small rounded frame for readability */}
+              {/* Readable rounded frame for the label */}
               <div className="animate-in fade-in slide-in-from-bottom-4 delay-[1000ms] duration-[1500ms] mb-12">
-                <div className="bg-white/20 backdrop-blur-md px-6 py-2 rounded-full border border-white/10">
-                  <span className="text-[11px] uppercase tracking-[0.6em] font-bold text-primary block text-center">
+                <div className="bg-white px-8 py-3 rounded-full border border-primary/10 shadow-sm">
+                  <span className="text-[10px] uppercase tracking-[0.5em] font-bold text-primary block text-center">
                     The Essence Of
                   </span>
                 </div>
               </div>
 
               {/* Note Title */}
-              <h2 className="text-4xl md:text-6xl font-headline text-secondary mb-12 text-center leading-[0.8] tracking-tighter lowercase animate-in fade-in slide-in-from-bottom-8 delay-[1500ms] duration-[1500ms]">
+              <h2 className="text-4xl md:text-6xl font-headline text-secondary mb-4 text-center leading-[0.8] tracking-tighter lowercase animate-in fade-in slide-in-from-bottom-8 delay-[1500ms] duration-[1500ms]">
                 {selectedNote?.label}
               </h2>
+
+              {/* Sensory Description Placeholder */}
+              <p className="text-[10px] uppercase tracking-[0.3em] font-bold text-primary/40 mb-12 animate-in fade-in delay-[1800ms]">
+                Enter a sensory description here.
+              </p>
 
               {/* Note Description */}
               <p className="text-base md:text-lg text-muted-foreground leading-relaxed italic text-center font-headline max-w-2xl mx-auto mb-20 animate-in fade-in slide-in-from-bottom-12 delay-[2000ms] duration-[1500ms]">
                 "{selectedNote?.description}"
               </p>
               
-              {/* CTA Question */}
-              <div className="mb-12 text-center animate-in fade-in slide-in-from-bottom-4 delay-[2500ms] duration-1000">
-                <p className="text-[11px] uppercase tracking-[0.5em] font-bold text-secondary/60">
-                  Experience the curated collection
-                </p>
-              </div>
-
               {/* Action Buttons */}
               <div className="flex flex-col sm:flex-row gap-8 w-full max-w-2xl justify-center animate-in fade-in slide-in-from-bottom-8 delay-[2800ms] duration-1000">
                 <button 
