@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef, useMemo } from "react";
@@ -34,7 +35,7 @@ const DEFAULT_NOTES: NoteInfo[] = [
   },
   {
     label: "Fruity",
-    description: "Succulent, sun-ripened fruits that add a playful, modern sparkle to your individual fragrance profile.",
+    description: "Succulent, sun-ripened fruits that add a playful, modern sparkle to your individual sensory profile.",
     url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FFruity.png?alt=media&token=7575f2e9-14bc-4e00-aaaa-35ed159f7ba6"
   },
   {

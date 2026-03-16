@@ -58,9 +58,9 @@ export function ScentExperienceHero() {
         </div>
       </div>
 
-      {/* Full-Screen Olfactory Discovery Modal - MAGIC 1.5s TRANSITION */}
+      {/* Full-Screen Olfactory Discovery Modal - 3s MAGICAL TRANSITION */}
       <Dialog open={!!selectedNote} onOpenChange={(open) => !open && setSelectedNote(null)}>
-        <DialogContent className="fixed inset-0 z-[200] w-screen h-screen max-w-none m-0 p-0 border-none bg-[#F9F5ED] rounded-none !translate-x-0 !translate-y-0 !left-0 !top-0 overflow-hidden animate-in fade-in zoom-in-95 duration-[1500ms] ease-in-out shadow-none">
+        <DialogContent className="fixed inset-0 z-[200] w-screen h-screen max-w-none m-0 p-0 border-none bg-[#F9F5ED] rounded-none !translate-x-0 !translate-y-0 !left-0 !top-0 overflow-hidden animate-in fade-in zoom-in-95 duration-[3000ms] ease-in-out shadow-none">
           {/* Custom Close Button */}
           <button 
             onClick={() => setSelectedNote(null)}
@@ -77,7 +77,7 @@ export function ScentExperienceHero() {
                   src={selectedNote.url} 
                   alt={selectedNote.label} 
                   fill 
-                  className="object-cover animate-in fade-in zoom-in-110 duration-[2000ms] ease-out"
+                  className="object-cover animate-in fade-in zoom-in-110 duration-[4000ms] ease-out"
                   priority
                 />
               )}
@@ -88,29 +88,29 @@ export function ScentExperienceHero() {
             {/* Information Section */}
             <div className="flex-1 px-8 md:px-24 pb-24 -mt-32 relative z-10 flex flex-col items-center max-w-7xl mx-auto">
               {/* Note Label */}
-              <span className="text-[11px] uppercase tracking-[0.6em] font-bold text-primary mb-12 block text-center animate-in fade-in slide-in-from-bottom-4 delay-500 duration-1000">
+              <span className="text-[11px] uppercase tracking-[0.6em] font-bold text-primary mb-12 block text-center animate-in fade-in slide-in-from-bottom-4 delay-[1000ms] duration-[1500ms]">
                 The Essence Of
               </span>
 
               {/* Note Title */}
-              <h2 className="text-7xl md:text-[10rem] font-headline text-secondary mb-12 text-center leading-[0.8] tracking-tighter lowercase animate-in fade-in slide-in-from-bottom-8 delay-700 duration-1000">
+              <h2 className="text-7xl md:text-[10rem] font-headline text-secondary mb-12 text-center leading-[0.8] tracking-tighter lowercase animate-in fade-in slide-in-from-bottom-8 delay-[1500ms] duration-[1500ms]">
                 {selectedNote?.label}
               </h2>
 
               {/* Note Description */}
-              <p className="text-2xl md:text-4xl text-muted-foreground leading-relaxed italic text-center font-headline max-w-4xl mx-auto mb-20 animate-in fade-in slide-in-from-bottom-12 delay-1000 duration-1000">
+              <p className="text-2xl md:text-4xl text-muted-foreground leading-relaxed italic text-center font-headline max-w-4xl mx-auto mb-20 animate-in fade-in slide-in-from-bottom-12 delay-[2000ms] duration-[1500ms]">
                 "{selectedNote?.description}"
               </p>
               
               {/* CTA Question */}
-              <div className="mb-12 text-center animate-in fade-in slide-in-from-bottom-4 delay-[1200ms] duration-1000">
+              <div className="mb-12 text-center animate-in fade-in slide-in-from-bottom-4 delay-[2500ms] duration-1000">
                 <p className="text-[11px] uppercase tracking-[0.5em] font-bold text-secondary/60">
                   Experience the curated collection
                 </p>
               </div>
 
               {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row gap-8 w-full max-w-2xl justify-center animate-in fade-in slide-in-from-bottom-8 delay-[1400ms] duration-1000">
+              <div className="flex flex-col sm:flex-row gap-8 w-full max-w-2xl justify-center animate-in fade-in slide-in-from-bottom-8 delay-[2800ms] duration-1000">
                 <Button 
                   variant="outline" 
                   className="rounded-full border-2 border-primary/30 text-primary hover:bg-primary/5 uppercase tracking-[0.4em] text-[10px] font-bold px-12 h-16 transition-all active:scale-95"
