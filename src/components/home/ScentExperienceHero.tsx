@@ -21,9 +21,9 @@ export function ScentExperienceHero() {
   return (
     <section id="discovery" className="relative w-full h-screen flex flex-col items-center bg-transparent pt-32 pb-16 overflow-hidden">
       
-      {/* 1. Branding Header - Scrolls in */}
+      {/* 1. Branding Header - Immersive and Clean */}
       <div className="container mx-auto px-4 z-40 text-center mb-8 animate-in fade-in slide-in-from-top-8 duration-1000">
-        <h1 className="font-spartan text-[20px] md:text-[22px] uppercase tracking-[0.5em] text-foreground/60 mb-4 font-bold leading-relaxed">
+        <h1 className="font-spartan text-[18px] md:text-[20px] uppercase tracking-[0.6em] text-foreground/50 mb-4 font-bold leading-relaxed">
           Your Perfume Experience <br /> Starts Here
         </h1>
       </div>
@@ -58,74 +58,77 @@ export function ScentExperienceHero() {
         </div>
       </div>
 
-      {/* Olfactory Discovery Modal - Overhauled for high-fidelity sensory design */}
+      {/* Full-Screen Olfactory Discovery Modal */}
       <Dialog open={!!selectedNote} onOpenChange={(open) => !open && setSelectedNote(null)}>
-        <DialogContent className="max-w-[95vw] md:max-w-[600px] rounded-none border-none bg-[#F9F5ED] p-0 overflow-hidden shadow-2xl animate-in zoom-in-95 duration-300">
+        <DialogContent className="fixed inset-0 w-screen h-screen max-w-none rounded-none border-none bg-[#F9F5ED] p-0 overflow-hidden m-0 z-[110] animate-in fade-in slide-in-from-bottom-full duration-700">
           {/* Custom Close Button */}
           <button 
             onClick={() => setSelectedNote(null)}
-            className="absolute right-6 top-6 z-50 text-secondary/40 hover:text-secondary transition-colors"
+            className="absolute right-12 top-12 z-[120] text-secondary/40 hover:text-secondary transition-colors"
           >
-            <X className="w-6 h-6" />
+            <X className="w-8 h-8" />
           </button>
 
-          {/* Top Visual Header */}
-          <div className="relative w-full aspect-[4/3] bg-muted overflow-hidden">
-            {selectedNote?.url && (
-              <Image 
-                src={selectedNote.url} 
-                alt={selectedNote.label} 
-                fill 
-                className="object-cover"
-              />
-            )}
-            {/* Soft Fog Overlay at bottom of image */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#F9F5ED] via-transparent to-transparent opacity-100"></div>
-          </div>
-          
-          <div className="px-10 pb-12 -mt-16 relative z-10 flex flex-col items-center">
-            {/* Note Label */}
-            <span className="text-[11px] uppercase tracking-[0.4em] font-bold text-secondary/60 mb-6 block text-center">
-              Olfactory Note
-            </span>
-
-            {/* Note Title */}
-            <h2 className="text-6xl md:text-7xl font-headline text-secondary mb-6 text-center leading-tight">
-              {selectedNote?.label}
-            </h2>
-
-            {/* Note Description */}
-            <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed italic text-center font-headline px-4 mb-10">
-              "{selectedNote?.description}"
-            </p>
-            
-            {/* CTA Question */}
-            <div className="mb-10 text-center">
-              <p className="text-[10px] uppercase tracking-[0.4em] font-bold text-secondary">
-                Explore fragrances with this essence?
-              </p>
+          <div className="flex flex-col h-full overflow-y-auto">
+            {/* Immersive Top Visual Section (60% height) */}
+            <div className="relative w-full h-[60vh] bg-muted overflow-hidden shrink-0">
+              {selectedNote?.url && (
+                <Image 
+                  src={selectedNote.url} 
+                  alt={selectedNote.label} 
+                  fill 
+                  className="object-cover"
+                />
+              )}
+              {/* Ultra-soft atmospheric fade */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#F9F5ED] via-transparent to-transparent opacity-100"></div>
             </div>
+            
+            {/* Information Section */}
+            <div className="flex-1 px-8 md:px-24 pb-24 -mt-24 relative z-10 flex flex-col items-center">
+              {/* Note Label */}
+              <span className="text-[12px] uppercase tracking-[0.5em] font-bold text-secondary/40 mb-8 block text-center">
+                The Essence Of
+              </span>
 
-            {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row gap-6 w-full justify-center">
-              <Button 
-                variant="outline" 
-                className="rounded-full border-2 border-primary text-primary hover:bg-primary/5 uppercase tracking-[0.3em] text-[10px] font-bold px-10 h-16 transition-all active:scale-95"
-                onClick={() => setSelectedNote(null)}
-              >
-                Keep Exploring
-              </Button>
-              <Button 
-                className="rounded-full bg-secondary hover:bg-secondary/90 text-white uppercase tracking-[0.3em] text-[10px] font-bold px-10 h-16 transition-all active:scale-95 shadow-xl"
-                onClick={() => {
-                  if (selectedNote) {
-                    router.push(`/perfumes?search=${encodeURIComponent(selectedNote.label)}`);
-                    setSelectedNote(null);
-                  }
-                }}
-              >
-                View Collection
-              </Button>
+              {/* Note Title */}
+              <h2 className="text-7xl md:text-9xl font-headline text-secondary mb-8 text-center leading-tight tracking-tighter">
+                {selectedNote?.label}
+              </h2>
+
+              {/* Note Description */}
+              <p className="text-2xl md:text-3xl text-muted-foreground leading-relaxed italic text-center font-headline max-w-4xl mx-auto mb-16">
+                "{selectedNote?.description}"
+              </p>
+              
+              {/* CTA Question */}
+              <div className="mb-12 text-center">
+                <p className="text-[11px] uppercase tracking-[0.5em] font-bold text-secondary/60">
+                  Experience the curated collection
+                </p>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex flex-col sm:flex-row gap-8 w-full max-w-2xl justify-center">
+                <Button 
+                  variant="outline" 
+                  className="rounded-full border-2 border-primary/30 text-primary hover:bg-primary/5 uppercase tracking-[0.4em] text-[10px] font-bold px-12 h-16 transition-all active:scale-95"
+                  onClick={() => setSelectedNote(null)}
+                >
+                  Continue Journey
+                </Button>
+                <Button 
+                  className="rounded-full bg-secondary hover:bg-secondary/90 text-white uppercase tracking-[0.4em] text-[10px] font-bold px-12 h-16 transition-all active:scale-95 shadow-2xl"
+                  onClick={() => {
+                    if (selectedNote) {
+                      router.push(`/perfumes?search=${encodeURIComponent(selectedNote.label)}`);
+                      setSelectedNote(null);
+                    }
+                  }}
+                >
+                  View Collection
+                </Button>
+              </div>
             </div>
           </div>
         </DialogContent>
