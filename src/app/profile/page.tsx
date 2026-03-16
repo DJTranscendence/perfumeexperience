@@ -241,7 +241,7 @@ export default function ProfileBuilder() {
 
           {result && (
             <div className="space-y-16 animate-in fade-in slide-in-from-bottom-12 duration-1000">
-              {/* DNA SUMMARY SECTION - RE-DESIGNED TO BE COMPACT */}
+              {/* DNA SUMMARY SECTION */}
               <div className="relative p-8 md:p-12 bg-white/90 backdrop-blur-xl shadow-2xl border border-primary/10 overflow-hidden flex flex-col justify-center text-center max-w-4xl mx-auto rounded-[2rem]">
                 <div className="absolute top-0 right-0 w-48 h-48 bg-primary/5 rounded-full -translate-y-24 translate-x-24"></div>
                 
@@ -280,70 +280,72 @@ export default function ProfileBuilder() {
                     <h2 className="text-5xl md:text-7xl font-headline text-secondary text-center">Your Perfect Matches</h2>
                   </div>
                   
-                  <div className="space-y-32">
-                    {recommendations.recommendations.map((rec, index) => {
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 max-w-7xl mx-auto">
+                    {recommendations.recommendations.map((rec) => {
                       const perfume = catalog?.find(p => p.id === rec.perfumeId);
                       if (!perfume) return null;
 
                       return (
-                        <div 
+                        <Card 
                           key={rec.perfumeId} 
-                          className={`flex flex-col ${index % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"} gap-16 items-center`}
+                          className="group relative flex flex-col bg-white/95 backdrop-blur-xl border border-primary/10 rounded-[3rem] overflow-hidden transition-all duration-500 hover:shadow-2xl hover:border-primary/20 p-8 shadow-xl"
                         >
-                          <div className="w-full lg:w-1/2 relative group">
-                            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl shadow-xl border border-primary/5">
-                              <Image 
-                                src={perfume.mainImageUrl || perfume.imageUrl} 
-                                alt={perfume.name} 
-                                fill 
-                                sizes="(max-width: 1024px) 100vw, 50vw"
-                                className="object-cover transition-transform duration-1000 group-hover:scale-105" 
-                              />
-                            </div>
-                            <div className="absolute -bottom-8 -right-8 w-32 h-32 bg-primary/10 border border-primary/20 -z-10"></div>
+                          {/* Image Container */}
+                          <div className="relative w-full aspect-[4/5] mb-8 group-hover:scale-[1.02] transition-transform duration-700">
+                            <Image 
+                              src={perfume.mainImageUrl || perfume.imageUrl} 
+                              alt={perfume.name} 
+                              fill 
+                              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                              className="object-contain drop-shadow-2xl" 
+                            />
                           </div>
 
-                          <div className="w-full lg:w-1/2 flex flex-col justify-center">
-                            <div className="mb-8">
-                              <div className="flex gap-2 mb-4">
-                                {(perfume.noteFamilies || []).map((f: string) => (
-                                  <span key={f} className="text-[10px] uppercase tracking-widest font-bold text-secondary">{f}</span>
-                                ))}
-                              </div>
-                              <h2 className="text-4xl font-headline mb-4">{perfume.name}</h2>
-                              <p className="text-xl font-headline italic text-primary">{perfume.price || "₹450.00"}</p>
+                          {/* Content Inside the Tile */}
+                          <div className="flex flex-col flex-1 text-center">
+                            <div className="flex justify-center gap-2 mb-4">
+                              {(perfume.noteFamilies || []).slice(0, 2).map((f: string) => (
+                                <span key={f} className="text-[9px] uppercase tracking-[0.3em] font-bold text-primary/60">{f}</span>
+                              ))}
                             </div>
+                            
+                            <h3 className="text-3xl font-headline text-secondary mb-2 lowercase tracking-tight">
+                              {perfume.name}
+                            </h3>
+                            
+                            <p className="text-xl font-headline italic text-primary mb-6">
+                              {perfume.price || "₹450.00"}
+                            </p>
 
-                            <div className="bg-white/50 backdrop-blur-sm border border-primary/10 p-8 mb-8 relative">
-                              <Sparkles className="absolute top-4 right-4 w-5 h-5 text-primary opacity-30" />
-                              <h4 className="text-xs uppercase tracking-widest font-bold mb-4 text-primary">Olfactory Resonance:</h4>
-                              <p className="text-lg font-headline italic leading-relaxed text-muted-foreground">
+                            <div className="relative mb-8 px-2">
+                              <Sparkles className="absolute -top-3 -right-2 w-4 h-4 text-primary opacity-20" />
+                              <p className="text-[15px] font-headline italic leading-relaxed text-muted-foreground line-clamp-4">
                                 "{rec.explanation}"
                               </p>
                             </div>
 
-                            <div className="flex gap-4">
-                              <Link href={`/perfumes/${perfume.id}`} className="flex-1">
-                                <Button variant="outline" className="w-full h-14 rounded-none border-primary text-primary hover:bg-primary hover:text-white uppercase tracking-widest text-xs font-bold">
-                                  View Scent Details
+                            {/* Buy Now Button Inside Tile */}
+                            <div className="mt-auto pt-4 flex flex-col gap-4">
+                              <Link href={perfume.maromaUrl} target="_blank">
+                                <Button className="w-full h-14 bg-secondary hover:bg-primary text-white rounded-full uppercase tracking-[0.4em] text-[10px] font-bold shadow-lg transition-all active:scale-95">
+                                  Buy Now
                                 </Button>
                               </Link>
-                              <Link href={perfume.maromaUrl} target="_blank">
-                                <Button className="h-14 bg-secondary hover:bg-secondary/90 text-white rounded-none uppercase tracking-widest text-xs px-8 font-bold">
-                                  <ShoppingBag className="w-4 h-4 mr-2" />
-                                  Experience Now
-                                </Button>
+                              <Link href={`/perfumes/${perfume.id}`}>
+                                <button className="text-[9px] uppercase tracking-[0.3em] font-bold text-muted-foreground hover:text-primary transition-colors">
+                                  View Scent Architecture
+                                </button>
                               </Link>
                             </div>
                           </div>
-                        </div>
+                        </Card>
                       );
                     })}
                   </div>
                 </div>
               )}
               
-              <p className="text-center text-[11px] uppercase tracking-[0.4em] text-muted-foreground font-bold italic pb-12 text-center">
+              <p className="text-center text-[11px] uppercase tracking-[0.4em] text-muted-foreground font-bold italic pb-12">
                 Your profile is securely saved in the Maroma Cloud.
               </p>
             </div>
