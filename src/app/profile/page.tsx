@@ -75,8 +75,6 @@ export default function ProfileBuilder() {
           createdAt: serverTimestamp(),
           updatedAt: serverTimestamp(),
         }, { merge: true });
-      } else {
-        localStorage.setItem("maroma_user_profile", JSON.stringify(profile));
       }
       
       toast({
@@ -104,25 +102,25 @@ export default function ProfileBuilder() {
   return (
     <div className="min-h-screen bg-transparent">
       <Header />
-      <main className="container mx-auto px-4 pt-48 pb-32 max-w-5xl">
+      <main className="container mx-auto px-4 pt-48 pb-32 max-w-[1600px]">
         <div className="text-center mb-16">
-          <h1 className="text-5xl md:text-6xl font-headline mb-4">Maroma Intuition</h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto italic">
-            Find your perfect fragrance by feeling. Let your intuition guide you to adjust the sliders below and we will recommend the perfect scent based on your feelings.
+          <h1 className="text-5xl md:text-7xl font-headline mb-4">Maroma Intuition</h1>
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto italic">
+            Find your perfect fragrance by feeling. Let your intuition guide you to adjust the sliders below and we will recommend the perfect scent based on your sensory DNA.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-          <Card className="rounded-none border-primary/20 shadow-none bg-white/60 backdrop-blur-sm p-8">
-            <CardHeader className="px-0 pt-0 mb-8">
-              <CardTitle className="font-headline text-3xl">Intuition Sliders</CardTitle>
-              <CardDescription className="uppercase tracking-widest text-[10px] font-bold">Adjust the levels below to create your perfect scent profile.</CardDescription>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-start">
+          <Card className="rounded-none border-primary/20 shadow-none bg-white/60 backdrop-blur-sm p-12">
+            <CardHeader className="px-0 pt-0 mb-12">
+              <CardTitle className="font-headline text-4xl">Intuition Sliders</CardTitle>
+              <CardDescription className="uppercase tracking-widest text-xs font-bold text-primary/60">Adjust the levels below to create your perfect scent profile.</CardDescription>
             </CardHeader>
-            <CardContent className="px-0 space-y-14">
-              <div className="space-y-5">
+            <CardContent className="px-0 space-y-20">
+              <div className="space-y-6">
                 <div className="flex justify-between items-center text-sm uppercase tracking-widest font-bold">
                   <span>Freshness</span>
-                  <span className="text-primary font-spartan text-lg">{profile.freshness}%</span>
+                  <span className="text-primary font-spartan text-2xl">{profile.freshness}%</span>
                 </div>
                 <Slider 
                   value={[profile.freshness]} 
@@ -131,16 +129,16 @@ export default function ProfileBuilder() {
                   rangeStyle={{ backgroundColor: getFreshnessColor(profile.freshness) }}
                   thumbStyle={{ backgroundColor: getFreshnessColor(profile.freshness) }}
                 />
-                <div className="flex justify-between text-[10px] text-muted-foreground uppercase tracking-widest font-bold italic">
+                <div className="flex justify-between text-[11px] text-muted-foreground uppercase tracking-widest font-bold italic">
                   <span>Deep / Dark</span>
                   <span>Light / Crisp</span>
                 </div>
               </div>
 
-              <div className="space-y-5">
+              <div className="space-y-6">
                 <div className="flex justify-between items-center text-sm uppercase tracking-widest font-bold">
                   <span>Warmth</span>
-                  <span className="text-primary font-spartan text-lg">{profile.warmth}%</span>
+                  <span className="text-primary font-spartan text-2xl">{profile.warmth}%</span>
                 </div>
                 <Slider 
                   value={[profile.warmth]} 
@@ -149,16 +147,16 @@ export default function ProfileBuilder() {
                   rangeStyle={{ backgroundColor: getWarmthColor(profile.warmth) }}
                   thumbStyle={{ backgroundColor: getWarmthColor(profile.warmth) }}
                 />
-                <div className="flex justify-between text-[10px] text-muted-foreground uppercase tracking-widest font-bold italic">
+                <div className="flex justify-between text-[11px] text-muted-foreground uppercase tracking-widest font-bold italic">
                   <span>Cool / Breezy</span>
                   <span>Amber / Solar</span>
                 </div>
               </div>
 
-              <div className="space-y-5">
+              <div className="space-y-6">
                 <div className="flex justify-between items-center text-sm uppercase tracking-widest font-bold">
                   <span>Sweetness</span>
-                  <span className="text-primary font-spartan text-lg">{profile.sweetness}%</span>
+                  <span className="text-primary font-spartan text-2xl">{profile.sweetness}%</span>
                 </div>
                 <Slider 
                   value={[profile.sweetness]} 
@@ -167,16 +165,16 @@ export default function ProfileBuilder() {
                   rangeStyle={{ backgroundColor: getSweetnessColor(profile.sweetness) }}
                   thumbStyle={{ backgroundColor: getSweetnessColor(profile.sweetness) }}
                 />
-                <div className="flex justify-between text-[10px] text-muted-foreground uppercase tracking-widest font-bold italic">
+                <div className="flex justify-between text-[11px] text-muted-foreground uppercase tracking-widest font-bold italic">
                   <span>Dry / Sharp</span>
                   <span>Honeyed / Gourmand</span>
                 </div>
               </div>
 
-              <div className="space-y-5">
+              <div className="space-y-6">
                 <div className="flex justify-between items-center text-sm uppercase tracking-widest font-bold">
                   <span>Earthiness</span>
-                  <span className="text-primary font-spartan text-lg">{profile.earthiness}%</span>
+                  <span className="text-primary font-spartan text-2xl">{profile.earthiness}%</span>
                 </div>
                 <Slider 
                   value={[profile.earthiness]} 
@@ -185,7 +183,7 @@ export default function ProfileBuilder() {
                   rangeStyle={{ backgroundColor: getEarthinessColor(profile.earthiness) }}
                   thumbStyle={{ backgroundColor: getEarthinessColor(profile.earthiness) }}
                 />
-                <div className="flex justify-between text-[10px] text-muted-foreground uppercase tracking-widest font-bold italic">
+                <div className="flex justify-between text-[11px] text-muted-foreground uppercase tracking-widest font-bold italic">
                   <span>Airy / Synthetic</span>
                   <span>Rooted / Forest-like</span>
                 </div>
@@ -194,30 +192,30 @@ export default function ProfileBuilder() {
               <Button 
                 onClick={handleGenerate} 
                 disabled={isGenerating || isUserLoading}
-                className="w-full h-16 bg-primary hover:bg-primary/90 text-white rounded-none uppercase tracking-[0.3em] text-xs font-bold shadow-xl transition-all active:scale-95"
+                className="w-full h-20 bg-primary hover:bg-primary/90 text-white rounded-none uppercase tracking-[0.4em] text-sm font-bold shadow-2xl transition-all active:scale-95 mt-12"
               >
-                {isGenerating ? <Loader2 className="w-5 h-5 mr-3 animate-spin" /> : <Sparkles className="w-5 h-5 mr-3" />}
+                {isGenerating ? <Loader2 className="w-6 h-6 mr-4 animate-spin" /> : <Sparkles className="w-6 h-6 mr-4" />}
                 {isGenerating ? "Synthesizing DNA..." : "Generate Scent Summary"}
               </Button>
             </CardContent>
           </Card>
 
-          <div className="lg:sticky lg:top-32 h-full min-h-[500px]">
+          <div className="lg:sticky lg:top-48 h-full min-h-[600px]">
             {result ? (
-              <div className="animate-in fade-in slide-in-from-right-8 duration-1000 h-full">
-                <div className="relative p-12 bg-white shadow-2xl border border-primary/10 overflow-hidden h-full flex flex-col justify-center">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -translate-y-16 translate-x-16"></div>
-                  <div className="absolute bottom-0 left-0 w-40 h-40 bg-secondary/5 rounded-full translate-y-20 -translate-x-20"></div>
+              <div className="animate-in fade-in slide-in-from-right-12 duration-1000 h-full">
+                <div className="relative p-16 bg-white shadow-2xl border border-primary/10 overflow-hidden h-full flex flex-col justify-center min-h-[600px]">
+                  <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full -translate-y-32 translate-x-32"></div>
+                  <div className="absolute bottom-0 left-0 w-80 h-80 bg-secondary/5 rounded-full translate-y-40 -translate-x-40"></div>
                   
-                  <h3 className="font-headline text-3xl mb-8 relative">Your Fragrance DNA</h3>
-                  <p className="text-2xl font-headline italic leading-relaxed text-muted-foreground mb-12 relative">
+                  <h3 className="font-headline text-4xl mb-12 relative">Your Fragrance DNA</h3>
+                  <p className="text-3xl font-headline italic leading-relaxed text-muted-foreground mb-16 relative">
                     "{result.summary}"
                   </p>
                   
                   <Link href="/recommendations" className="relative">
-                    <Button size="lg" className="w-full bg-secondary hover:bg-secondary/90 text-white rounded-none h-16 uppercase tracking-[0.2em] text-xs font-bold">
+                    <Button size="lg" className="w-full bg-secondary hover:bg-secondary/90 text-white rounded-none h-20 uppercase tracking-[0.3em] text-xs font-bold shadow-xl">
                       View Personalized Recommendations
-                      <Send className="w-4 h-4 ml-3" />
+                      <Send className="w-5 h-5 ml-4" />
                     </Button>
                   </Link>
                 </div>
@@ -226,7 +224,7 @@ export default function ProfileBuilder() {
                 </p>
               </div>
             ) : (
-              <div className="h-full flex flex-col items-center justify-center p-12 text-center relative overflow-hidden min-h-[500px] border border-primary/10 bg-secondary">
+              <div className="h-full flex flex-col items-center justify-center p-16 text-center relative overflow-hidden min-h-[600px] border border-primary/10 bg-secondary">
                 <div className="absolute inset-0 opacity-40">
                   <Image 
                     src="https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Background%201.png?alt=media&token=1ba6123b-7162-416a-a8ce-8ef751762dc4"
@@ -237,23 +235,23 @@ export default function ProfileBuilder() {
                 </div>
                 <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px]"></div>
                 
-                <div className="relative z-10 space-y-8 animate-in fade-in zoom-in-95 duration-1000">
+                <div className="relative z-10 space-y-12 animate-in fade-in zoom-in-95 duration-1000">
                   <div className="flex justify-center">
                     <div className="relative">
-                      <Sparkles className="w-20 h-20 text-primary animate-pulse" />
-                      <div className="absolute inset-0 blur-2xl bg-primary/40 rounded-full -z-10"></div>
+                      <Sparkles className="w-24 h-24 text-primary animate-pulse" />
+                      <div className="absolute inset-0 blur-3xl bg-primary/40 rounded-full -z-10"></div>
                     </div>
                   </div>
                   
-                  <div className="space-y-6">
-                    <h3 className="font-headline text-5xl text-primary drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">Discovery Pending</h3>
-                    <p className="text-white/90 italic text-xl max-w-sm mx-auto leading-relaxed font-headline">
+                  <div className="space-y-8">
+                    <h3 className="font-headline text-6xl text-primary drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">Discovery Pending</h3>
+                    <p className="text-white/90 italic text-2xl max-w-md mx-auto leading-relaxed font-headline">
                       Adjust the intuition sliders and click generate to reveal your personalized olfactory identity.
                     </p>
                   </div>
                 </div>
 
-                <div className="absolute inset-4 border border-primary/20 pointer-events-none"></div>
+                <div className="absolute inset-8 border border-primary/20 pointer-events-none"></div>
               </div>
             )}
           </div>

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { Header } from "@/components/layout/Header";
@@ -183,7 +182,7 @@ function DiscoveryContent() {
   );
 
   return (
-    <main className="container mx-auto px-4 py-32">
+    <main className="container mx-auto px-4 py-32 max-w-[1600px]">
       {/* Centered Dynamic Header */}
       <div className="mb-12 animate-in fade-in slide-in-from-top-4 duration-1000">
         <div className="flex flex-col items-center text-center gap-8 max-w-4xl mx-auto">
@@ -221,7 +220,7 @@ function DiscoveryContent() {
               <Loader2 className="w-16 h-16 animate-spin text-primary opacity-30" />
             </div>
           ) : filteredPerfumes.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-28 justify-items-center">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-10 gap-y-28 justify-items-center">
               {filteredPerfumes.map(perfume => (
                 <PerfumeCard key={perfume.id} perfume={perfume} />
               ))}
