@@ -92,13 +92,13 @@ export function ScentExperienceHero() {
                 The Essence Of
               </span>
 
-              {/* Note Title */}
-              <h2 className="text-7xl md:text-[10rem] font-headline text-secondary mb-12 text-center leading-[0.8] tracking-tighter lowercase animate-in fade-in slide-in-from-bottom-8 delay-[1500ms] duration-[1500ms]">
+              {/* Note Title - Reduced font size for better visual balance */}
+              <h2 className="text-6xl md:text-[8rem] font-headline text-secondary mb-12 text-center leading-[0.8] tracking-tighter lowercase animate-in fade-in slide-in-from-bottom-8 delay-[1500ms] duration-[1500ms]">
                 {selectedNote?.label}
               </h2>
 
-              {/* Note Description */}
-              <p className="text-2xl md:text-4xl text-muted-foreground leading-relaxed italic text-center font-headline max-w-4xl mx-auto mb-20 animate-in fade-in slide-in-from-bottom-12 delay-[2000ms] duration-[1500ms]">
+              {/* Note Description - Reduced font size for better readability */}
+              <p className="text-xl md:text-3xl text-muted-foreground leading-relaxed italic text-center font-headline max-w-4xl mx-auto mb-20 animate-in fade-in slide-in-from-bottom-12 delay-[2000ms] duration-[1500ms]">
                 "{selectedNote?.description}"
               </p>
               
