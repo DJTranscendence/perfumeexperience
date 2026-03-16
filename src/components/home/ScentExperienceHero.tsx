@@ -92,13 +92,13 @@ export function ScentExperienceHero() {
                 The Essence Of
               </span>
 
-              {/* Note Title - Reduced font size for better visual balance */}
-              <h2 className="text-6xl md:text-[8rem] font-headline text-secondary mb-12 text-center leading-[0.8] tracking-tighter lowercase animate-in fade-in slide-in-from-bottom-8 delay-[1500ms] duration-[1500ms]">
+              {/* Note Title - Reduced font size by ~50% (from 8rem to 4rem) */}
+              <h2 className="text-4xl md:text-6xl font-headline text-secondary mb-12 text-center leading-[0.8] tracking-tighter lowercase animate-in fade-in slide-in-from-bottom-8 delay-[1500ms] duration-[1500ms]">
                 {selectedNote?.label}
               </h2>
 
-              {/* Note Description - Reduced font size for better readability */}
-              <p className="text-xl md:text-3xl text-muted-foreground leading-relaxed italic text-center font-headline max-w-4xl mx-auto mb-20 animate-in fade-in slide-in-from-bottom-12 delay-[2000ms] duration-[1500ms]">
+              {/* Note Description - Reduced font size by ~50% (from 3xl to base/lg) */}
+              <p className="text-base md:text-lg text-muted-foreground leading-relaxed italic text-center font-headline max-w-2xl mx-auto mb-20 animate-in fade-in slide-in-from-bottom-12 delay-[2000ms] duration-[1500ms]">
                 "{selectedNote?.description}"
               </p>
               
@@ -111,14 +111,13 @@ export function ScentExperienceHero() {
 
               {/* Action Buttons */}
               <div className="flex flex-col sm:flex-row gap-8 w-full max-w-2xl justify-center animate-in fade-in slide-in-from-bottom-8 delay-[2800ms] duration-1000">
-                <Button 
-                  variant="outline" 
+                <button 
                   className="rounded-full border-2 border-primary/30 text-primary hover:bg-primary/5 uppercase tracking-[0.4em] text-[10px] font-bold px-12 h-16 transition-all active:scale-95"
                   onClick={() => setSelectedNote(null)}
                 >
                   Continue Journey
-                </Button>
-                <Button 
+                </button>
+                <button 
                   className="rounded-full bg-secondary hover:bg-secondary/90 text-white uppercase tracking-[0.4em] text-[10px] font-bold px-12 h-16 transition-all active:scale-95 shadow-2xl"
                   onClick={() => {
                     if (selectedNote) {
@@ -128,7 +127,7 @@ export function ScentExperienceHero() {
                   }}
                 >
                   View Collection
-                </Button>
+                </button>
               </div>
             </div>
           </div>
