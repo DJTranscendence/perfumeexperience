@@ -143,7 +143,7 @@ export default function ProfileBuilder() {
         </div>
 
         <div className="space-y-8">
-          <Card className="rounded-none border-primary/10 shadow-none bg-white/60 backdrop-blur-2xl p-6 md:p-12 animate-in fade-in slide-in-from-bottom-8 duration-1000">
+          <Card className="rounded-[2rem] border-primary/10 shadow-none bg-white/60 backdrop-blur-2xl p-6 md:p-12 animate-in fade-in slide-in-from-bottom-8 duration-1000">
             <CardHeader className="px-0 pt-0 mb-8 text-center">
               <CardTitle className="font-headline text-4xl md:text-5xl mb-4 text-center">Intuition Sliders</CardTitle>
               <CardDescription className="uppercase tracking-[0.4em] text-xs font-bold text-primary text-center">
@@ -213,7 +213,7 @@ export default function ProfileBuilder() {
                 <Button 
                   onClick={handleGenerate} 
                   disabled={isGenerating || isUserLoading}
-                  className="w-full h-20 bg-primary hover:bg-primary/90 text-white rounded-none uppercase tracking-[0.5em] text-sm font-bold shadow-2xl transition-all active:scale-95 flex items-center justify-center gap-6"
+                  className="w-full h-20 bg-primary hover:bg-primary/90 text-white rounded-xl uppercase tracking-[0.5em] text-sm font-bold shadow-2xl transition-all active:scale-95 flex items-center justify-center gap-6"
                 >
                   {isGenerating ? <Loader2 className="w-6 h-6 animate-spin" /> : <Sparkles className="w-6 h-6" />}
                   {isGenerating ? "CREATING YOUR SCENT PROFILE" : "CREATE YOUR SCENT PROFILE"}
@@ -224,7 +224,6 @@ export default function ProfileBuilder() {
 
           {result && (
             <div className="space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-1000">
-              {/* COMPACT SUMMARY SECTION */}
               <div className="relative p-6 md:p-8 bg-white/90 backdrop-blur-xl shadow-2xl border border-primary/10 overflow-hidden flex flex-col justify-center text-center max-w-3xl mx-auto rounded-[2rem]">
                 <h3 className="font-headline text-xl mb-4 text-secondary">Your Fragrance Profile</h3>
                 <p className={cn(
@@ -268,7 +267,7 @@ export default function ProfileBuilder() {
                       return (
                         <Card 
                           key={rec.perfumeId} 
-                          className="group relative flex flex-col bg-white/95 backdrop-blur-xl border border-primary/10 rounded-[3rem] overflow-hidden transition-all duration-500 hover:shadow-2xl hover:border-primary/20 p-6 shadow-xl"
+                          className="group relative flex flex-col bg-white/95 backdrop-blur-xl border border-primary/10 rounded-[2.5rem] overflow-hidden transition-all duration-500 hover:shadow-2xl hover:border-primary/20 p-6 shadow-xl"
                         >
                           <div className="relative w-full aspect-[4/5] mb-6 group-hover:scale-[1.02] transition-transform duration-700">
                             <Image 
