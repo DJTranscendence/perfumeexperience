@@ -50,7 +50,7 @@ const DEFAULT_NOTES: NoteInfo[] = [
   },
   {
     label: "Sweet",
-    description: "Delicate, gourmand whispers that leave a trail of soft enchantment and refined sensory delight.",
+    description: "A delicate, gourmand whisper of spun sugar and ethereal vanilla, leaving a trail of soft enchantment and refined sensory delight.",
     url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FSweet.png?alt=media&token=1a0039bd-06d8-45b8-8bfa-acbfd52889b6"
   },
   {

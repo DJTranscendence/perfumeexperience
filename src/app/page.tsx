@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect } from "react";
@@ -7,12 +8,12 @@ import { DiscoveryPathways } from "@/components/home/DiscoveryPathways";
 
 export default function Home() {
   useEffect(() => {
-    // Smoothly scroll to the discovery section on mount
+    // Smoothly scroll to the discovery interactive section on mount
     // A small delay ensures the Three.js scene and layout are stabilized
     const timer = setTimeout(() => {
       const element = document.getElementById('discovery');
       if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }, 600);
     
