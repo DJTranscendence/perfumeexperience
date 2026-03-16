@@ -76,7 +76,6 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
   const tilesQuery = useMemoFirebase(() => collection(db, 'carouselTiles'), [db]);
   const { data: remoteTiles } = useCollection(tilesQuery);
   
-  // CRITICAL FIX: Memoize activeNotes so the scene doesn't re-initialize on every render
   const activeNotes = useMemo(() => {
     if (remoteTiles && remoteTiles.length > 0) {
       return [...remoteTiles].sort((a, b) => (a.order || 0) - (b.order || 0));
@@ -91,17 +90,20 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
     scene.background = null;
     scene.fog = new THREE.Fog(0xf9f5ed, 2000, 8000);
 
+    const initialWidth = container.current.clientWidth || 800;
+    const initialHeight = container.current.clientHeight || 600;
+
     const camera = new THREE.PerspectiveCamera(
       50,
-      container.current.clientWidth / container.current.clientHeight || 1,
+      initialWidth / initialHeight,
       0.1,
       10000
     );
     camera.position.z = 900;
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(container.current.clientWidth, container.current.clientHeight);
+    renderer.setPixelRatio(Math.min(typeof window !== 'undefined' ? window.devicePixelRatio : 1, 2));
+    renderer.setSize(initialWidth, initialHeight);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     container.current.appendChild(renderer.domElement);
@@ -320,6 +322,18 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
       }
     };
 
+    // Use ResizeObserver for more robust dimension updates during navigation
+    const resizeObserver = new ResizeObserver((entries) => {
+      if (!entries.length || !container.current) return;
+      const { width, height } = entries[0].contentRect;
+      if (width > 0 && height > 0) {
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+        renderer.setSize(width, height);
+      }
+    });
+    resizeObserver.observe(container.current);
+
     container.current.addEventListener("pointerdown", handlePointerDown);
     window.addEventListener("pointerup", handlePointerUp);
     window.addEventListener("pointermove", handlePointerMove);
@@ -358,20 +372,9 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
 
     animate();
 
-    const handleResize = () => {
-      if (!container.current) return;
-      const width = container.current.clientWidth;
-      const height = container.current.clientHeight;
-      camera.aspect = width / height;
-      camera.updateProjectionMatrix();
-      renderer.setSize(width, height);
-    };
-
-    window.addEventListener("resize", handleResize);
-
     return () => {
       if (requestRef.current) cancelAnimationFrame(requestRef.current);
-      window.removeEventListener("resize", handleResize);
+      resizeObserver.disconnect();
       window.removeEventListener("pointerup", handlePointerUp);
       window.removeEventListener("pointermove", handlePointerMove);
       
