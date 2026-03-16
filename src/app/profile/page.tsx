@@ -72,6 +72,7 @@ export default function ProfileBuilder() {
         initiateAnonymousSignIn(auth);
       }
 
+      // Generate summary and recommendations in parallel
       const [summary, recs] = await Promise.all([
         generateScentProfileSummary(profile),
         generatePerfumeRecommendations({
@@ -94,7 +95,6 @@ export default function ProfileBuilder() {
           freshnessPreference: profile.freshness,
           sweetnessPreference: profile.sweetness,
           earthinessPreference: profile.earthiness,
-          createdAt: serverTimestamp(),
           updatedAt: serverTimestamp(),
         }, { merge: true });
       }
@@ -137,7 +137,7 @@ export default function ProfileBuilder() {
             <CardHeader className="px-0 pt-0 mb-16 text-center">
               <CardTitle className="font-headline text-5xl md:text-6xl mb-4">Intuition Sliders</CardTitle>
               <CardDescription className="uppercase tracking-[0.4em] text-xs font-bold text-primary">
-                Adjust the levels below to create your perfect scent profile.
+                Adjust the levels below to create <br /> your perfect scent profile.
               </CardDescription>
             </CardHeader>
             <CardContent className="px-0">
