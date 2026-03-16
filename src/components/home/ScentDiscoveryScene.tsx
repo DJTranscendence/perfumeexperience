@@ -255,7 +255,7 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
         group.add(labelMesh);
       }
 
-      const ctaTex = createButtonTexture("Begin Discovery", '#1A1A1A', '#DDB450');
+      const ctaTex = createButtonTexture("Begin Discovery", '#FFFFFF', '#DDB450');
       if (ctaTex) {
         const ctaGeo = new THREE.PlaneGeometry(320, 80);
         const ctaMat = new THREE.MeshBasicMaterial({ map: ctaTex, transparent: true });
@@ -322,7 +322,6 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
       }
     };
 
-    // Use ResizeObserver for more robust dimension updates during navigation
     const resizeObserver = new ResizeObserver((entries) => {
       if (!entries.length || !container.current) return;
       const { width, height } = entries[0].contentRect;
