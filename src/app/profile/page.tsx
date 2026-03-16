@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -201,7 +202,7 @@ export default function ProfileBuilder() {
           </Card>
 
           <div className="lg:sticky lg:top-48 h-full min-h-[600px]">
-            {result ? (
+            {result && (
               <div className="animate-in fade-in slide-in-from-right-12 duration-1000 h-full">
                 <div className="relative p-16 bg-white shadow-2xl border border-primary/10 overflow-hidden h-full flex flex-col justify-center min-h-[600px]">
                   <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full -translate-y-32 translate-x-32"></div>
@@ -222,36 +223,6 @@ export default function ProfileBuilder() {
                 <p className="mt-8 text-center text-[10px] uppercase tracking-widest text-muted-foreground font-bold italic">
                   Your profile is securely saved in the Maroma Cloud.
                 </p>
-              </div>
-            ) : (
-              <div className="h-full flex flex-col items-center justify-center p-16 text-center relative overflow-hidden min-h-[600px] border border-primary/10 bg-secondary">
-                <div className="absolute inset-0 opacity-40">
-                  <Image 
-                    src="https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Background%201.png?alt=media&token=1ba6123b-7162-416a-a8ce-8ef751762dc4"
-                    alt="Discovery Background"
-                    fill
-                    className="object-cover"
-                  />
-                </div>
-                <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px]"></div>
-                
-                <div className="relative z-10 space-y-12 animate-in fade-in zoom-in-95 duration-1000">
-                  <div className="flex justify-center">
-                    <div className="relative">
-                      <Sparkles className="w-24 h-24 text-primary animate-pulse" />
-                      <div className="absolute inset-0 blur-3xl bg-primary/40 rounded-full -z-10"></div>
-                    </div>
-                  </div>
-                  
-                  <div className="space-y-8">
-                    <h3 className="font-headline text-6xl text-primary drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">Discovery Pending</h3>
-                    <p className="text-white/90 italic text-2xl max-w-md mx-auto leading-relaxed font-headline">
-                      Adjust the intuition sliders and click generate to reveal your personalized olfactory identity.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="absolute inset-8 border border-primary/20 pointer-events-none"></div>
               </div>
             )}
           </div>
