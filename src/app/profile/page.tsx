@@ -128,7 +128,7 @@ export default function ProfileBuilder() {
         <div className="text-center mb-24 animate-in fade-in slide-in-from-top-8 duration-1000">
           <h1 className="text-6xl md:text-8xl font-headline mb-6 text-secondary">Maroma Intuition</h1>
           <p className="text-xl md:text-2xl text-muted-foreground max-w-4xl mx-auto italic leading-relaxed">
-            Find your fragrance by feeling. Let your intuition guide you to discover the perfect scent for <br /> you.
+            Find your fragrance by feeling. Let your intuition <br /> guide you to discover the perfect scent for you.
           </p>
         </div>
 
