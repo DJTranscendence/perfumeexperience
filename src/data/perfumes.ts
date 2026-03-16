@@ -1,4 +1,3 @@
-
 export interface Perfume {
   id: string;
   name: string;
@@ -106,7 +105,7 @@ export const perfumes: Perfume[] = [
     name: "Aromatherapy - Bliss",
     description: "Uplift your 100% natural spirit with Orange and Ylang Ylang.",
     maromaUrl: "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-bliss-10ml/",
-    mainImageUrl: "https://picsum.photos/seed/maroma-bliss-66/600/800",
+    mainImageUrl: "https://picsum.photos/seed/maroma-bliss-unique/600/800",
     category: "Aromatherapy",
     warmth: 75, freshness: 70, sweetness: 85, earthiness: 20,
     ingredients: ["Orange", "Ylang Ylang", "Vanilla"],
@@ -118,7 +117,7 @@ export const perfumes: Perfume[] = [
     name: "Aromatherapy - Inspire",
     description: "Spark 100% natural creativity and focus with a blend of Lemon and Frankincense.",
     maromaUrl: "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-inspire-10ml/",
-    mainImageUrl: "https://picsum.photos/seed/maroma-inspire-77/600/800",
+    mainImageUrl: "https://picsum.photos/seed/maroma-inspire-unique/600/800",
     category: "Aromatherapy",
     warmth: 50, freshness: 90, sweetness: 10, earthiness: 40,
     ingredients: ["Lemon", "Rosemary", "Frankincense"],
@@ -130,7 +129,7 @@ export const perfumes: Perfume[] = [
     name: "Aromatherapy - Recharge",
     description: "Revitalize your 100% natural energy with zesty Peppermint and Orange.",
     maromaUrl: "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-recharge-10ml/",
-    mainImageUrl: "https://picsum.photos/seed/maroma-recharge-88/600/800",
+    mainImageUrl: "https://picsum.photos/seed/maroma-recharge-unique/600/800",
     category: "Aromatherapy",
     warmth: 40, freshness: 95, sweetness: 20, earthiness: 50,
     ingredients: ["Peppermint", "Orange", "Cedarwood"],
@@ -142,7 +141,7 @@ export const perfumes: Perfume[] = [
     name: "Aromatherapy - Stress Away",
     description: "Melt away 100% natural tension with Lavender and Clary Sage.",
     maromaUrl: "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-stressaway-10ml/",
-    mainImageUrl: "https://picsum.photos/seed/maroma-stress-99/600/800",
+    mainImageUrl: "https://picsum.photos/seed/maroma-stress-unique/600/800",
     category: "Aromatherapy",
     warmth: 45, freshness: 80, sweetness: 15, earthiness: 70,
     ingredients: ["Lavender", "Clary Sage", "Vetiver"],
@@ -154,7 +153,7 @@ export const perfumes: Perfume[] = [
     name: "Cedar Lavender Perfume for Men",
     description: "A classic, sophisticated 100% natural masculine scent.",
     maromaUrl: "https://www.maroma.com/product/natural-cedar-lavender-perfume-for-men-10ml/",
-    mainImageUrl: "https://picsum.photos/seed/maroma-men-cedar-101/600/800",
+    mainImageUrl: "https://picsum.photos/seed/maroma-men-cedar-unique/600/800",
     category: "Eau de Toilette",
     warmth: 60, freshness: 85, sweetness: 10, earthiness: 70,
     ingredients: ["Lavender", "Himalayan Cedarwood", "Geranium"],
@@ -166,7 +165,7 @@ export const perfumes: Perfume[] = [
     name: "Tonka Vetiver Perfume for Men",
     description: "A deep, smoky 100% natural Vetiver balanced by Tonka Bean.",
     maromaUrl: "https://www.maroma.com/product/natural-tonka-vetiver-perfume-for-men-10ml/",
-    mainImageUrl: "https://picsum.photos/seed/maroma-men-tonka-202/600/800",
+    mainImageUrl: "https://picsum.photos/seed/maroma-men-tonka-unique/600/800",
     category: "Eau de Toilette",
     warmth: 40, freshness: 75, sweetness: 50, earthiness: 85,
     ingredients: ["Vetiver", "Tonka Bean", "Bergamot"],

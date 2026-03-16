@@ -23,14 +23,12 @@ export function Header() {
   const auth = useAuth();
   const db = useFirestore();
 
-  // Fetch user profile to check for Admin role
   const profileRef = useMemoFirebase(() => 
     user ? doc(db, 'users', user.uid) : null
   , [db, user]);
   
   const { data: profile } = useDoc(profileRef);
   
-  // indispirit@gmail.com is hardcoded as admin for this prototype
   const isAdmin = profile?.role === 'admin' || user?.email === 'indispirit@gmail.com';
 
   const handleLogout = () => {
@@ -42,97 +40,87 @@ export function Header() {
 
   return (
     <header className="fixed top-0 z-[100] w-full bg-background/60 backdrop-blur-2xl border-b border-primary/20">
-      <div className="container mx-auto px-4 h-20 flex items-center justify-between">
+      <div className="container mx-auto px-4 h-20 flex items-center justify-between relative">
         
-        {/* Left Section: Logo and Navigation grouped together */}
-        <div className="flex items-center gap-10 md:gap-14">
-          <Link href="/" className="flex items-center gap-2 group flex-shrink-0">
-            <div className="relative w-5 h-5 md:w-7 md:h-7">
-              <Image 
-                src={EMBLEM_LOGO} 
-                alt="Maroma Emblem"
-                fill
-                className="object-contain"
-                priority
-              />
-            </div>
-            <div className="relative w-18 h-4 md:w-24 md:h-6">
-              <Image 
-                src={WORD_LOGO} 
-                alt="Maroma"
-                fill
-                className="object-contain"
-                priority
-              />
-            </div>
+        {/* Left Section: Logo */}
+        <Link href="/" className="flex items-center gap-2 group z-10">
+          <div className="relative w-5 h-5 md:w-7 md:h-7">
+            <Image 
+              src={EMBLEM_LOGO} 
+              alt="Maroma Emblem"
+              fill
+              className="object-contain"
+              priority
+            />
+          </div>
+          <div className="relative w-18 h-4 md:w-24 md:h-6">
+            <Image 
+              src={WORD_LOGO} 
+              alt="Maroma"
+              fill
+              className="object-contain"
+              priority
+            />
+          </div>
+        </Link>
+
+        {/* Center Section: Navigation Group */}
+        <nav className="hidden md:flex items-center gap-12 absolute left-1/2 -translate-x-1/2 text-[11px] font-medium tracking-[0.4em] uppercase text-secondary">
+          <Link href="/profile" className="hover:text-primary transition-colors whitespace-nowrap">
+            Intuition Selector
           </Link>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8 text-[11px] font-medium tracking-[0.4em] uppercase text-secondary">
-            <Link href="/profile" className="hover:text-primary transition-colors whitespace-nowrap">
-              Intuition Selector
-            </Link>
-            <Link href="/#discovery" className="hover:text-primary transition-colors whitespace-nowrap">
-              Note Selector
-            </Link>
-            
-            {user && !user.isAnonymous ? (
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" size="icon" className="hover:bg-transparent hover:text-primary transition-colors h-auto w-auto p-0">
-                    <User className="w-4 h-4" />
-                    <span className="sr-only">Account</span>
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="start" className="w-48 rounded-none border-primary/20 bg-background/95 backdrop-blur-xl">
-                  <Link href="/profile">
-                    <DropdownMenuItem className="cursor-pointer focus:bg-primary/10">
-                      <User className="mr-2 h-4 w-4" />
-                      <span>Profile</span>
-                    </DropdownMenuItem>
-                  </Link>
-                  <DropdownMenuItem className="cursor-pointer focus:bg-destructive/10 text-destructive" onClick={handleLogout}>
-                    <LogOut className="mr-2 h-4 w-4" />
-                    <span>Sign Out</span>
+          <Link href="/#discovery" className="hover:text-primary transition-colors whitespace-nowrap">
+            Note Selector
+          </Link>
+          
+          {user && !user.isAnonymous ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button className="hover:text-primary transition-colors whitespace-nowrap flex items-center gap-2">
+                  Account
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="center" className="w-48 rounded-none border-primary/20 bg-background/95 backdrop-blur-xl">
+                <Link href="/profile">
+                  <DropdownMenuItem className="cursor-pointer focus:bg-primary/10">
+                    <User className="mr-2 h-4 w-4" />
+                    <span>Profile</span>
                   </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            ) : (
-              <Link href="/login" className="hover:text-primary transition-colors whitespace-nowrap">
-                Login
-              </Link>
-            )}
-
-            {isAdmin && (
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="h-auto p-0 hover:bg-transparent hover:text-primary flex items-center gap-2 text-[11px] font-medium tracking-[0.4em] uppercase transition-colors">
-                    Management
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="start" className="w-56 rounded-none border-primary/20 bg-background/95 backdrop-blur-xl">
-                  <DropdownMenuLabel className="font-headline text-lg">Studio Tools</DropdownMenuLabel>
-                  <DropdownMenuSeparator />
-                  <Link href="/admin/library">
-                    <DropdownMenuItem className="cursor-pointer focus:bg-primary/10">
-                      <ImageIcon className="mr-2 h-4 w-4" />
-                      <span>Image Library</span>
-                    </DropdownMenuItem>
-                  </Link>
-                  <Link href="/admin/carousel">
-                    <DropdownMenuItem className="cursor-pointer focus:bg-primary/10">
-                      <Settings className="mr-2 h-4 w-4" />
-                      <span>Carousel Editor</span>
-                    </DropdownMenuItem>
-                  </Link>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            )}
-          </nav>
-        </div>
+                </Link>
+                {isAdmin && (
+                  <>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuLabel className="font-headline text-lg">Studio Tools</DropdownMenuLabel>
+                    <Link href="/admin/library">
+                      <DropdownMenuItem className="cursor-pointer focus:bg-primary/10">
+                        <ImageIcon className="mr-2 h-4 w-4" />
+                        <span>Image Library</span>
+                      </DropdownMenuItem>
+                    </Link>
+                    <Link href="/admin/carousel">
+                      <DropdownMenuItem className="cursor-pointer focus:bg-primary/10">
+                        <Settings className="mr-2 h-4 w-4" />
+                        <span>Carousel Editor</span>
+                      </DropdownMenuItem>
+                    </Link>
+                  </>
+                )}
+                <DropdownMenuSeparator />
+                <DropdownMenuItem className="cursor-pointer focus:bg-destructive/10 text-destructive" onClick={handleLogout}>
+                  <LogOut className="mr-2 h-4 w-4" />
+                  <span>Sign Out</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <Link href="/login" className="hover:text-primary transition-colors whitespace-nowrap">
+              Login
+            </Link>
+          )}
+        </nav>
 
         {/* Right Section: Utilities */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-4 z-10">
           <Button variant="ghost" size="icon" className="text-secondary/80 hover:text-primary hover:bg-transparent transition-colors">
             <ShoppingBag className="w-5 h-5" />
           </Button>
