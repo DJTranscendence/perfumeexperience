@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview A Genkit flow for providing personalized perfume recommendations based on a user's scent profile.
@@ -9,8 +10,7 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 /**
- * Represents a single perfume in the catalog with numeric DNA.
- * Updated to match the actual Maroma catalog fields.
+ * Represents a single perfume in the catalog with numeric DNA values.
  */
 const PerfumeSchema = z.object({
   id: z.string().describe('Unique identifier for the perfume.'),
@@ -37,7 +37,7 @@ export type GeneratePerfumeRecommendationsInput = z.infer<typeof GeneratePerfume
 const PerfumeRecommendationOutputSchema = z.object({
   perfumeId: z.string().describe('The ID of the recommended perfume.'),
   perfumeName: z.string().describe('The name of the recommended perfume.'),
-  explanation: z.string().describe('A brief (2-3 sentences) AI-generated explanation of why this perfume matches the user\'s scent DNA.'),
+  explanation: z.string().describe('A brief (2-3 sentences) AI-generated explanation of why this perfume matches the user\'s scent profile.'),
 });
 
 const GeneratePerfumeRecommendationsOutputSchema = z.object({
@@ -58,18 +58,18 @@ const recommendationPrompt = ai.definePrompt({
     }),
   },
   output: { schema: GeneratePerfumeRecommendationsOutputSchema },
-  prompt: `You are an AI-powered expert perfumer for Maroma. Your goal is to help users discover perfumes perfectly suited to their individual scent DNA.
+  prompt: `You are an AI-powered expert perfumer for Maroma. Your goal is to help users discover perfumes perfectly suited to their individual scent profile.
 
-Below is the user's "Maroma YOU" scent profile DNA:
+Below is the user's "Maroma YOU" scent profile:
 - Warmth: {{{userProfile.warmth}}}
 - Freshness: {{{userProfile.freshness}}}
 - Sweetness: {{{userProfile.sweetness}}}
 - Earthiness: {{{userProfile.earthiness}}}
 
-Here is the catalog of available Maroma perfumes with their specific numeric DNA values:
+Here is the catalog of available Maroma perfumes with their specific numeric profile values:
 {{{perfumeCatalogJson}}}
 
-Perform a mathematical and artistic analysis. Recommend 3 to 5 perfumes that are the closest matches to the user's DNA values. Provide a 'perfumeId', 'perfumeName', and a concise 'explanation' (2-3 sentences) detailing why the perfume's specific warmth, freshness, sweetness, and earthiness levels align with the user's preferences. Focus on the numeric alignment and the emotional resonance.`,
+Perform a mathematical and artistic analysis. Recommend 3 to 5 perfumes that are the closest matches to the user's profile values. Provide a 'perfumeId', 'perfumeName', and a concise 'explanation' (2-3 sentences) detailing why the perfume's specific warmth, freshness, sweetness, and earthiness levels align with the user's preferences. Focus on the numeric alignment and the emotional resonance.`,
 });
 
 const generatePerfumeRecommendationsFlow = ai.defineFlow(

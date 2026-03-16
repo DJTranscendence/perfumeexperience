@@ -1,6 +1,7 @@
+
 'use server';
 /**
- * @fileOverview A Genkit flow for generating a concise, AI-generated summary of a user's unique fragrance DNA based on their Maroma YOU scent preferences.
+ * @fileOverview A Genkit flow for generating a concise, AI-generated summary of a user's unique fragrance profile based on their Maroma YOU scent preferences.
  *
  * - generateScentProfileSummary - A function that handles the scent profile summary generation process.
  * - MaromaYouProfileInput - The input type for the generateScentProfileSummary function.
@@ -19,7 +20,7 @@ const MaromaYouProfileInputSchema = z.object({
 export type MaromaYouProfileInput = z.infer<typeof MaromaYouProfileInputSchema>;
 
 const ScentProfileSummaryOutputSchema = z.object({
-  summary: z.string().describe('A concise summary of the user\'s fragrance DNA and personal perfume style.'),
+  summary: z.string().describe('A concise summary of the user\'s fragrance profile and personal perfume style.'),
 });
 export type ScentProfileSummaryOutput = z.infer<typeof ScentProfileSummaryOutputSchema>;
 
@@ -27,7 +28,7 @@ const prompt = ai.definePrompt({
   name: 'scentProfileSummaryPrompt',
   input: {schema: MaromaYouProfileInputSchema},
   output: {schema: ScentProfileSummaryOutputSchema},
-  prompt: `As an expert perfumer and fragrance consultant for Maroma, your task is to analyze a user's scent preferences and generate a concise, engaging summary of their unique fragrance DNA and personal perfume style.
+  prompt: `As an expert perfumer and fragrance consultant for Maroma, your task is to analyze a user's scent preferences and generate a concise, engaging summary of their unique fragrance profile and personal perfume style.
 
 Consider the following preferences, where values range from 0 (lowest) to 100 (highest):
 - Warmth: {{{warmth}}}
@@ -35,7 +36,7 @@ Consider the following preferences, where values range from 0 (lowest) to 100 (h
 - Sweetness: {{{sweetness}}}
 - Earthiness: {{{earthiness}}}
 
-Based on these preferences, craft a paragraph that describes their ideal fragrance profile. Focus on the overall impression and the balance of these elements, using evocative language that resonates with a luxury perfume brand. Avoid simply restating the numbers. The summary should be concise, ideally 3-5 sentences.`,
+Based on these preferences, craft a paragraph that describes their ideal fragrance profile. Focus on the overall impression and the balance of these elements, using evocative language that resonates with a luxury perfume brand. Avoid simply restating the numbers. The summary should be concise, ideally 2-3 sentences.`,
 });
 
 const generateScentProfileSummaryFlow = ai.defineFlow(
