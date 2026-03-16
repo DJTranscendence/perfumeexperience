@@ -72,7 +72,7 @@ export default function ProfileBuilder() {
         initiateAnonymousSignIn(auth);
       }
 
-      // Parallelize AI calls for efficiency
+      // Simultaneously trigger DNA analysis and recommendation generation
       const [summary, recs] = await Promise.all([
         generateScentProfileSummary(profile),
         generatePerfumeRecommendations({
@@ -129,7 +129,7 @@ export default function ProfileBuilder() {
         <div className="text-center mb-24 animate-in fade-in slide-in-from-top-8 duration-1000">
           <h1 className="text-6xl md:text-8xl font-headline mb-6 text-secondary">Maroma Intuition</h1>
           <p className="text-xl md:text-2xl text-muted-foreground max-w-4xl mx-auto italic leading-relaxed">
-            "Find your fragrance by feeling. Let your intuition guide you to discover the perfect scent for you."
+            Find your fragrance by feeling. Let your intuition guide you to discover the perfect scent for you.
           </p>
         </div>
 
@@ -242,7 +242,7 @@ export default function ProfileBuilder() {
                 </p>
               </div>
 
-              {/* AI Recommended Products Section */}
+              {/* AI Recommended Products Section (Unified Display) */}
               {recommendations && (
                 <div className="space-y-24">
                   <div className="text-center">
