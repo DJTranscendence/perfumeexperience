@@ -5,7 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { Slider } from "@/components/ui/slider";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Loader2, Sparkles, ShoppingBag } from "lucide-react";
+import { Loader2, Sparkles, ShoppingBag, ChevronDown, ChevronUp } from "lucide-react";
 import { generateScentProfileSummary, type MaromaYouProfileInput, type ScentProfileSummaryOutput } from "@/ai/flows/generate-scent-profile-summary";
 import { generatePerfumeRecommendations, type GeneratePerfumeRecommendationsOutput } from "@/ai/flows/generate-perfume-recommendations";
 import Link from "next/link";
@@ -15,6 +15,7 @@ import { doc, getDoc, serverTimestamp, collection } from "firebase/firestore";
 import { setDocumentNonBlocking } from "@/firebase/non-blocking-updates";
 import { initiateAnonymousSignIn } from "@/firebase/non-blocking-login";
 import { useToast } from "@/hooks/use-toast";
+import { cn } from "@/lib/utils";
 
 export default function ProfileBuilder() {
   const { user, isUserLoading } = useUser();
@@ -31,6 +32,7 @@ export default function ProfileBuilder() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [result, setResult] = useState<ScentProfileSummaryOutput | null>(null);
   const [recommendations, setRecommendations] = useState<GeneratePerfumeRecommendationsOutput | null>(null);
+  const [showFullSummary, setShowFullSummary] = useState(false);
 
   const perfumesQuery = useMemoFirebase(() => collection(db, 'perfumes'), [db]);
   const { data: catalog } = useCollection(perfumesQuery);
@@ -237,15 +239,37 @@ export default function ProfileBuilder() {
           </Card>
 
           {result && (
-            <div className="space-y-32 animate-in fade-in slide-in-from-bottom-12 duration-1000">
-              <div className="relative p-12 md:p-24 bg-white shadow-2xl border border-primary/10 overflow-hidden min-h-[500px] flex flex-col justify-center text-center">
-                <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full -translate-y-48 translate-x-48"></div>
-                <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-secondary/5 rounded-full translate-y-64 -translate-x-64"></div>
+            <div className="space-y-16 animate-in fade-in slide-in-from-bottom-12 duration-1000">
+              {/* DNA SUMMARY SECTION - RE-DESIGNED TO BE COMPACT */}
+              <div className="relative p-8 md:p-12 bg-white/90 backdrop-blur-xl shadow-2xl border border-primary/10 overflow-hidden flex flex-col justify-center text-center max-w-4xl mx-auto rounded-[2rem]">
+                <div className="absolute top-0 right-0 w-48 h-48 bg-primary/5 rounded-full -translate-y-24 translate-x-24"></div>
                 
-                <h3 className="font-headline text-5xl md:text-6xl mb-12 relative">Your Fragrance DNA</h3>
-                <p className="text-3xl md:text-5xl font-headline italic leading-relaxed text-muted-foreground mb-8 relative max-w-6xl mx-auto">
+                <h3 className="font-headline text-2xl mb-6 relative text-secondary">Your Fragrance DNA</h3>
+                <p className={cn(
+                  "text-lg md:text-xl font-headline italic leading-relaxed text-muted-foreground relative max-w-3xl mx-auto mb-4 transition-all duration-500",
+                  !showFullSummary && "line-clamp-3"
+                )}>
                   "{result.summary}"
                 </p>
+                
+                <button 
+                  onClick={() => setShowFullSummary(!showFullSummary)}
+                  className="relative self-center text-[10px] uppercase tracking-[0.3em] font-bold text-primary hover:text-secondary transition-colors mb-8 flex items-center gap-2"
+                >
+                  {showFullSummary ? (
+                    <>Show less <ChevronUp className="w-3 h-3" /></>
+                  ) : (
+                    <>Click here to read more <ChevronDown className="w-3 h-3" /></>
+                  )}
+                </button>
+
+                <div className="relative bg-primary/5 border border-primary/20 p-6 rounded-2xl flex flex-col items-center gap-2">
+                  <span className="text-[10px] uppercase tracking-[0.4em] font-bold text-secondary">Special Boutique Offer</span>
+                  <p className="text-sm font-headline italic text-primary">
+                    Receive a complimentary discovery kit with your first DNA-matched Roll On.
+                  </p>
+                  <span className="text-[9px] uppercase tracking-[0.2em] font-bold text-muted-foreground mt-1">Code: INTUITION-KIT</span>
+                </div>
               </div>
 
               {recommendations && (
