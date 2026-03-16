@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -232,7 +233,7 @@ export default function ProfileBuilder() {
                   className="w-full h-24 bg-primary hover:bg-primary/90 text-white rounded-none uppercase tracking-[0.5em] text-sm font-bold shadow-2xl transition-all active:scale-95 flex items-center justify-center gap-6"
                 >
                   {isGenerating ? <Loader2 className="w-6 h-6 animate-spin" /> : <Sparkles className="w-6 h-6" />}
-                  {isGenerating ? "Synthesizing DNA..." : "GENERATE SCENT SUMMARY"}
+                  {isGenerating ? "SYNTHESIZING DNA..." : "CREATING YOUR SCENT PROFILE"}
                 </Button>
               </div>
             </CardContent>
