@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useMemo } from "react";
 import * as THREE from "three";
 import { useCollection, useFirestore, useMemoFirebase } from "@/firebase";
 import { collection } from "firebase/firestore";
@@ -76,15 +76,19 @@ export function ScentDiscoveryScene({ onSelectNote }: ScentDiscoverySceneProps) 
   const tilesQuery = useMemoFirebase(() => collection(db, 'carouselTiles'), [db]);
   const { data: remoteTiles } = useCollection(tilesQuery);
   
-  const activeNotes = remoteTiles && remoteTiles.length > 0 
-    ? [...remoteTiles].sort((a, b) => a.order - b.order) 
-    : DEFAULT_NOTES;
+  // CRITICAL FIX: Memoize activeNotes so the scene doesn't re-initialize on every render
+  const activeNotes = useMemo(() => {
+    if (remoteTiles && remoteTiles.length > 0) {
+      return [...remoteTiles].sort((a, b) => (a.order || 0) - (b.order || 0));
+    }
+    return DEFAULT_NOTES;
+  }, [remoteTiles]);
 
   useEffect(() => {
     if (!container.current || !activeNotes.length) return;
 
     const scene = new THREE.Scene();
-    scene.background = null; // Transparent scene to show global background
+    scene.background = null;
     scene.fog = new THREE.Fog(0xf9f5ed, 2000, 8000);
 
     const camera = new THREE.PerspectiveCamera(
