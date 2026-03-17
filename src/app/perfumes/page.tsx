@@ -201,9 +201,9 @@ function DiscoveryContent() {
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
         <div className="absolute inset-0 flex items-center justify-center p-4">
-          {/* Frame moved down 12mm (~45px) */}
-          <div className="bg-white/10 backdrop-blur-md px-12 py-8 rounded-[4rem] border border-white/20 shadow-2xl flex items-center justify-center min-w-[280px] md:min-w-[450px] overflow-hidden translate-y-[45px]">
-            {/* Text moved up 3mm more (total ~19px up) */}
+          {/* Frame moved down 14mm (~53px) to match high-fidelity frame-centering requirements */}
+          <div className="bg-white/10 backdrop-blur-md px-12 py-8 rounded-[4rem] border border-white/20 shadow-2xl flex items-center justify-center min-w-[280px] md:min-w-[450px] overflow-hidden translate-y-[53px]">
+            {/* Text moved up 3mm from center (~19px up) */}
             <h1 className={cn(
               "font-headline tracking-tight text-white drop-shadow-2xl lowercase text-center leading-[0.8] -translate-y-[19px]",
               activeNoteName !== "the essence collection" ? "text-6xl md:text-9xl" : "text-4xl md:text-7xl"
