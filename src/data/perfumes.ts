@@ -1,3 +1,4 @@
+
 export interface Perfume {
   id: string;
   name: string;
@@ -105,55 +106,55 @@ export const perfumes: Perfume[] = [
     name: "Aromatherapy - Bliss",
     description: "Uplift your 100% natural spirit with Orange and Ylang Ylang.",
     maromaUrl: "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-bliss-10ml/",
-    mainImageUrl: "https://picsum.photos/seed/maroma-bliss-1/600/800",
+    mainImageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-aromatherapy-roll-on-perfume-oil-01.webp",
     category: "Aromatherapy",
     warmth: 75, freshness: 70, sweetness: 85, earthiness: 20,
     ingredients: ["Orange", "Ylang Ylang", "Vanilla"],
     noteFamilies: ["Citrus", "Floral", "Sweet"],
-    price: "₹450.00"
+    price: "₹550.00"
   },
   {
     id: "aromatherapy-inspire",
     name: "Aromatherapy - Inspire",
     description: "Spark 100% natural creativity and focus with a blend of Lemon and Frankincense.",
     maromaUrl: "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-inspire-10ml/",
-    mainImageUrl: "https://picsum.photos/seed/maroma-inspire-2/600/800",
+    mainImageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-aromatherapy-roll-on-perfume-oil-01.webp",
     category: "Aromatherapy",
     warmth: 50, freshness: 90, sweetness: 10, earthiness: 40,
     ingredients: ["Lemon", "Rosemary", "Frankincense"],
     noteFamilies: ["Citrus", "Herbal"],
-    price: "₹450.00"
+    price: "₹550.00"
   },
   {
     id: "aromatherapy-recharge",
     name: "Aromatherapy - Recharge",
     description: "Revitalize your 100% natural energy with zesty Peppermint and Orange.",
     maromaUrl: "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-recharge-10ml/",
-    mainImageUrl: "https://picsum.photos/seed/maroma-recharge-3/600/800",
+    mainImageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-aromatherapy-roll-on-perfume-oil-01.webp",
     category: "Aromatherapy",
     warmth: 40, freshness: 95, sweetness: 20, earthiness: 50,
     ingredients: ["Peppermint", "Orange", "Cedarwood"],
     noteFamilies: ["Fresh", "Minty"],
-    price: "₹450.00"
+    price: "₹550.00"
   },
   {
     id: "aromatherapy-stress-away",
     name: "Aromatherapy - Stress Away",
     description: "Melt away 100% natural tension with Lavender and Clary Sage.",
     maromaUrl: "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-stressaway-10ml/",
-    mainImageUrl: "https://picsum.photos/seed/maroma-stress-4/600/800",
+    mainImageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-aromatherapy-roll-on-perfume-oil-01.webp",
     category: "Aromatherapy",
     warmth: 45, freshness: 80, sweetness: 15, earthiness: 70,
     ingredients: ["Lavender", "Clary Sage", "Vetiver"],
     noteFamilies: ["Herbal", "Earthy"],
-    price: "₹450.00"
+    price: "₹550.00"
   },
   {
     id: "cedar-lavender-edt",
     name: "Cedar Lavender Perfume for Men",
     description: "A classic, sophisticated 100% natural masculine scent.",
     maromaUrl: "https://www.maroma.com/product/natural-cedar-lavender-perfume-for-men-10ml/",
-    mainImageUrl: "https://picsum.photos/seed/maroma-men-cedar-5/600/800",
+    mainImageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-men-perfume-01.webp",
     category: "Eau de Toilette",
     warmth: 60, freshness: 85, sweetness: 10, earthiness: 70,
     ingredients: ["Lavender", "Himalayan Cedarwood", "Geranium"],
@@ -165,7 +166,7 @@ export const perfumes: Perfume[] = [
     name: "Tonka Vetiver Perfume for Men",
     description: "A deep, smoky 100% natural Vetiver balanced by Tonka Bean.",
     maromaUrl: "https://www.maroma.com/product/natural-tonka-vetiver-perfume-for-men-10ml/",
-    mainImageUrl: "https://picsum.photos/seed/maroma-men-tonka-6/600/800",
+    mainImageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-men-perfume-01.webp",
     category: "Eau de Toilette",
     warmth: 40, freshness: 75, sweetness: 50, earthiness: 85,
     ingredients: ["Vetiver", "Tonka Bean", "Bergamot"],

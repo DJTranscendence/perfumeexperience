@@ -63,7 +63,7 @@
   {
     "id": "night-blossom-roll-on",
     "name": "Night Blossom Roll On",
-    "description": "A deep, velvety 100% natural floral with a sensual edge. Opulent red rose and soft tuberose create a romantic heart over a base of smoky, resinous mystic woods.",
+    "description": "A deep, velvety 100% natural floral with a sophisticated edge. Opulent red rose and soft tuberose create a romantic heart over a base of smoky, resinous mystic woods.",
     "url": "https://www.maroma.com/product/night-blossom-roll-on-perfume-oil/",
     "image": "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-night-blossom-roll-on-perfume-oil-01.webp",
     "category": "Perfume Oil & Roll On",
@@ -75,7 +75,7 @@
   {
     "id": "opium-flower-roll-on",
     "name": "Opium Flower Roll On",
-    "description": "Daring and sensual bold 100% natural oriental floral. Warm cinnamon and exotic spice draw you into a heart of crimson rose and myrrh, with a smoldering base of cedarwood.",
+    "description": "Daring and alluring bold 100% natural oriental floral. Warm cinnamon and exotic spice draw you into a heart of crimson rose and myrrh, with a smoldering base of cedarwood.",
     "url": "https://www.maroma.com/product/opium-flower-roll-on-perfume-oil/",
     "image": "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-opium-flower-roll-on-perfume-oil-01.webp",
     "category": "Perfume Oil & Roll On",
@@ -153,7 +153,8 @@
     "category": "Aromatherapy",
     "warmth": 50, "freshness": 90, "sweetness": 10, "earthiness": 40,
     "ingredients": ["Lemon", "Rosemary", "Frankincense"],
-    "noteFamilies": ["Citrus", "Herbal"]
+    "noteFamilies": ["Citrus", "Herbal"],
+    "price": "₹550.00"
   },
   {
     "id": "aromatherapy-recharge",
@@ -164,7 +165,8 @@
     "category": "Aromatherapy",
     "warmth": 40, "freshness": 95, "sweetness": 20, "earthiness": 50,
     "ingredients": ["Peppermint", "Orange", "Cedarwood"],
-    "noteFamilies": ["Fresh", "Minty"]
+    "noteFamilies": ["Fresh", "Minty"],
+    "price": "₹550.00"
   },
   {
     "id": "aromatherapy-stress-away",
@@ -175,7 +177,8 @@
     "category": "Aromatherapy",
     "warmth": 45, "freshness": 80, "sweetness": 15, "earthiness": 70,
     "ingredients": ["Lavender", "Clary Sage", "Vetiver"],
-    "noteFamilies": ["Herbal", "Earthy"]
+    "noteFamilies": ["Herbal", "Earthy"],
+    "price": "₹550.00"
   },
   {
     "id": "aromatherapy-serene",
@@ -186,7 +189,8 @@
     "category": "Aromatherapy",
     "warmth": 55, "freshness": 85, "sweetness": 30, "earthiness": 30,
     "ingredients": ["Petitgrain", "Neroli", "Rosewood"],
-    "noteFamilies": ["Citrus", "Floral"]
+    "noteFamilies": ["Citrus", "Floral"],
+    "price": "₹550.00"
   },
   {
     "id": "aromatherapy-nurture",
@@ -197,7 +201,8 @@
     "category": "Aromatherapy",
     "warmth": 65, "freshness": 60, "sweetness": 40, "earthiness": 50,
     "ingredients": ["Rose", "Palmarosa", "Sandalwood"],
-    "noteFamilies": ["Floral", "Woody"]
+    "noteFamilies": ["Floral", "Woody"],
+    "price": "₹550.00"
   },
   {
     "id": "aromatherapy-dream",
@@ -208,7 +213,8 @@
     "category": "Aromatherapy",
     "warmth": 40, "freshness": 85, "sweetness": 35, "earthiness": 30,
     "ingredients": ["Chamomile", "Lavender", "Ylang Ylang"],
-    "noteFamilies": ["Herbal", "Floral"]
+    "noteFamilies": ["Herbal", "Floral"],
+    "price": "₹550.00"
   },
   {
     "id": "aromatherapy-bliss",
@@ -219,7 +225,8 @@
     "category": "Aromatherapy",
     "warmth": 75, "freshness": 70, "sweetness": 85, "earthiness": 20,
     "ingredients": ["Orange", "Ylang Ylang", "Vanilla"],
-    "noteFamilies": ["Citrus", "Floral", "Sweet"]
+    "noteFamilies": ["Citrus", "Floral", "Sweet"],
+    "price": "₹550.00"
   },
   {
     "id": "aromatherapy-clear-mind-spray",
@@ -230,7 +237,8 @@
     "category": "Aromatherapy",
     "warmth": 30, "freshness": 95, "sweetness": 10, "earthiness": 60,
     "ingredients": ["Peppermint", "Lemon", "Eucalyptus"],
-    "noteFamilies": ["Fresh", "Minty"]
+    "noteFamilies": ["Fresh", "Minty"],
+    "price": "₹550.00"
   },
   {
     "id": "cedar-lavender-edt",
