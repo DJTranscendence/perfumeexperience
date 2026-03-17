@@ -28,8 +28,10 @@ function DiscoveryContent() {
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [showFilters, setShowFilters] = useState(false);
 
+  // Correctly extract urlSearch outside the useEffect so it can be used in the dependency array
+  const urlSearch = searchParams.get('search');
+
   useEffect(() => {
-    const urlSearch = searchParams.get('search');
     if (urlSearch) {
       setSearchTerm(urlSearch);
     }
