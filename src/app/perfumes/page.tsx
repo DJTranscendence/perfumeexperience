@@ -193,6 +193,7 @@ function DiscoveryContent() {
                 src={activeTile.url} 
                 alt={activeTile.label} 
                 fill 
+                sizes="(max-width: 768px) 160px, 208px"
                 className="object-cover"
                 priority
               />
