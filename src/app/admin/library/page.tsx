@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useRef } from 'react';
@@ -193,7 +194,7 @@ export default function ImageLibrary() {
                       : 'border-primary/10 bg-muted hover:border-primary/30'
                   }`}
                 >
-                  <Image src={img.url} alt={img.name} fill className="object-cover transition-transform group-hover:scale-105" />
+                  <Image src={img.url} alt={img.name} fill sizes="(max-width: 768px) 50vw, 16vw" className="object-cover transition-transform group-hover:scale-105" />
                   
                   {/* Overlay */}
                   <div className={`absolute inset-0 transition-opacity flex flex-col items-center justify-center gap-4 ${

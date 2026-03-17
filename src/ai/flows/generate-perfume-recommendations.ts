@@ -45,10 +45,6 @@ const GeneratePerfumeRecommendationsOutputSchema = z.object({
 });
 export type GeneratePerfumeRecommendationsOutput = z.infer<typeof GeneratePerfumeRecommendationsOutputSchema>;
 
-export async function generatePerfumeRecommendations(input: GeneratePerfumeRecommendationsInput): Promise<GeneratePerfumeRecommendationsOutput> {
-  return generatePerfumeRecommendationsFlow(input);
-}
-
 const recommendationPrompt = ai.definePrompt({
   name: 'maromaPerfumeRecommendationPrompt',
   input: {
@@ -88,3 +84,12 @@ const generatePerfumeRecommendationsFlow = ai.defineFlow(
     return output!;
   },
 );
+
+export async function generatePerfumeRecommendations(input: GeneratePerfumeRecommendationsInput): Promise<GeneratePerfumeRecommendationsOutput> {
+  try {
+    return await generatePerfumeRecommendationsFlow(input);
+  } catch (err) {
+    console.error("Gemini error in generatePerfumeRecommendations:", err);
+    throw new Error("Master perfumer consultation unavailable. Please try again later.");
+  }
+}

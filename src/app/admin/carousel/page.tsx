@@ -192,7 +192,7 @@ export default function CarouselEditor() {
                       <div className="flex flex-col md:flex-row gap-8">
                         <div className="w-full md:w-1/3">
                           <div className="relative aspect-[3/4] bg-muted mb-4 border border-primary/5 shadow-inner">
-                            <Image src={tile.url} alt={tile.label} fill className="object-cover" />
+                            <Image src={tile.url} alt={tile.label} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
                           </div>
                           <Dialog open={selectedTileId === tile.id} onOpenChange={(open) => !open && setSelectedTileId(null)}>
                             <DialogTrigger asChild>
@@ -211,7 +211,7 @@ export default function CarouselEditor() {
                                     className="relative aspect-square cursor-pointer hover:ring-2 ring-primary transition-all overflow-hidden"
                                     onClick={() => handleSelectImage(img.url)}
                                   >
-                                    <Image src={img.url} alt={img.name} fill className="object-cover" />
+                                    <Image src={img.url} alt={img.name} fill sizes="200px" className="object-cover" />
                                   </div>
                                 ))}
                                 {(!libraryImages || libraryImages.length === 0) && (

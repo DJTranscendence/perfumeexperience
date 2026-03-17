@@ -55,7 +55,7 @@ function DiscoveryContent() {
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [showFilters, setShowFilters] = useState(false);
 
-  const urlSearch = searchParams.get('search');
+  const urlSearch = useMemo(() => searchParams.get('search'), [searchParams]);
 
   useEffect(() => {
     if (urlSearch) {
@@ -248,7 +248,7 @@ function DiscoveryContent() {
         <div className="absolute inset-0 flex items-center justify-center p-4">
           <div className="bg-white/10 backdrop-blur-md px-12 py-8 rounded-[4rem] border border-white/20 shadow-2xl flex items-center justify-center min-w-[280px] md:min-w-[450px] overflow-hidden translate-y-[53px]">
             <h1 className={cn(
-              "font-headline tracking-tight text-white drop-shadow-2xl lowercase text-center leading-[0.8] -translate-y-[26px]",
+              "font-headline tracking-tight text-white drop-shadow-2xl lowercase text-center leading-[0.8] -translate-y-[38px]",
               activeNoteName !== "the essence collection" ? "text-6xl md:text-9xl" : "text-4xl md:text-7xl"
             )}>
               {activeNoteName}

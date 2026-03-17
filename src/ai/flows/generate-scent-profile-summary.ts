@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview A Genkit flow for generating a concise, AI-generated summary of a user's unique fragrance profile based on their Maroma YOU scent preferences.
@@ -51,5 +52,10 @@ const generateScentProfileSummaryFlow = ai.defineFlow(
 );
 
 export async function generateScentProfileSummary(input: MaromaYouProfileInput): Promise<ScentProfileSummaryOutput> {
-  return generateScentProfileSummaryFlow(input);
+  try {
+    return await generateScentProfileSummaryFlow(input);
+  } catch (err) {
+    console.error("Gemini error in generateScentProfileSummary:", err);
+    throw new Error("Scent profile analysis currently unavailable. Please try again in a moment.");
+  }
 }
