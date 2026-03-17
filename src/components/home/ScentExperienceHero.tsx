@@ -87,15 +87,6 @@ export function ScentExperienceHero() {
             
             {/* Information Section */}
             <div className="flex-1 px-8 md:px-24 pb-24 -mt-32 relative z-10 flex flex-col items-center max-w-7xl mx-auto">
-              {/* Readable rounded frame for the label */}
-              <div className="animate-in fade-in slide-in-from-bottom-4 delay-[1000ms] duration-[1500ms] mb-12">
-                <div className="bg-white px-8 py-3 rounded-full border border-primary/10 shadow-sm">
-                  <span className="text-[10px] uppercase tracking-[0.5em] font-bold text-primary block text-center">
-                    The Essence Of
-                  </span>
-                </div>
-              </div>
-
               {/* Note Title */}
               <h2 className="text-4xl md:text-6xl font-headline text-secondary mb-4 text-center leading-[0.8] tracking-tighter lowercase animate-in fade-in slide-in-from-bottom-8 delay-[1500ms] duration-[1500ms]">
                 {selectedNote?.label}

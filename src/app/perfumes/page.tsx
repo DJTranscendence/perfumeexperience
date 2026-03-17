@@ -28,7 +28,7 @@ function DiscoveryContent() {
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [showFilters, setShowFilters] = useState(false);
 
-  // Correctly extract urlSearch outside the useEffect so it can be used in the dependency array
+  // Correctly extract urlSearch at the top of the component scope
   const urlSearch = searchParams.get('search');
 
   useEffect(() => {
@@ -185,66 +185,70 @@ function DiscoveryContent() {
   );
 
   return (
-    <main className="container mx-auto px-4 py-32 max-w-[1600px]">
-      {/* Centered Dynamic Header */}
-      <div className="mb-12 animate-in fade-in slide-in-from-top-4 duration-1000">
-        <div className="flex flex-col items-center text-center gap-8 max-w-4xl mx-auto">
-          {activeTile && (
-            <div className="relative w-40 h-40 md:w-52 md:h-52 rounded-2xl overflow-hidden shadow-2xl">
-              <Image 
-                src={activeTile.url} 
-                alt={activeTile.label} 
-                fill 
-                sizes="(max-width: 768px) 160px, 208px"
-                className="object-cover"
-                priority
-              />
-            </div>
-          )}
-          
-          <h1 className={cn(
-            "font-headline tracking-tight text-secondary lowercase",
-            activeNoteName !== "the essence collection" ? "text-5xl md:text-7xl" : "text-3xl md:text-5xl"
-          )}>
-            {activeNoteName}
-          </h1>
+    <main className="min-h-screen pb-32">
+      {/* Full-width Immersive Header */}
+      <div className="relative w-full h-[40vh] md:h-[60vh] overflow-hidden mb-20 animate-in fade-in duration-1000">
+        {activeTile ? (
+          <Image 
+            src={activeTile.url} 
+            alt={activeTile.label} 
+            fill 
+            sizes="100vw"
+            className="object-cover"
+            priority
+          />
+        ) : (
+           <div className="absolute inset-0 bg-primary/5" />
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
+        <div className="absolute inset-0 flex flex-col items-center justify-center p-4">
+          <div className="bg-white/10 backdrop-blur-md px-12 py-8 rounded-[3rem] border border-white/20 shadow-2xl">
+            <h1 className={cn(
+              "font-headline tracking-tight text-white drop-shadow-2xl lowercase text-center",
+              activeNoteName !== "the essence collection" ? "text-6xl md:text-9xl" : "text-4xl md:text-7xl"
+            )}>
+              {activeNoteName}
+            </h1>
+          </div>
         </div>
       </div>
 
-      {/* Slim Collapsible Filter Bar */}
-      <FilterBar />
+      <div className="container mx-auto px-4 max-w-[1600px]">
+        {/* Slim Collapsible Filter Bar */}
+        <FilterBar />
 
-      {/* Expanded Filter Panel */}
-      {showFilters && <FilterPanel />}
-      
-      <div className="flex flex-col gap-16">
-        <div className="flex-1">
-          {isLoading ? (
-            <div className="flex flex-col items-center justify-center py-56">
-              <Loader2 className="w-16 h-16 animate-spin text-primary opacity-30" />
-            </div>
-          ) : filteredPerfumes.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-10 gap-y-28 justify-items-center">
-              {filteredPerfumes.map(perfume => (
-                <PerfumeCard key={perfume.id} perfume={perfume} />
-              ))}
-            </div>
-          ) : (
-            <div className="py-56 text-center border border-dashed border-primary/20 bg-white/20 backdrop-blur-sm rounded-[4rem]">
-              <p className="text-3xl italic text-muted-foreground mb-12 font-headline">No unique essences match your parameters.</p>
-              <Button 
-                variant="outline" 
-                className="text-primary border-primary rounded-full uppercase tracking-[0.3em] text-[11px] px-14 h-16 hover:bg-primary hover:text-white"
-                onClick={() => {
-                  setSelectedFamilies([]);
-                  setSelectedCategories([]);
-                  setSearchTerm("");
-                }}
-              >
-                Reset Laboratory
-              </Button>
-            </div>
-          )}
+        {/* Expanded Filter Panel */}
+        {showFilters && <FilterPanel />}
+        
+        <div className="flex flex-col gap-16">
+          <div className="flex-1">
+            {isLoading ? (
+              <div className="flex flex-col items-center justify-center py-56">
+                <Loader2 className="w-16 h-16 animate-spin text-primary opacity-30" />
+              </div>
+            ) : filteredPerfumes.length > 0 ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-10 gap-y-28 justify-items-center">
+                {filteredPerfumes.map(perfume => (
+                  <PerfumeCard key={perfume.id} perfume={perfume} />
+                ))}
+              </div>
+            ) : (
+              <div className="py-56 text-center border border-dashed border-primary/20 bg-white/20 backdrop-blur-sm rounded-[4rem]">
+                <p className="text-3xl italic text-muted-foreground mb-12 font-headline">No unique essences match your parameters.</p>
+                <Button 
+                  variant="outline" 
+                  className="text-primary border-primary rounded-full uppercase tracking-[0.3em] text-[11px] px-14 h-16 hover:bg-primary hover:text-white"
+                  onClick={() => {
+                    setSelectedFamilies([]);
+                    setSelectedCategories([]);
+                    setSearchTerm("");
+                  }}
+                >
+                  Reset Laboratory
+                </Button>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </main>
