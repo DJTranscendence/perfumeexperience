@@ -62,13 +62,13 @@ export function ScentExperienceHero() {
       <Dialog open={!!selectedNote} onOpenChange={(open) => !open && setSelectedNote(null)}>
         <DialogContent className="fixed inset-0 z-[200] w-screen h-screen max-w-none m-0 p-0 border-none bg-[#F9F5ED] rounded-none !translate-x-0 !translate-y-0 !left-0 !top-0 overflow-hidden animate-in fade-in zoom-in-95 duration-[3000ms] ease-in-out shadow-none [&>button]:hidden">
           
-          {/* Accessibility Requirements: Visually Hidden Title and Description */}
-          <div className="sr-only">
-            <DialogTitle>{selectedNote?.label || "Note Discovery"}</DialogTitle>
-            <DialogDescription>{selectedNote?.subtitle || "Sensory details for the selected fragrance note."}</DialogDescription>
-          </div>
-
           <div className="flex flex-col h-full overflow-y-auto">
+            {/* Accessibility Header */}
+            <div className="sr-only">
+              <DialogTitle>{selectedNote?.label || "Note Discovery"}</DialogTitle>
+              <DialogDescription>{selectedNote?.subtitle || "Sensory details for the selected fragrance note."}</DialogDescription>
+            </div>
+
             {/* Immersive Top Visual Section (65% height) */}
             <div className="relative w-full h-[65vh] bg-muted overflow-hidden shrink-0">
               {selectedNote?.url && (
