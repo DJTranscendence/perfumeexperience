@@ -2,7 +2,7 @@
 "use client";
 
 import { Header } from "@/components/layout/Header";
-import { noteCategories, categoryList } from "@/data/perfumes";
+import { noteCategories } from "@/data/perfumes";
 import { PerfumeCard } from "@/components/perfumes/PerfumeCard";
 import { useState, useMemo, useEffect, Suspense } from "react";
 import { Button } from "@/components/ui/button";
@@ -35,6 +35,16 @@ function DiscoveryContent() {
       setSearchTerm(urlSearch);
     }
   }, [urlSearch]);
+
+  // Dynamically extract categories that actually exist in the products
+  const availableCategories = useMemo(() => {
+    if (!rawPerfumes) return [];
+    const cats = new Set<string>();
+    rawPerfumes.forEach(p => {
+      if (p.category) cats.add(p.category);
+    });
+    return Array.from(cats).sort();
+  }, [rawPerfumes]);
 
   const filteredPerfumes = useMemo(() => {
     if (!rawPerfumes) return [];
@@ -121,32 +131,6 @@ function DiscoveryContent() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="space-y-6">
-            <h4 className="text-[10px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-sm">Collection</h4>
-            <div className="grid grid-cols-2 gap-4">
-              {categoryList.map(cat => (
-                <label key={cat} className="flex items-center gap-3 cursor-pointer group">
-                  <div className={cn(
-                    "w-5 h-5 rounded-full border-2 border-primary/20 flex items-center justify-center transition-all",
-                    selectedCategories.includes(cat) ? "bg-primary border-primary shadow-lg" : "bg-white/20"
-                  )}>
-                    {selectedCategories.includes(cat) && <Check className="text-white w-3 h-3" />}
-                  </div>
-                  <input 
-                    type="checkbox" 
-                    className="hidden" 
-                    checked={selectedCategories.includes(cat)}
-                    onChange={() => toggleFilter(selectedCategories, setSelectedCategories, cat)}
-                  />
-                  <span className={cn(
-                    "uppercase tracking-[0.2em] text-[9px] font-bold transition-colors",
-                    selectedCategories.includes(cat) ? "text-secondary" : "text-secondary"
-                  )}>{cat}</span>
-                </label>
-              ))}
-            </div>
-          </div>
-
-          <div className="space-y-6">
             <h4 className="text-[10px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-sm">Families</h4>
             <div className="flex flex-wrap gap-x-5 gap-y-3">
               {noteCategories.map(cat => (
@@ -171,10 +155,10 @@ function DiscoveryContent() {
   );
 
   const FilterBar = () => (
-    <div className="flex flex-col md:flex-row items-center gap-2 px-6 py-2 bg-white/40 backdrop-blur-md border border-primary/10 rounded-full w-full max-w-5xl mx-auto mb-12 shadow-sm">
+    <div className="flex flex-col md:flex-row items-center gap-2 px-8 py-2 bg-white/40 backdrop-blur-md border border-primary/10 rounded-full w-full max-w-6xl mx-auto mb-12 shadow-sm transition-all duration-500">
       {/* Left: Filter Toggle */}
       <div 
-        className="flex items-center gap-3 cursor-pointer hover:opacity-70 transition-opacity shrink-0 py-2 border-r border-primary/10 pr-6"
+        className="flex items-center gap-3 cursor-pointer hover:opacity-70 transition-opacity shrink-0 py-2 border-r border-primary/10 pr-8"
         onClick={() => setShowFilters(!showFilters)}
       >
         <Filter className="w-4 h-4 text-primary" />
@@ -182,25 +166,25 @@ function DiscoveryContent() {
         <ChevronDown className={cn("w-4 h-4 text-primary transition-transform duration-300", showFilters && "rotate-180")} />
       </div>
 
-      {/* Middle: Horizontal Categories */}
+      {/* Middle: Horizontal Dynamic Categories */}
       <div className="flex-1 overflow-x-auto no-scrollbar py-1">
-        <div className="flex items-center gap-8 whitespace-nowrap px-6">
+        <div className="flex items-center gap-10 whitespace-nowrap px-8">
            <button
             onClick={() => setSelectedCategories([])}
             className={cn(
-              "text-[9px] uppercase tracking-[0.3em] font-bold transition-all h-8 flex items-center",
-              selectedCategories.length === 0 ? "text-primary border-b border-primary" : "text-secondary/40 hover:text-secondary"
+              "text-[9px] uppercase tracking-[0.3em] font-bold transition-all h-8 flex items-center border-b-2",
+              selectedCategories.length === 0 ? "text-primary border-primary" : "text-secondary/40 border-transparent hover:text-secondary"
             )}
           >
             All Collections
           </button>
-          {categoryList.map(cat => (
+          {availableCategories.map(cat => (
             <button
               key={cat}
               onClick={() => toggleFilter(selectedCategories, setSelectedCategories, cat)}
               className={cn(
-                "text-[9px] uppercase tracking-[0.3em] font-bold transition-all h-8 flex items-center",
-                selectedCategories.includes(cat) ? "text-primary border-b border-primary" : "text-secondary/40 hover:text-secondary"
+                "text-[9px] uppercase tracking-[0.3em] font-bold transition-all h-8 flex items-center border-b-2",
+                selectedCategories.includes(cat) ? "text-primary border-primary" : "text-secondary/40 border-transparent hover:text-secondary"
               )}
             >
               {cat}
@@ -209,8 +193,8 @@ function DiscoveryContent() {
         </div>
       </div>
 
-      {/* Right: Count */}
-      <div className="shrink-0 pl-6 border-l border-primary/10 py-2">
+      {/* Right: Live Product Count */}
+      <div className="shrink-0 pl-8 border-l border-primary/10 py-2">
         <span className="text-[10px] uppercase tracking-[0.4em] font-bold text-primary">
           {filteredPerfumes.length} {filteredPerfumes.length === 1 ? 'Essence' : 'Essences'}
         </span>
