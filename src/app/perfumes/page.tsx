@@ -36,19 +36,11 @@ function DiscoveryContent() {
     }
   }, [urlSearch]);
 
-  // Dynamically extract categories that actually exist in the products
-  const availableCategories = useMemo(() => {
+  // 1. Filter by everything EXCEPT category to determine available category facets
+  const resultsBeforeCategoryFilter = useMemo(() => {
     if (!rawPerfumes) return [];
-    const cats = new Set<string>();
-    rawPerfumes.forEach(p => {
-      if (p.category) cats.add(p.category);
-    });
-    return Array.from(cats).sort();
-  }, [rawPerfumes]);
-
-  const filteredPerfumes = useMemo(() => {
-    if (!rawPerfumes) return [];
-
+    
+    // Deduplicate unique perfumes by name to ensure catalog purity
     const uniqueMap = new Map();
     rawPerfumes.forEach(p => {
       const normalizedName = (p.name || "").toLowerCase().trim();
@@ -74,13 +66,26 @@ function DiscoveryContent() {
       
       const matchesFamily = selectedFamilies.length === 0 || 
                             selectedFamilies.some(f => families.includes(f.toLowerCase()));
-      
-      const matchesCategory = selectedCategories.length === 0 || 
-                              selectedCategories.includes(perfume.category);
 
-      return matchesSearch && matchesFamily && matchesCategory;
+      return matchesSearch && matchesFamily;
     });
-  }, [searchTerm, selectedFamilies, selectedCategories, rawPerfumes]);
+  }, [searchTerm, selectedFamilies, rawPerfumes]);
+
+  // 2. Extract dynamic categories from these results ONLY (to help user search through results)
+  const availableCategories = useMemo(() => {
+    const cats = new Set<string>();
+    resultsBeforeCategoryFilter.forEach(p => {
+      if (p.category) cats.add(p.category);
+    });
+    return Array.from(cats).sort();
+  }, [resultsBeforeCategoryFilter]);
+
+  // 3. Final filter by selected category
+  const filteredPerfumes = useMemo(() => {
+    return resultsBeforeCategoryFilter.filter(p => {
+      return selectedCategories.length === 0 || selectedCategories.includes(p.category);
+    });
+  }, [resultsBeforeCategoryFilter, selectedCategories]);
 
   const toggleFilter = (list: string[], setList: (val: string[]) => void, item: string) => {
     if (list.includes(item)) {
@@ -166,7 +171,7 @@ function DiscoveryContent() {
         <ChevronDown className={cn("w-4 h-4 text-primary transition-transform duration-300", showFilters && "rotate-180")} />
       </div>
 
-      {/* Middle: Horizontal Dynamic Categories */}
+      {/* Middle: Horizontal Dynamic Categories (ONLY those in search results) */}
       <div className="flex-1 overflow-x-auto no-scrollbar py-1">
         <div className="flex items-center gap-10 whitespace-nowrap px-8">
            <button
