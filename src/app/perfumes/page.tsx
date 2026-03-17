@@ -28,7 +28,7 @@ function DiscoveryContent() {
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [showFilters, setShowFilters] = useState(false);
 
-  // Correctly extract urlSearch at the top of the component scope
+  // Correctly extract urlSearch at the top of the component scope to avoid reference errors
   const urlSearch = searchParams.get('search');
 
   useEffect(() => {
@@ -201,10 +201,10 @@ function DiscoveryContent() {
            <div className="absolute inset-0 bg-primary/5" />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
-        <div className="absolute inset-0 flex flex-col items-center justify-center p-4">
-          <div className="bg-white/10 backdrop-blur-md px-12 py-8 rounded-[3rem] border border-white/20 shadow-2xl">
+        <div className="absolute inset-0 flex items-center justify-center p-4">
+          <div className="bg-white/10 backdrop-blur-md px-12 py-8 rounded-[4rem] border border-white/20 shadow-2xl flex items-center justify-center min-w-[280px] md:min-w-[450px]">
             <h1 className={cn(
-              "font-headline tracking-tight text-white drop-shadow-2xl lowercase text-center",
+              "font-headline tracking-tight text-white drop-shadow-2xl lowercase text-center leading-none flex items-center justify-center",
               activeNoteName !== "the essence collection" ? "text-6xl md:text-9xl" : "text-4xl md:text-7xl"
             )}>
               {activeNoteName}
