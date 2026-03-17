@@ -16,6 +16,10 @@ import Image from "next/image";
 
 const DEFAULT_NOTES_FALLBACK = [
   {
+    label: "the essence collection",
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Background%201.png?alt=media&token=1ba6123b-7162-416a-a8ce-8ef751762dc4"
+  },
+  {
     label: "100% Natural",
     url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2F100%25%20Natural.png?alt=media&token=3f92bafb-c684-4f3d-b1df-34537c4d514c"
   },
