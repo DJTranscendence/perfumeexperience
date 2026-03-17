@@ -7,12 +7,35 @@ import { PerfumeCard } from "@/components/perfumes/PerfumeCard";
 import { useState, useMemo, useEffect, Suspense } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Search, X, Loader2, Check, ChevronDown, Filter } from "lucide-react";
+import { Search, X, Loader2, ChevronDown, Filter } from "lucide-react";
 import { useCollection, useFirestore, useMemoFirebase } from "@/firebase";
 import { collection } from "firebase/firestore";
 import { useSearchParams } from "next/navigation";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
+
+const DEFAULT_NOTES_FALLBACK = [
+  {
+    label: "100% Natural",
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2F100%25%20Natural.png?alt=media&token=3f92bafb-c684-4f3d-b1df-34537c4d514c"
+  },
+  {
+    label: "Citrus & Fresh",
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FCitrus%20%26%20Fresh.png?alt=media&token=22127941-ea73-4669-aa21-63f5067918e4"
+  },
+  {
+    label: "Floral",
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FFloral.png?alt=media&token=baa5f1cd-ecef-48b1-a725-ed886b6a92fc"
+  },
+  {
+    label: "Fresh & Herbal",
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FFresh%20%26%20Herbal.png?alt=media&token=feea45c5-dd26-4f9c-8a1d-2dd302593363"
+  },
+  {
+    label: "Fruity",
+    url: "https://firebasestorage.googleapis.com/v0/b/studio-7371164780-d8b87.firebasestorage.app/o/Notes%2FFruity.png?alt=media&token=7575f2e9-14bc-4e00-aaaa-35ed159f7ba6"
+  }
+];
 
 function DiscoveryContent() {
   const db = useFirestore();
@@ -36,11 +59,9 @@ function DiscoveryContent() {
     }
   }, [urlSearch]);
 
-  // 1. Filter by everything EXCEPT category to determine available category facets
   const resultsBeforeCategoryFilter = useMemo(() => {
     if (!rawPerfumes) return [];
     
-    // Deduplicate unique perfumes by name to ensure catalog purity
     const uniqueMap = new Map();
     rawPerfumes.forEach(p => {
       const normalizedName = (p.name || "").toLowerCase().trim();
@@ -71,7 +92,6 @@ function DiscoveryContent() {
     });
   }, [searchTerm, selectedFamilies, rawPerfumes]);
 
-  // 2. Extract dynamic categories from these results ONLY (to help user search through results)
   const availableCategories = useMemo(() => {
     const cats = new Set<string>();
     resultsBeforeCategoryFilter.forEach(p => {
@@ -80,20 +100,11 @@ function DiscoveryContent() {
     return Array.from(cats).sort();
   }, [resultsBeforeCategoryFilter]);
 
-  // 3. Final filter by selected category
   const filteredPerfumes = useMemo(() => {
     return resultsBeforeCategoryFilter.filter(p => {
       return selectedCategories.length === 0 || selectedCategories.includes(p.category);
     });
   }, [resultsBeforeCategoryFilter, selectedCategories]);
-
-  const toggleFilter = (list: string[], setList: (val: string[]) => void, item: string) => {
-    if (list.includes(item)) {
-      setList(list.filter(i => i !== item));
-    } else {
-      setList([...list, item]);
-    }
-  };
 
   const activeNoteName = useMemo(() => {
     if (selectedFamilies.length > 0) return selectedFamilies[0];
@@ -105,9 +116,19 @@ function DiscoveryContent() {
   }, [selectedFamilies, searchTerm]);
 
   const activeTile = useMemo(() => {
-    if (!tiles) return null;
-    return tiles.find(t => t.label.toLowerCase().includes(activeNoteName.toLowerCase()));
+    const remoteTile = tiles?.find(t => t.label.toLowerCase().includes(activeNoteName.toLowerCase()));
+    if (remoteTile) return remoteTile;
+    
+    return DEFAULT_NOTES_FALLBACK.find(t => t.label.toLowerCase().includes(activeNoteName.toLowerCase()));
   }, [activeNoteName, tiles]);
+
+  const toggleFilter = (list: string[], setList: (val: string[]) => void, item: string) => {
+    if (list.includes(item)) {
+      setList(list.filter(i => i !== item));
+    } else {
+      setList([...list, item]);
+    }
+  };
 
   const FilterPanel = () => (
     <div className="relative bg-white/95 backdrop-blur-2xl border border-primary/10 shadow-2xl p-6 md:p-8 rounded-[2.5rem] mb-12 animate-in fade-in slide-in-from-top-4 duration-500 max-w-4xl mx-auto z-50">
@@ -161,7 +182,6 @@ function DiscoveryContent() {
 
   const FilterBar = () => (
     <div className="flex flex-col md:flex-row items-center gap-2 px-8 py-2 bg-white/40 backdrop-blur-md border border-primary/10 rounded-full w-full max-w-6xl mx-auto mb-12 shadow-sm transition-all duration-500">
-      {/* Left: Filter Toggle */}
       <div 
         className="flex items-center gap-3 cursor-pointer hover:opacity-70 transition-opacity shrink-0 py-2 border-r border-primary/10 pr-8"
         onClick={() => setShowFilters(!showFilters)}
@@ -171,7 +191,6 @@ function DiscoveryContent() {
         <ChevronDown className={cn("w-4 h-4 text-primary transition-transform duration-300", showFilters && "rotate-180")} />
       </div>
 
-      {/* Middle: Horizontal Dynamic Categories (ONLY those in search results) */}
       <div className="flex-1 overflow-x-auto no-scrollbar py-1">
         <div className="flex items-center gap-10 whitespace-nowrap px-8">
            <button
@@ -198,7 +217,6 @@ function DiscoveryContent() {
         </div>
       </div>
 
-      {/* Right: Live Product Count */}
       <div className="shrink-0 pl-8 border-l border-primary/10 py-2">
         <span className="text-[10px] uppercase tracking-[0.4em] font-bold text-primary">
           {filteredPerfumes.length} {filteredPerfumes.length === 1 ? 'Essence' : 'Essences'}
@@ -226,7 +244,7 @@ function DiscoveryContent() {
         <div className="absolute inset-0 flex items-center justify-center p-4">
           <div className="bg-white/10 backdrop-blur-md px-12 py-8 rounded-[4rem] border border-white/20 shadow-2xl flex items-center justify-center min-w-[280px] md:min-w-[450px] overflow-hidden translate-y-[53px]">
             <h1 className={cn(
-              "font-headline tracking-tight text-white drop-shadow-2xl lowercase text-center leading-[0.8] -translate-y-[19px]",
+              "font-headline tracking-tight text-white drop-shadow-2xl lowercase text-center leading-[0.8] -translate-y-[26px]",
               activeNoteName !== "the essence collection" ? "text-6xl md:text-9xl" : "text-4xl md:text-7xl"
             )}>
               {activeNoteName}
@@ -237,7 +255,6 @@ function DiscoveryContent() {
 
       <div className="container mx-auto px-4 max-w-[1600px]">
         <FilterBar />
-
         {showFilters && <FilterPanel />}
         
         <div className="flex flex-col gap-16">
