@@ -114,6 +114,18 @@ export const perfumes: Perfume[] = [
     price: "₹550.00"
   },
   {
+    id: "aromatherapy-nurture",
+    name: "Aromatherapy - Nurture",
+    description: "Soothing 100% natural care with Rose and Palmarosa for emotional balance.",
+    maromaUrl: "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-nurture-10ml/",
+    mainImageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-aromatherapy-roll-on-perfume-oil-01.webp",
+    category: "Aromatherapy",
+    warmth: 65, freshness: 60, sweetness: 40, earthiness: 50,
+    ingredients: ["Rose", "Palmarosa", "Sandalwood"],
+    noteFamilies: ["Floral", "Woody"],
+    price: "₹550.00"
+  },
+  {
     id: "aromatherapy-inspire",
     name: "Aromatherapy - Inspire",
     description: "Spark 100% natural creativity and focus with a blend of Lemon and Frankincense.",
@@ -171,6 +183,18 @@ export const perfumes: Perfume[] = [
     warmth: 40, freshness: 75, sweetness: 50, earthiness: 85,
     ingredients: ["Vetiver", "Tonka Bean", "Bergamot"],
     noteFamilies: ["Woody", "Gourmand"],
+    price: "₹450.00"
+  },
+  {
+    id: "orange-patchouli-edt",
+    name: "Orange Patchouli Perfume for Men",
+    description: "Vibrant 100% natural orange meets the depth of Patchouli.",
+    maromaUrl: "https://www.maroma.com/product/natural-orange-patchouli-perfume-for-men-10ml/",
+    mainImageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-men-perfume-01.webp",
+    category: "Eau de Toilette",
+    warmth: 70, freshness: 65, sweetness: 30, earthiness: 80,
+    ingredients: ["Orange", "Patchouli", "Black Pepper"],
+    noteFamilies: ["Citrus", "Earthy", "Spice"],
     price: "₹450.00"
   }
 ];

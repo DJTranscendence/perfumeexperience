@@ -37,6 +37,17 @@ export default function ProfileBuilder() {
   const perfumesQuery = useMemoFirebase(() => collection(db, 'perfumes'), [db]);
   const { data: catalog } = useCollection(perfumesQuery);
 
+  // Auto-scroll to sliders on load
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      window.scrollTo({
+        top: 320,
+        behavior: 'smooth'
+      });
+    }, 800);
+    return () => clearTimeout(timer);
+  }, []);
+
   useEffect(() => {
     if (user && db) {
       const docRef = doc(db, "users", user.uid);
@@ -142,7 +153,7 @@ export default function ProfileBuilder() {
         </div>
 
         <div className="space-y-8">
-          <Card className="rounded-[2rem] border-primary/10 shadow-none bg-white/60 backdrop-blur-2xl p-6 md:p-12 animate-in fade-in slide-in-from-bottom-8 duration-1000">
+          <Card id="sliders-card" className="rounded-[2rem] border-primary/10 shadow-none bg-white/60 backdrop-blur-2xl p-6 md:p-12 animate-in fade-in slide-in-from-bottom-8 duration-1000">
             <CardHeader className="px-0 pt-0 mb-8 text-center">
               <CardTitle className="font-headline text-4xl md:text-5xl mb-4 text-center">Intuition Sliders</CardTitle>
               <CardDescription className="uppercase tracking-[0.4em] text-xs font-bold text-primary text-center">
