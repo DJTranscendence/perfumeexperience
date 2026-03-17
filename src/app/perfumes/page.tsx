@@ -28,7 +28,6 @@ function DiscoveryContent() {
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [showFilters, setShowFilters] = useState(false);
 
-  // Corrected scoping: Define variable before the hook that depends on it
   const urlSearch = searchParams.get('search');
 
   useEffect(() => {
@@ -172,15 +171,50 @@ function DiscoveryContent() {
   );
 
   const FilterBar = () => (
-    <div 
-      className="flex items-center justify-between px-6 py-3 bg-white/40 backdrop-blur-md border border-primary/10 rounded-full cursor-pointer hover:bg-white/50 transition-all w-full max-w-xs mx-auto mb-12"
-      onClick={() => setShowFilters(!showFilters)}
-    >
-      <div className="flex items-center gap-3">
+    <div className="flex flex-col md:flex-row items-center gap-2 px-6 py-2 bg-white/40 backdrop-blur-md border border-primary/10 rounded-full w-full max-w-5xl mx-auto mb-12 shadow-sm">
+      {/* Left: Filter Toggle */}
+      <div 
+        className="flex items-center gap-3 cursor-pointer hover:opacity-70 transition-opacity shrink-0 py-2 border-r border-primary/10 pr-6"
+        onClick={() => setShowFilters(!showFilters)}
+      >
         <Filter className="w-4 h-4 text-primary" />
         <span className="text-[10px] uppercase tracking-[0.4em] font-bold text-secondary">Filters</span>
+        <ChevronDown className={cn("w-4 h-4 text-primary transition-transform duration-300", showFilters && "rotate-180")} />
       </div>
-      <ChevronDown className={cn("w-4 h-4 text-primary transition-transform duration-300", showFilters && "rotate-180")} />
+
+      {/* Middle: Horizontal Categories */}
+      <div className="flex-1 overflow-x-auto no-scrollbar py-1">
+        <div className="flex items-center gap-8 whitespace-nowrap px-6">
+           <button
+            onClick={() => setSelectedCategories([])}
+            className={cn(
+              "text-[9px] uppercase tracking-[0.3em] font-bold transition-all h-8 flex items-center",
+              selectedCategories.length === 0 ? "text-primary border-b border-primary" : "text-secondary/40 hover:text-secondary"
+            )}
+          >
+            All Collections
+          </button>
+          {categoryList.map(cat => (
+            <button
+              key={cat}
+              onClick={() => toggleFilter(selectedCategories, setSelectedCategories, cat)}
+              className={cn(
+                "text-[9px] uppercase tracking-[0.3em] font-bold transition-all h-8 flex items-center",
+                selectedCategories.includes(cat) ? "text-primary border-b border-primary" : "text-secondary/40 hover:text-secondary"
+              )}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Right: Count */}
+      <div className="shrink-0 pl-6 border-l border-primary/10 py-2">
+        <span className="text-[10px] uppercase tracking-[0.4em] font-bold text-primary">
+          {filteredPerfumes.length} {filteredPerfumes.length === 1 ? 'Essence' : 'Essences'}
+        </span>
+      </div>
     </div>
   );
 
@@ -201,9 +235,7 @@ function DiscoveryContent() {
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
         <div className="absolute inset-0 flex items-center justify-center p-4">
-          {/* Frame moved down 14mm (~53px) to match high-fidelity frame-centering requirements */}
           <div className="bg-white/10 backdrop-blur-md px-12 py-8 rounded-[4rem] border border-white/20 shadow-2xl flex items-center justify-center min-w-[280px] md:min-w-[450px] overflow-hidden translate-y-[53px]">
-            {/* Text moved up 3mm from center (~19px up) */}
             <h1 className={cn(
               "font-headline tracking-tight text-white drop-shadow-2xl lowercase text-center leading-[0.8] -translate-y-[19px]",
               activeNoteName !== "the essence collection" ? "text-6xl md:text-9xl" : "text-4xl md:text-7xl"
