@@ -90,7 +90,7 @@ export const perfumes: Perfume[] = [
   {
     id: "night-blossom-roll-on",
     name: "Night Blossom Roll On",
-    description: "A deep, velvety 100% natural floral with a sensual edge. Opulent red rose and soft tuberose create a romantic heart over a base of smoky, resinous mystic woods.",
+    description: "A deep, velvety 100% natural floral with a sophisticated edge. Opulent red rose and soft tuberose create a romantic heart over a base of smoky, resinous mystic woods.",
     maromaUrl: "https://www.maroma.com/product/night-blossom-roll-on-perfume-oil/",
     mainImageUrl: "https://www.maroma.com/wp-content/uploads/2025/08/auroville-maroma-body-care-night-blossom-roll-on-perfume-oil-01.webp",
     category: "Perfume Oil & Roll On",

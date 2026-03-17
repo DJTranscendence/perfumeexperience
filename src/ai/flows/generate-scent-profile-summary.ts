@@ -1,4 +1,3 @@
-
 'use server';
 /**
  * @fileOverview A Genkit flow for generating a concise, AI-generated summary of a user's unique fragrance profile based on their Maroma YOU scent preferences.
@@ -36,7 +35,7 @@ Consider the following preferences, where values range from 0 (lowest) to 100 (h
 - Sweetness: {{{sweetness}}}
 - Earthiness: {{{earthiness}}}
 
-Based on these preferences, craft a paragraph that describes their ideal fragrance profile. Focus on the overall impression and the balance of these elements, using evocative language that resonates with a luxury perfume brand. Avoid simply restating the numbers. The summary should be concise, ideally 2-3 sentences.`,
+Based on these preferences, craft a paragraph that describes their ideal fragrance profile. Focus on the overall impression and the balance of these elements, using evocative language that resonates with a luxury perfume brand. Avoid simply restating the numbers. Do not use the word "sensual" in your output. The summary should be concise, ideally 2-3 sentences.`,
 });
 
 const generateScentProfileSummaryFlow = ai.defineFlow(

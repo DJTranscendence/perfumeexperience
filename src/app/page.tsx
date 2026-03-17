@@ -6,7 +6,7 @@ import { DiscoveryPathways } from "@/components/home/DiscoveryPathways";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-transparent overflow-hidden">
+    <div className="min-h-screen bg-transparent">
       <Header />
       <main>
         <ScentExperienceHero />

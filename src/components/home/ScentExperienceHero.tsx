@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from "react";
@@ -17,7 +16,7 @@ export function ScentExperienceHero() {
   const router = useRouter();
 
   return (
-    <section id="discovery" className="relative w-full h-screen flex flex-col items-center bg-transparent pt-32 overflow-hidden">
+    <section id="discovery" className="relative w-full min-h-[120vh] flex flex-col items-center bg-transparent pt-32">
       
       {/* 1. Branding Header - Immersive and Clean */}
       <div className="container mx-auto px-4 z-40 text-center mb-8 animate-in fade-in slide-in-from-top-8 duration-1000">
@@ -27,7 +26,7 @@ export function ScentExperienceHero() {
       </div>
 
       {/* 2. Main Visual Area */}
-      <div className="relative w-full flex-1 flex items-center justify-center min-h-[500px]">
+      <div className="relative w-full flex-1 flex items-center justify-center min-h-[700px]">
         
         {/* Three.js Discovery Scene */}
         <div className="absolute inset-0 z-10 animate-in fade-in slide-in-from-bottom-32 duration-1000">
