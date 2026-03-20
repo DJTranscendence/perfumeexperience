@@ -55,13 +55,12 @@ function DiscoveryContent() {
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [showFilters, setShowFilters] = useState(false);
 
-  const urlSearch = searchParams.get('search');
-
   useEffect(() => {
+    const urlSearch = searchParams.get('search');
     if (urlSearch) {
       setSearchTerm(urlSearch);
     }
-  }, [urlSearch]);
+  }, [searchParams]);
 
   const resultsBeforeCategoryFilter = useMemo(() => {
     if (!rawPerfumes) return [];
@@ -236,9 +235,7 @@ function DiscoveryContent() {
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
         <div className="absolute inset-0 flex items-center justify-center p-4">
-          {/* Frame shifted down 14mm (~53px) */}
           <div className="bg-white/10 backdrop-blur-md px-12 py-8 rounded-[4rem] border border-white/20 shadow-2xl flex items-center justify-center min-w-[280px] md:min-w-[450px] overflow-hidden translate-y-[53px]">
-            {/* Text shifted up 10mm (~38px) within the frame */}
             <h1 className={cn(
               "font-headline tracking-tight text-white drop-shadow-2xl lowercase text-center leading-[0.8] -translate-y-[38px]",
               activeNoteName !== "the essence collection" ? "text-6xl md:text-9xl" : "text-4xl md:text-7xl"
