@@ -13,6 +13,7 @@ import { updateDocumentNonBlocking, deleteDocumentNonBlocking, addDocumentNonBlo
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@/components/ui/dialog';
 import { Loader2, Search, Trash2, Edit3, Image as ImageIcon, Sparkles, Plus, ExternalLink } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
 
 export default function CatalogueCorrection() {
@@ -145,7 +146,7 @@ export default function CatalogueCorrection() {
                   <div className="space-y-6">
                     <div className="relative aspect-[3/4] bg-muted border border-primary/10 overflow-hidden flex items-center justify-center">
                       {newPerfume.mainImageUrl ? (
-                        <Image src={newPerfume.mainImageUrl} alt="Preview" fill className="object-cover" />
+                        <Image src={newPerfume.mainImageUrl} alt="Preview" fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover" />
                       ) : (
                         <ImageIcon className="w-12 h-12 text-primary/20" />
                       )}
@@ -256,7 +257,7 @@ export default function CatalogueCorrection() {
                                     src={perfume.mainImageUrl} 
                                     alt={perfume.name} 
                                     fill 
-                                    sizes="400px" 
+                                    sizes="(max-width: 768px) 100vw, 400px" 
                                     className="object-cover" 
                                   />
                                 </div>
