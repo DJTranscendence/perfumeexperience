@@ -55,7 +55,7 @@ function DiscoveryContent() {
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
   const [showFilters, setShowFilters] = useState(false);
 
-  const urlSearch = useMemo(() => searchParams.get('search'), [searchParams]);
+  const urlSearch = searchParams.get('search');
 
   useEffect(() => {
     if (urlSearch) {
