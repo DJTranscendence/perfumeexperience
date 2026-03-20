@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -139,7 +138,7 @@ export default function CatalogueCorrection() {
                 </Button>
               </DialogTrigger>
               <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto rounded-none">
-                <DialogHeader>
+                <DialogHeader className="pt-10">
                   <DialogTitle className="text-3xl font-headline">Add Product</DialogTitle>
                 </DialogHeader>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 py-6">
@@ -246,7 +245,7 @@ export default function CatalogueCorrection() {
                         </DialogTrigger>
                         <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto rounded-none border-none p-0">
                           <div className="bg-background p-8 md:p-12">
-                            <DialogHeader className="mb-8">
+                            <DialogHeader className="mb-8 pt-4">
                               <DialogTitle className="text-3xl font-headline">Correction: {perfume.name}</DialogTitle>
                             </DialogHeader>
                             
@@ -357,7 +356,7 @@ export default function CatalogueCorrection() {
         {/* Universal Library Picker */}
         <Dialog open={isLibraryOpen} onOpenChange={setIsLibraryOpen}>
           <DialogContent className="max-w-5xl max-h-[80vh] overflow-y-auto bg-background rounded-none">
-            <DialogHeader>
+            <DialogHeader className="pt-10">
               <DialogTitle className="font-headline text-3xl mb-4">Select Fragrance Visual</DialogTitle>
             </DialogHeader>
             <div className="grid grid-cols-3 md:grid-cols-5 gap-4 py-8">
