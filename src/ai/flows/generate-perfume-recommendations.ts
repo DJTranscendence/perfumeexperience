@@ -61,18 +61,18 @@ export async function generatePerfumeRecommendations(input: GeneratePerfumeRecom
   try {
     const {output} = await recommendationPrompt({
       userProfile: input.userProfile,
-      perfumeCatalogJson: JSON.stringify(input.perfumeCatalog.slice(0, 15)), // Truncate for token efficiency
+      perfumeCatalogJson: JSON.stringify(input.perfumeCatalog.slice(0, 15)),
     });
     if (!output) throw new Error("No output from AI");
     return output;
   } catch (error) {
     console.error("Recommendation Lab Error:", error);
-    // Robust Defensive Fallback: Map fallback results to actual catalog IDs to avoid duplicate images
+    // Robust Defensive Fallback: Map fallback results to actual current catalog data
     return {
       recommendations: input.perfumeCatalog.slice(0, 3).map((p, idx) => ({
         perfumeId: p.id,
         perfumeName: p.name,
-        explanation: `This signature essence aligns with your preference for ${idx === 0 ? 'natural balance' : idx === 1 ? 'botanical depth' : 'sensory clarity'}.`
+        explanation: `This signature essence aligns with your preference for ${idx === 0 ? 'botanical balance' : idx === 1 ? 'natural depth' : 'sensory clarity'}.`
       }))
     };
   }
