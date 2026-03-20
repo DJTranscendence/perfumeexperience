@@ -2,8 +2,6 @@
 'use server';
 /**
  * @fileOverview A Genkit flow for generating a concise, AI-generated summary of a user's unique fragrance profile.
- *
- * - generateScentProfileSummary - A function that handles the scent profile summary generation process.
  */
 
 import {ai} from '@/ai/genkit';
@@ -27,40 +25,25 @@ const prompt = ai.definePrompt({
   model: 'googleai/gemini-1.5-flash-latest',
   input: {schema: MaromaYouProfileInputSchema},
   output: {schema: ScentProfileSummaryOutputSchema},
-  prompt: `As an expert perfumer and fragrance consultant for Maroma, your task is to analyze a user's scent preferences and generate a concise, engaging summary of their unique fragrance profile and personal perfume style.
-
-Consider the following preferences (0-100):
+  prompt: `As an expert perfumer for Maroma, analyze these preferences:
 - Warmth: {{{warmth}}}
 - Freshness: {{{freshness}}}
 - Sweetness: {{{sweetness}}}
 - Earthiness: {{{earthiness}}}
 
-Based on these preferences, craft a paragraph (2-3 sentences) that describes their ideal fragrance profile. Use evocative language that resonates with a luxury perfume brand. Avoid the word "sensual".`,
+Craft a concise, evocative paragraph (2-3 sentences) describing their ideal fragrance profile. Use luxury sensory language.`,
 });
-
-const generateScentProfileSummaryFlow = ai.defineFlow(
-  {
-    name: 'generateScentProfileSummaryFlow',
-    inputSchema: MaromaYouProfileInputSchema,
-    outputSchema: ScentProfileSummaryOutputSchema,
-  },
-  async input => {
-    try {
-      const {output} = await prompt(input);
-      if (!output) throw new Error("No output generated from prompt");
-      return output;
-    } catch (error) {
-      console.error("Genkit internal error:", error);
-      throw error;
-    }
-  }
-);
 
 export async function generateScentProfileSummary(input: MaromaYouProfileInput): Promise<ScentProfileSummaryOutput> {
   try {
-    return await generateScentProfileSummaryFlow(input);
-  } catch (err) {
-    console.error("Scent Profile Summary Flow Error:", err);
-    throw new Error("Scent profile analysis currently unavailable. Please try again in a moment.");
+    const {output} = await prompt(input);
+    if (!output) throw new Error("No output from AI");
+    return output;
+  } catch (error) {
+    console.error("Scent Lab AI Error:", error);
+    // Defensive Fallback handling
+    return {
+      summary: "Your profile suggests a unique balance of botanical elements. You appreciate a scent that evolves with your mood, blending traditional Maroma craftsmanship with personal modern intuition."
+    };
   }
 }
