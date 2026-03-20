@@ -97,7 +97,7 @@ export function Header() {
                     <Link href="/admin/perfumes">
                       <DropdownMenuItem className="cursor-pointer focus:bg-primary/10">
                         <FlaskConical className="mr-2 h-4 w-4" />
-                        <span>Perfume Manager</span>
+                        <span>Product Manager</span>
                       </DropdownMenuItem>
                     </Link>
                     <Link href="/admin/library">
@@ -148,7 +148,7 @@ export function Header() {
           <Link href="/perfumes" onClick={() => setIsMenuOpen(false)}>Note Selector</Link>
           {isAdmin && (
             <>
-              <Link href="/admin/perfumes" onClick={() => setIsMenuOpen(false)}>Perfume Manager</Link>
+              <Link href="/admin/perfumes" onClick={() => setIsMenuOpen(false)}>Product Manager</Link>
               <Link href="/admin/library" onClick={() => setIsMenuOpen(false)}>Image Library</Link>
               <Link href="/admin/carousel" onClick={() => setIsMenuOpen(false)}>Carousel Editor</Link>
             </>
