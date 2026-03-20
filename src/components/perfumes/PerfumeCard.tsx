@@ -12,6 +12,7 @@ type PerfumeCardProps = {
 /**
  * @fileOverview PerfumeCard component
  * Implements a high-fidelity luxury layout with proper image sizing.
+ * Anchored layout using flex stack to prevent image drifting.
  */
 export function PerfumeCard({ perfume }: PerfumeCardProps) {
   const displayImage = perfume.mainImageUrl || perfume.imageUrl || perfume.image;
