@@ -77,7 +77,6 @@ function DiscoveryContent() {
 
     return uniquePerfumes.filter(perfume => {
       const searchKeywords = searchTerm.toLowerCase().split(/[\s&%]+/).filter(k => k.length > 0);
-      
       const name = (perfume.name || "").toLowerCase();
       const desc = (perfume.description || "").toLowerCase();
       const category = (perfume.category || "").toLowerCase();
@@ -85,12 +84,8 @@ function DiscoveryContent() {
       const ing = (perfume.ingredients || []).map(i => i.toLowerCase());
       
       const allText = [name, desc, category, ...families, ...ing].join(" ");
-
-      const matchesSearch = searchKeywords.length === 0 || 
-                            searchKeywords.every(keyword => allText.includes(keyword));
-      
-      const matchesFamily = selectedFamilies.length === 0 || 
-                            selectedFamilies.some(f => families.includes(f.toLowerCase()));
+      const matchesSearch = searchKeywords.length === 0 || searchKeywords.every(keyword => allText.includes(keyword));
+      const matchesFamily = selectedFamilies.length === 0 || selectedFamilies.some(f => families.includes(f.toLowerCase()));
 
       return matchesSearch && matchesFamily;
     });
@@ -122,7 +117,6 @@ function DiscoveryContent() {
   const activeTile = useMemo(() => {
     const remoteTile = tiles?.find(t => t.label.toLowerCase().includes(activeNoteName.toLowerCase()));
     if (remoteTile) return remoteTile;
-    
     return DEFAULT_NOTES_FALLBACK.find(t => t.label.toLowerCase().includes(activeNoteName.toLowerCase()));
   }, [activeNoteName, tiles]);
 
@@ -159,25 +153,21 @@ function DiscoveryContent() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="space-y-6">
-            <h4 className="text-[10px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-sm">Families</h4>
-            <div className="flex flex-wrap gap-x-5 gap-y-3">
-              {noteCategories.map(cat => (
-                <button
-                  key={cat}
-                  onClick={() => toggleFilter(selectedFamilies, setSelectedFamilies, cat)}
-                  className={cn(
-                    "uppercase tracking-[0.3em] text-[9px] transition-colors font-bold",
-                    selectedFamilies.includes(cat) 
-                      ? "text-primary" 
-                      : "text-secondary/40 hover:text-secondary/80"
-                  )}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
+        <div className="space-y-6">
+          <h4 className="text-[10px] uppercase tracking-[0.4em] font-bold text-primary drop-shadow-sm">Note Families</h4>
+          <div className="flex flex-wrap gap-x-5 gap-y-3">
+            {noteCategories.map(cat => (
+              <button
+                key={cat}
+                onClick={() => toggleFilter(selectedFamilies, setSelectedFamilies, cat)}
+                className={cn(
+                  "uppercase tracking-[0.3em] text-[9px] transition-colors font-bold",
+                  selectedFamilies.includes(cat) ? "text-primary" : "text-secondary/40 hover:text-secondary/80"
+                )}
+              >
+                {cat}
+              </button>
+            ))}
           </div>
         </div>
       </div>

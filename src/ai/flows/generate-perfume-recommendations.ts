@@ -1,22 +1,18 @@
 
 'use server';
 /**
- * @fileOverview A Genkit flow for providing personalized perfume recommendations based on a user's scent profile.
- *
- * - generatePerfumeRecommendations - A function that handles the perfume recommendation process.
+ * @fileOverview A Genkit flow for providing personalized perfume recommendations.
  */
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import {googleAI} from '@genkit-ai/google-genai';
 
-/**
- * Represents a single perfume in the catalog with numeric DNA values.
- */
 const PerfumeSchema = z.object({
   id: z.string().describe('Unique identifier for the perfume.'),
   name: z.string().describe('Name of the perfume.'),
   description: z.string().describe('Detailed description of the perfume.'),
-  noteFamilies: z.array(z.string()).describe('Main scent families (e.g., Floral, Citrus, Woody).'),
+  noteFamilies: z.array(z.string()).describe('Main scent families.'),
   warmth: z.number().describe('Numeric warmth value (0-100).'),
   freshness: z.number().describe('Numeric freshness value (0-100).'),
   sweetness: z.number().describe('Numeric sweetness value (0-100).'),
@@ -37,7 +33,7 @@ export type GeneratePerfumeRecommendationsInput = z.infer<typeof GeneratePerfume
 const PerfumeRecommendationOutputSchema = z.object({
   perfumeId: z.string().describe('The ID of the recommended perfume.'),
   perfumeName: z.string().describe('The name of the recommended perfume.'),
-  explanation: z.string().describe('A brief (2-3 sentences) AI-generated explanation of why this perfume matches the user\'s scent profile.'),
+  explanation: z.string().describe('A brief (2-3 sentences) AI-generated explanation.'),
 });
 
 const GeneratePerfumeRecommendationsOutputSchema = z.object({
@@ -47,25 +43,24 @@ export type GeneratePerfumeRecommendationsOutput = z.infer<typeof GeneratePerfum
 
 const recommendationPrompt = ai.definePrompt({
   name: 'maromaPerfumeRecommendationPrompt',
+  model: googleAI.model('gemini-1.5-flash-latest'),
   input: {
     schema: z.object({
       userProfile: GeneratePerfumeRecommendationsInputSchema.shape.userProfile,
-      perfumeCatalogJson: z.string().describe('A JSON string representation of the perfume catalog.'),
+      perfumeCatalogJson: z.string(),
     }),
   },
   output: { schema: GeneratePerfumeRecommendationsOutputSchema },
-  prompt: `You are an AI-powered expert perfumer for Maroma. Your goal is to help users discover perfumes perfectly suited to their individual scent profile.
-
-Below is the user's "Maroma YOU" scent profile:
+  prompt: `You are an AI-powered expert perfumer for Maroma. Recommend 3 to 5 perfumes that are the closest matches to the user's profile:
 - Warmth: {{{userProfile.warmth}}}
 - Freshness: {{{userProfile.freshness}}}
 - Sweetness: {{{userProfile.sweetness}}}
 - Earthiness: {{{userProfile.earthiness}}}
 
-Here is the catalog of available Maroma perfumes with their specific numeric profile values:
+Catalog:
 {{{perfumeCatalogJson}}}
 
-Perform a mathematical and artistic analysis. Recommend 3 to 5 perfumes that are the closest matches to the user's profile values. Provide a 'perfumeId', 'perfumeName', and a concise 'explanation' (2-3 sentences) detailing why the perfume's specific warmth, freshness, sweetness, and earthiness levels align with the user's preferences. Focus on the numeric alignment and the emotional resonance.`,
+Provide a concise explanation for each recommendation focusing on the numeric and emotional alignment.`,
 });
 
 const generatePerfumeRecommendationsFlow = ai.defineFlow(
@@ -75,13 +70,12 @@ const generatePerfumeRecommendationsFlow = ai.defineFlow(
     outputSchema: GeneratePerfumeRecommendationsOutputSchema,
   },
   async (input) => {
-    const perfumeCatalogJson = JSON.stringify(input.perfumeCatalog);
-
     const {output} = await recommendationPrompt({
       userProfile: input.userProfile,
-      perfumeCatalogJson: perfumeCatalogJson,
+      perfumeCatalogJson: JSON.stringify(input.perfumeCatalog),
     });
-    return output!;
+    if (!output) throw new Error("No recommendations generated");
+    return output;
   },
 );
 

@@ -1,15 +1,14 @@
 
 'use server';
 /**
- * @fileOverview A Genkit flow for generating a concise, AI-generated summary of a user's unique fragrance profile based on their Maroma YOU scent preferences.
+ * @fileOverview A Genkit flow for generating a concise, AI-generated summary of a user's unique fragrance profile.
  *
  * - generateScentProfileSummary - A function that handles the scent profile summary generation process.
- * - MaromaYouProfileInput - The input type for the generateScentProfileSummary function.
- * - ScentProfileSummaryOutput - The return type for the generateScentProfileSummary function.
  */
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import {googleAI} from '@genkit-ai/google-genai';
 
 const MaromaYouProfileInputSchema = z.object({
   warmth: z.number().min(0).max(100).describe('User preference for warmth (0-100).'),
@@ -26,17 +25,18 @@ export type ScentProfileSummaryOutput = z.infer<typeof ScentProfileSummaryOutput
 
 const prompt = ai.definePrompt({
   name: 'scentProfileSummaryPrompt',
+  model: googleAI.model('gemini-1.5-flash-latest'),
   input: {schema: MaromaYouProfileInputSchema},
   output: {schema: ScentProfileSummaryOutputSchema},
   prompt: `As an expert perfumer and fragrance consultant for Maroma, your task is to analyze a user's scent preferences and generate a concise, engaging summary of their unique fragrance profile and personal perfume style.
 
-Consider the following preferences, where values range from 0 (lowest) to 100 (highest):
+Consider the following preferences (0-100):
 - Warmth: {{{warmth}}}
 - Freshness: {{{freshness}}}
 - Sweetness: {{{sweetness}}}
 - Earthiness: {{{earthiness}}}
 
-Based on these preferences, craft a paragraph that describes their ideal fragrance profile. Focus on the overall impression and the balance of these elements, using evocative language that resonates with a luxury perfume brand. Avoid simply restating the numbers. Do not use the word "sensual" in your output. The summary should be concise, ideally 2-3 sentences.`,
+Based on these preferences, craft a paragraph (2-3 sentences) that describes their ideal fragrance profile. Use evocative language that resonates with a luxury perfume brand. Avoid the word "sensual".`,
 });
 
 const generateScentProfileSummaryFlow = ai.defineFlow(
@@ -47,7 +47,8 @@ const generateScentProfileSummaryFlow = ai.defineFlow(
   },
   async input => {
     const {output} = await prompt(input);
-    return output!;
+    if (!output) throw new Error("No output generated from prompt");
+    return output;
   }
 );
 
