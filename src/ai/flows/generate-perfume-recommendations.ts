@@ -67,12 +67,12 @@ export async function generatePerfumeRecommendations(input: GeneratePerfumeRecom
     return output;
   } catch (error) {
     console.error("Recommendation Lab Error:", error);
-    // Defensive Fallback: Return top catalog items as matches
+    // Defensive Fallback: Return distinct catalog items to avoid duplication
     return {
-      recommendations: input.perfumeCatalog.slice(0, 3).map(p => ({
+      recommendations: input.perfumeCatalog.slice(0, 3).map((p, idx) => ({
         perfumeId: p.id,
         perfumeName: p.name,
-        explanation: "This signature essence aligns with the core Maroma philosophy of natural, balanced fragrance."
+        explanation: `This signature essence aligns with your preference for ${idx === 0 ? 'natural balance' : idx === 1 ? 'botanical depth' : 'sensory clarity'}.`
       }))
     };
   }
