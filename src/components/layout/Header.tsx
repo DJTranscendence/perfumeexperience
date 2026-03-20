@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ShoppingBag, Menu, LogOut, Settings, ImageIcon, User } from "lucide-react";
+import { ShoppingBag, Menu, LogOut, Settings, ImageIcon, User, FlaskConical } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { useUser, useAuth, useFirestore, useDoc, useMemoFirebase } from "@/firebase";
@@ -72,7 +72,7 @@ export function Header() {
           <Link href="/profile" className="hover:text-primary transition-colors whitespace-nowrap">
             Intuition Selector
           </Link>
-          <Link href="/#discovery" className="hover:text-primary transition-colors whitespace-nowrap">
+          <Link href="/perfumes" className="hover:text-primary transition-colors whitespace-nowrap">
             Note Selector
           </Link>
           
@@ -94,6 +94,12 @@ export function Header() {
                   <>
                     <DropdownMenuSeparator />
                     <DropdownMenuLabel className="font-headline text-lg">Studio Tools</DropdownMenuLabel>
+                    <Link href="/admin/perfumes">
+                      <DropdownMenuItem className="cursor-pointer focus:bg-primary/10">
+                        <FlaskConical className="mr-2 h-4 w-4" />
+                        <span>Perfume Manager</span>
+                      </DropdownMenuItem>
+                    </Link>
                     <Link href="/admin/library">
                       <DropdownMenuItem className="cursor-pointer focus:bg-primary/10">
                         <ImageIcon className="mr-2 h-4 w-4" />
@@ -139,9 +145,10 @@ export function Header() {
         <div className="md:hidden absolute top-20 left-0 w-full bg-background/95 backdrop-blur-2xl border-b border-primary/20 p-8 flex flex-col gap-6 text-center uppercase tracking-[0.3em] text-[10px] font-medium text-secondary animate-in slide-in-from-top-4 duration-300">
           <Link href="/" onClick={() => setIsMenuOpen(false)}>Home</Link>
           <Link href="/profile" onClick={() => setIsMenuOpen(false)}>Intuition Selector</Link>
-          <Link href="/#discovery" onClick={() => setIsMenuOpen(false)}>Note Selector</Link>
+          <Link href="/perfumes" onClick={() => setIsMenuOpen(false)}>Note Selector</Link>
           {isAdmin && (
             <>
+              <Link href="/admin/perfumes" onClick={() => setIsMenuOpen(false)}>Perfume Manager</Link>
               <Link href="/admin/library" onClick={() => setIsMenuOpen(false)}>Image Library</Link>
               <Link href="/admin/carousel" onClick={() => setIsMenuOpen(false)}>Carousel Editor</Link>
             </>
