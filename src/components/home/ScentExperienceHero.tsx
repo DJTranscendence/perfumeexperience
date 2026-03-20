@@ -56,10 +56,10 @@ export function ScentExperienceHero() {
         <DialogContent className="fixed inset-0 z-[200] w-screen h-screen max-w-none m-0 p-0 border-none bg-[#F9F5ED] rounded-none !translate-x-0 !translate-y-0 !left-0 !top-0 overflow-hidden animate-in fade-in zoom-in-95 duration-[3000ms] ease-in-out shadow-none [&>button]:hidden">
           <div className="flex flex-col h-full overflow-y-auto">
             <DialogTitle className="text-4xl md:text-6xl font-headline text-secondary mt-24 mb-4 text-center leading-[0.8] tracking-tighter lowercase">
-              {selectedNote?.label}
+              {selectedNote?.label || "Discovery Detail"}
             </DialogTitle>
             <DialogDescription className="text-[10px] md:text-[12px] uppercase tracking-[0.3em] font-bold text-primary/60 mb-12 text-center max-w-2xl mx-auto">
-              {selectedNote?.subtitle}
+              {selectedNote?.subtitle || "Maroma Sensory Experience"}
             </DialogDescription>
 
             <div className="relative w-full h-[65vh] bg-muted overflow-hidden shrink-0">
