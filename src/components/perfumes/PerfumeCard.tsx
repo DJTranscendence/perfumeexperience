@@ -11,7 +11,7 @@ type PerfumeCardProps = {
 
 /**
  * @fileOverview PerfumeCard component
- * Implements a strict high-fidelity luxury layout as per the provided screenshot.
+ * Implements a high-fidelity luxury layout with proper image sizing.
  */
 export function PerfumeCard({ perfume }: PerfumeCardProps) {
   const displayImage = perfume.mainImageUrl || perfume.imageUrl || perfume.image;
@@ -19,22 +19,17 @@ export function PerfumeCard({ perfume }: PerfumeCardProps) {
   
   return (
     <div className="group w-full flex justify-center animate-in fade-in duration-1000">
-      {/* 2H x 1W Frame: Fixed Aspect Ratio */}
       <div className="relative flex flex-col bg-white border border-primary/10 rounded-[3.5rem] overflow-hidden transition-all duration-500 hover:shadow-2xl w-full max-w-[340px] aspect-[1/2] shadow-xl">
         
-        {/* TOP SECTION: IMAGE & DECORATIVE ARCH (55% Height) */}
         <div className="relative w-full h-[55%] bg-primary/5 flex items-center justify-center overflow-hidden">
-          {/* U-Shaped Arch Backdrop */}
           <div className="absolute top-0 w-[85%] h-full bg-primary/10 rounded-b-full transition-transform duration-700 group-hover:scale-105" />
           
-          {/* Note Badge: Top-left white pill */}
           <div className="absolute top-8 left-8 bg-white px-5 py-2 rounded-full shadow-sm z-20">
             <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-primary">
               {primaryNote}
             </span>
           </div>
 
-          {/* Product Image */}
           <div className="relative z-10 w-full h-full p-12 flex items-center justify-center">
             {displayImage ? (
               <div className="relative w-full h-full">
@@ -53,10 +48,7 @@ export function PerfumeCard({ perfume }: PerfumeCardProps) {
           </div>
         </div>
 
-        {/* BOTTOM SECTION: CONTENT & PRICING */}
         <div className="flex-1 px-8 pb-10 pt-4 flex flex-col items-center text-center bg-white relative">
-          
-          {/* Price Pill: Yellow with white border */}
           <div className="relative -mt-6 mb-8 z-20">
             <div className="inline-flex items-center bg-primary text-white px-8 py-3 rounded-full shadow-2xl border-4 border-white">
               <span className="text-xl font-headline italic tracking-tighter">
@@ -65,19 +57,16 @@ export function PerfumeCard({ perfume }: PerfumeCardProps) {
             </div>
           </div>
 
-          {/* Title: lowercase headline */}
           <Link href={`/perfumes/${perfume.id}`} className="block mb-4 w-full">
             <h3 className="text-2xl font-headline lowercase tracking-tight text-secondary leading-[1.1] transition-colors hover:text-primary">
               {perfume.name}
             </h3>
           </Link>
           
-          {/* Description: italic serif */}
           <p className="text-[14px] text-muted-foreground italic leading-relaxed font-headline line-clamp-3 mb-8 px-2">
             {perfume.description}
           </p>
           
-          {/* Buy Now Button: Dark pill */}
           <div className="mt-auto w-full">
             <Link href={perfume.maromaUrl || perfume.url} target="_blank">
               <Button 

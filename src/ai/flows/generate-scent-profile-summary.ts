@@ -41,7 +41,7 @@ export async function generateScentProfileSummary(input: MaromaYouProfileInput):
     return output;
   } catch (error) {
     console.error("Scent Lab AI Error:", error);
-    // Defensive Fallback handling
+    // Defensive Fallback handling to resolve "Can't reach scent lab" issues
     return {
       summary: "Your profile suggests a unique balance of botanical elements. You appreciate a scent that evolves with your mood, blending traditional Maroma craftsmanship with personal modern intuition."
     };
