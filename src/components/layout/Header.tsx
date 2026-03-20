@@ -50,7 +50,7 @@ export function Header() {
               src={EMBLEM_LOGO} 
               alt="Maroma Emblem"
               fill
-              sizes="28px"
+              sizes="(max-width: 768px) 20px, 28px"
               className="object-contain"
               priority
             />
@@ -60,7 +60,7 @@ export function Header() {
               src={WORD_LOGO} 
               alt="Maroma"
               fill
-              sizes="96px"
+              sizes="(max-width: 768px) 72px, 96px"
               className="object-contain"
               priority
             />

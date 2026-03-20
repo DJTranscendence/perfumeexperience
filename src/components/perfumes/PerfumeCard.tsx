@@ -42,7 +42,7 @@ export function PerfumeCard({ perfume }: PerfumeCardProps) {
                   src={displayImage}
                   alt={perfume.name}
                   fill
-                  sizes="340px"
+                  sizes="(max-width: 768px) 340px, 340px"
                   className="object-contain transition-transform duration-1000 group-hover:scale-110 drop-shadow-2xl"
                   priority
                 />

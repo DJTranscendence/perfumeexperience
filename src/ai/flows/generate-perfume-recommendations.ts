@@ -6,7 +6,6 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import {googleAI} from '@genkit-ai/google-genai';
 
 const PerfumeSchema = z.object({
   id: z.string().describe('Unique identifier for the perfume.'),
@@ -43,7 +42,7 @@ export type GeneratePerfumeRecommendationsOutput = z.infer<typeof GeneratePerfum
 
 const recommendationPrompt = ai.definePrompt({
   name: 'maromaPerfumeRecommendationPrompt',
-  model: googleAI.model('gemini-1.5-flash-latest'),
+  model: 'googleai/gemini-1.5-flash-latest',
   input: {
     schema: z.object({
       userProfile: GeneratePerfumeRecommendationsInputSchema.shape.userProfile,
@@ -70,12 +69,17 @@ const generatePerfumeRecommendationsFlow = ai.defineFlow(
     outputSchema: GeneratePerfumeRecommendationsOutputSchema,
   },
   async (input) => {
-    const {output} = await recommendationPrompt({
-      userProfile: input.userProfile,
-      perfumeCatalogJson: JSON.stringify(input.perfumeCatalog),
-    });
-    if (!output) throw new Error("No recommendations generated");
-    return output;
+    try {
+      const {output} = await recommendationPrompt({
+        userProfile: input.userProfile,
+        perfumeCatalogJson: JSON.stringify(input.perfumeCatalog),
+      });
+      if (!output) throw new Error("No recommendations generated");
+      return output;
+    } catch (error) {
+      console.error("Genkit internal error in recommendations:", error);
+      throw error;
+    }
   },
 );
 
@@ -83,7 +87,7 @@ export async function generatePerfumeRecommendations(input: GeneratePerfumeRecom
   try {
     return await generatePerfumeRecommendationsFlow(input);
   } catch (err) {
-    console.error("Gemini error in generatePerfumeRecommendations:", err);
+    console.error("Perfume Recommendations Flow Error:", err);
     throw new Error("Master perfumer consultation unavailable. Please try again later.");
   }
 }

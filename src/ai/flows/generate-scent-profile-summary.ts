@@ -8,7 +8,6 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import {googleAI} from '@genkit-ai/google-genai';
 
 const MaromaYouProfileInputSchema = z.object({
   warmth: z.number().min(0).max(100).describe('User preference for warmth (0-100).'),
@@ -25,7 +24,7 @@ export type ScentProfileSummaryOutput = z.infer<typeof ScentProfileSummaryOutput
 
 const prompt = ai.definePrompt({
   name: 'scentProfileSummaryPrompt',
-  model: googleAI.model('gemini-1.5-flash-latest'),
+  model: 'googleai/gemini-1.5-flash-latest',
   input: {schema: MaromaYouProfileInputSchema},
   output: {schema: ScentProfileSummaryOutputSchema},
   prompt: `As an expert perfumer and fragrance consultant for Maroma, your task is to analyze a user's scent preferences and generate a concise, engaging summary of their unique fragrance profile and personal perfume style.
@@ -46,9 +45,14 @@ const generateScentProfileSummaryFlow = ai.defineFlow(
     outputSchema: ScentProfileSummaryOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
-    if (!output) throw new Error("No output generated from prompt");
-    return output;
+    try {
+      const {output} = await prompt(input);
+      if (!output) throw new Error("No output generated from prompt");
+      return output;
+    } catch (error) {
+      console.error("Genkit internal error:", error);
+      throw error;
+    }
   }
 );
 
@@ -56,7 +60,7 @@ export async function generateScentProfileSummary(input: MaromaYouProfileInput):
   try {
     return await generateScentProfileSummaryFlow(input);
   } catch (err) {
-    console.error("Gemini error in generateScentProfileSummary:", err);
+    console.error("Scent Profile Summary Flow Error:", err);
     throw new Error("Scent profile analysis currently unavailable. Please try again in a moment.");
   }
 }
