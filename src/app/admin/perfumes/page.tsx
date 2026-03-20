@@ -135,12 +135,12 @@ export default function CatalogueCorrection() {
               <DialogTrigger asChild>
                 <Button className="rounded-none bg-primary hover:bg-primary/90 text-white uppercase tracking-widest text-xs h-12 px-8">
                   <Plus className="mr-2 h-4 w-4" />
-                  Add New Essence
+                  Add Product
                 </Button>
               </DialogTrigger>
               <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto rounded-none">
                 <DialogHeader>
-                  <DialogTitle className="text-3xl font-headline">New Sensory Record</DialogTitle>
+                  <DialogTitle className="text-3xl font-headline">Add Product</DialogTitle>
                 </DialogHeader>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 py-6">
                   <div className="space-y-6">
