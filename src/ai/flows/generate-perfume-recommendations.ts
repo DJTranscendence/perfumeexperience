@@ -67,7 +67,7 @@ export async function generatePerfumeRecommendations(input: GeneratePerfumeRecom
     return output;
   } catch (error) {
     console.error("Recommendation Lab Error:", error);
-    // Defensive Fallback: Return distinct catalog items to avoid duplication
+    // Robust Defensive Fallback: Map fallback results to actual catalog IDs to avoid duplicate images
     return {
       recommendations: input.perfumeCatalog.slice(0, 3).map((p, idx) => ({
         perfumeId: p.id,
