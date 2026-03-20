@@ -15,7 +15,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
 
-export default function CatalogueCorrection() {
+export default function CatalogueManager() {
   const db = useFirestore();
   const { toast } = useToast();
   const [searchTerm, setSearchTerm] = useState("");
@@ -115,7 +115,7 @@ export default function CatalogueCorrection() {
       <main className="container mx-auto px-4 pt-32 max-w-7xl">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 mb-12">
           <div>
-            <h1 className="text-4xl md:text-5xl font-headline mb-2">Catalogue Correction</h1>
+            <h1 className="text-4xl md:text-5xl font-headline mb-2">Catalogue Manager</h1>
             <p className="text-muted-foreground uppercase tracking-[0.3em] text-[10px] font-bold">Audit and refine the sensory library</p>
           </div>
 
@@ -245,7 +245,7 @@ export default function CatalogueCorrection() {
                         </DialogTrigger>
                         <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto rounded-none border-none p-0">
                           <div className="bg-background p-8 md:p-12">
-                            <DialogHeader className="mb-8 pt-4">
+                            <DialogHeader className="mb-8 pt-10">
                               <DialogTitle className="text-3xl font-headline">Correction: {perfume.name}</DialogTitle>
                             </DialogHeader>
                             
@@ -253,7 +253,7 @@ export default function CatalogueCorrection() {
                               <div className="space-y-6">
                                 <div className="relative aspect-[3/4] bg-muted border border-primary/10 overflow-hidden">
                                   <Image 
-                                    src={perfume.mainImageUrl} 
+                                    src={perfume.mainImageUrl || "https://picsum.photos/seed/placeholder/600/800"} 
                                     alt={perfume.name} 
                                     fill 
                                     sizes="(max-width: 768px) 100vw, 400px" 
