@@ -56,9 +56,9 @@ function DiscoveryContent() {
   const [showFilters, setShowFilters] = useState(false);
 
   useEffect(() => {
-    const urlSearch = searchParams.get('search');
-    if (urlSearch) {
-      setSearchTerm(urlSearch);
+    const urlSearchValue = searchParams.get('search');
+    if (urlSearchValue) {
+      setSearchTerm(urlSearchValue);
     }
   }, [searchParams]);
 

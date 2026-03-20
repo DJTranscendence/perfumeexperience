@@ -24,7 +24,7 @@ export const noteCategories = ["Floral", "Woody", "Earthy", "Fresh", "Citrus", "
 
 /**
  * UPDATED CATALOG: 
- * Removed problematic deodorant image (seed p013) and updated all seeds 
+ * Removed problematic deodorant image references and updated all seeds 
  * to high-fidelity sensory placeholders.
  */
 export const perfumes: Perfume[] = [
@@ -111,11 +111,23 @@ export const perfumes: Perfume[] = [
     name: "Aromatherapy - Bliss",
     description: "Uplift your 100% natural spirit with Orange and Ylang Ylang.",
     maromaUrl: "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-bliss-10ml/",
-    mainImageUrl: "https://picsum.photos/seed/s113/600/800",
+    mainImageUrl: "https://picsum.photos/seed/s123/600/800",
     category: "Aromatherapy",
     warmth: 75, freshness: 70, sweetness: 85, earthiness: 20,
     ingredients: ["Orange", "Ylang Ylang", "Vanilla"],
     noteFamilies: ["Citrus", "Floral", "Sweet"],
+    price: "₹550.00"
+  },
+  {
+    id: "aromatherapy-clear-mind-spray",
+    name: "Aromatherapy Spray - Clear Mind",
+    description: "Refresh your environment with this 100% natural crisp botanical spray.",
+    maromaUrl: "https://www.maroma.com/product/aromatherapy-spray-10ml-clear-mind/",
+    mainImageUrl: "https://picsum.photos/seed/s119/600/800",
+    category: "Aromatherapy",
+    warmth: 30, freshness: 95, sweetness: 10, earthiness: 60,
+    ingredients: ["Peppermint", "Lemon", "Eucalyptus"],
+    noteFamilies: ["Fresh", "Minty"],
     price: "₹550.00"
   },
   {
@@ -164,18 +176,6 @@ export const perfumes: Perfume[] = [
     warmth: 45, freshness: 80, sweetness: 15, earthiness: 70,
     ingredients: ["Lavender", "Clary Sage", "Vetiver"],
     noteFamilies: ["Herbal", "Earthy"],
-    price: "₹550.00"
-  },
-  {
-    id: "aromatherapy-dream",
-    name: "Aromatherapy - Dream",
-    description: "Prepare for 100% natural rest with Lavender and Chamomile.",
-    maromaUrl: "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-dream-10ml/",
-    mainImageUrl: "https://picsum.photos/seed/s115/600/800",
-    category: "Aromatherapy",
-    warmth: 40, freshness: 85, sweetness: 35, earthiness: 30,
-    ingredients: ["Chamomile", "Lavender", "Ylang Ylang"],
-    noteFamilies: ["Herbal", "Floral"],
     price: "₹550.00"
   }
 ];
