@@ -174,7 +174,7 @@ function DiscoveryContent() {
   );
 
   const FilterBar = () => (
-    <div className="flex flex-col md:flex-row items-center gap-2 px-8 py-2 bg-white/40 backdrop-blur-md border border-primary/10 rounded-full w-full max-w-6xl mx-auto mb-12 shadow-sm transition-all duration-500">
+    <div className="flex flex-col md:flex-row items-center gap-2 px-8 py-2 bg-white/40 backdrop-blur-md border border-primary/10 rounded-full w-full max-w-7xl mx-auto mb-12 shadow-sm transition-all duration-500">
       <div 
         className="flex items-center gap-3 cursor-pointer hover:opacity-70 transition-opacity shrink-0 py-2 border-r border-primary/10 pr-8"
         onClick={() => setShowFilters(!showFilters)}
@@ -237,7 +237,7 @@ function DiscoveryContent() {
         <div className="absolute inset-0 flex items-center justify-center p-4">
           <div className="bg-white/10 backdrop-blur-md px-12 py-8 rounded-[4rem] border border-white/20 shadow-2xl flex items-center justify-center min-w-[280px] md:min-w-[450px] overflow-hidden translate-y-[53px]">
             <h1 className={cn(
-              "font-headline tracking-tight text-white drop-shadow-2xl lowercase text-center leading-[0.8] -translate-y-[38px]",
+              "font-headline tracking-tight text-white drop-shadow-2xl lowercase text-center leading-[0.8] -translate-y-[26px]",
               activeNoteName !== "the essence collection" ? "text-6xl md:text-9xl" : "text-4xl md:text-7xl"
             )}>
               {activeNoteName}
