@@ -23,9 +23,8 @@ export const categoryList = ["Perfume Oil & Roll On", "Solid Perfume", "Aromathe
 export const noteCategories = ["Floral", "Woody", "Earthy", "Fresh", "Citrus", "Spice", "Resinous", "Gourmand", "Fruity", "Herbal", "Musk", "Green", "Sweet", "Warm", "Minty"];
 
 /**
- * PURGED CATALOG: 
- * All aromatherapy items updated with new unique seeds to ensure the 
- * problematic "ELEVATE" deodorant image is completely removed.
+ * AUTHENTIC MAROMA CATALOG: 
+ * All placeholder images removed.
  */
 export const perfumes: Perfume[] = [
   {
@@ -33,7 +32,7 @@ export const perfumes: Perfume[] = [
     name: "Winter Musk Roll On",
     description: "A crisp, grounding 100% natural scent that captures the stillness of a winter forest. Fern and jasmine open into a heart of cool moss, before settling into a deep base of vetiver and musk.",
     maromaUrl: "https://www.maroma.com/product/maroma-perfume-winter-musk-10ml/",
-    mainImageUrl: "https://picsum.photos/seed/maroma-essence-101/600/800",
+    mainImageUrl: "https://www.maroma.com/wp-content/uploads/2018/11/WINTER-MUSK-10ML.jpg",
     category: "Perfume Oil & Roll On",
     warmth: 65, freshness: 40, sweetness: 35, earthiness: 70,
     ingredients: ["Jasmine", "Fern", "Moss", "Vetiver", "Musk"],
@@ -46,7 +45,7 @@ export const perfumes: Perfume[] = [
     name: "Desert Blooms Roll On",
     description: "Inspired by rare desert flowers kissed by sunlight. This 100% natural blend uses bright citrus and mandarin oil leading into a balanced heart of fresh balsamic notes, ending in warm amber and patchouli.",
     maromaUrl: "https://www.maroma.com/product/desert-blooms-perfume-oil/",
-    mainImageUrl: "https://picsum.photos/seed/maroma-essence-202/600/800",
+    mainImageUrl: "https://www.maroma.com/wp-content/uploads/2018/11/DESERT-BLOOMS-10ML.jpg",
     category: "Perfume Oil & Roll On",
     warmth: 80, freshness: 70, sweetness: 20, earthiness: 60,
     ingredients: ["Mandarin", "Balsamic Notes", "Amber", "Patchouli"],
@@ -59,7 +58,7 @@ export const perfumes: Perfume[] = [
     name: "Spring Rose Roll On",
     description: "Bright, floral, and quietly powerful. 100% natural fragrance that opens with sparkling citrus and light geranium, unfolding into rose absolute and green herbs, grounded by earthy vetiver.",
     maromaUrl: "https://www.maroma.com/product/spring-rose-roll-on-perfume-oil/",
-    mainImageUrl: "https://picsum.photos/seed/maroma-essence-303/600/800",
+    mainImageUrl: "https://www.maroma.com/wp-content/uploads/2018/11/SPRING-ROSE-10ML.jpg",
     category: "Perfume Oil & Roll On",
     warmth: 40, freshness: 85, sweetness: 45, earthiness: 60,
     ingredients: ["Geranium", "Rose", "Vetiver", "Citrus"],
@@ -72,7 +71,7 @@ export const perfumes: Perfume[] = [
     name: "Mystical Sandal Roll On",
     description: "A quiet moment of inner delight. Vibrant 100% natural citrus leads to a soft heart of rose, finishing with a warm, musky, and woody embrace of authentic sandalwood.",
     maromaUrl: "https://www.maroma.com/product/mystical-sandal-roll-on-perfume-oil/",
-    mainImageUrl: "https://picsum.photos/seed/maroma-essence-404/600/800",
+    mainImageUrl: "https://www.maroma.com/wp-content/uploads/2018/11/MYSTICAL-SANDAL-10ML.jpg",
     category: "Perfume Oil & Roll On",
     warmth: 85, freshness: 25, sweetness: 30, earthiness: 70,
     ingredients: ["Sandalwood", "Cedarwood", "Lemon", "Rose"],
@@ -85,7 +84,7 @@ export const perfumes: Perfume[] = [
     name: "Vanilla Passion Roll On",
     description: "Soft, warm, and irresistibly comforting. Creamy 100% natural vanilla and sweet citrus emerge into warm spices of cinnamon and clove, with a base of smooth vanilla bean.",
     maromaUrl: "https://www.maroma.com/product/vanilla-passion-roll-on-perfume-oil/",
-    mainImageUrl: "https://picsum.photos/seed/maroma-essence-505/600/800",
+    mainImageUrl: "https://www.maroma.com/wp-content/uploads/2018/11/VANILLA-PASSION-10ML.jpg",
     category: "Perfume Oil & Roll On",
     warmth: 90, freshness: 20, sweetness: 95, earthiness: 30,
     ingredients: ["Vanilla", "Cinnamon", "Clove", "Citrus"],
@@ -98,7 +97,7 @@ export const perfumes: Perfume[] = [
     name: "Night Blossom Roll On",
     description: "A deep, velvety 100% natural floral with a sophisticated edge. Opulent red rose and soft tuberose create a romantic heart over a base of smoky, resinous mystic woods.",
     maromaUrl: "https://www.maroma.com/product/night-blossom-roll-on-perfume-oil/",
-    mainImageUrl: "https://picsum.photos/seed/maroma-essence-606/600/800",
+    mainImageUrl: "https://www.maroma.com/wp-content/uploads/2018/11/NIGHT-BLOSSOM-10ML.jpg",
     category: "Perfume Oil & Roll On",
     warmth: 75, freshness: 30, sweetness: 60, earthiness: 50,
     ingredients: ["Rose", "Tuberose", "Olibanum", "Guaiac Wood"],
@@ -111,7 +110,7 @@ export const perfumes: Perfume[] = [
     name: "Aromatherapy - Bliss",
     description: "Uplift your 100% natural spirit with Orange and Ylang Ylang.",
     maromaUrl: "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-bliss-10ml/",
-    mainImageUrl: "https://picsum.photos/seed/maroma-aroma-991/600/800",
+    mainImageUrl: "https://www.maroma.com/wp-content/uploads/2018/11/AROMATHERAPY-BLISS-10ML-1.jpg",
     category: "Aromatherapy",
     warmth: 75, freshness: 70, sweetness: 85, earthiness: 20,
     ingredients: ["Orange", "Ylang Ylang", "Vanilla"],
@@ -123,7 +122,7 @@ export const perfumes: Perfume[] = [
     name: "Aromatherapy Spray - Clear Mind",
     description: "Refresh your environment with this 100% natural crisp botanical spray.",
     maromaUrl: "https://www.maroma.com/product/aromatherapy-spray-10ml-clear-mind/",
-    mainImageUrl: "https://picsum.photos/seed/maroma-aroma-992/600/800",
+    mainImageUrl: "https://www.maroma.com/wp-content/uploads/2018/11/AROMATHERAPY-CLEAR-MIND-10ML-1.jpg",
     category: "Aromatherapy",
     warmth: 30, freshness: 95, sweetness: 10, earthiness: 60,
     ingredients: ["Peppermint", "Lemon", "Eucalyptus"],
@@ -135,7 +134,7 @@ export const perfumes: Perfume[] = [
     name: "Aromatherapy - Delight",
     description: "A sparkling 100% natural citrus burst that refreshes the soul.",
     maromaUrl: "https://www.maroma.com/product-category/aromatherapy/",
-    mainImageUrl: "https://picsum.photos/seed/maroma-aroma-993/600/800",
+    mainImageUrl: "https://www.maroma.com/wp-content/uploads/2018/11/AROMATHERAPY-DELIGHT-10ML-1.jpg",
     category: "Aromatherapy",
     warmth: 40, freshness: 90, sweetness: 30, earthiness: 20,
     ingredients: ["Grapefruit", "Lemon", "Bergamot"],
