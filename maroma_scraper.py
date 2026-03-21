@@ -1,3 +1,4 @@
+
 import requests
 from bs4 import BeautifulSoup
 import json
@@ -5,6 +6,7 @@ import time
 
 BASE = "https://www.maroma.com"
 
+# Added the specific Aromatherapy URL provided for targeted scraping
 CATEGORIES = [
     "https://www.maroma.com/product-category/perfumes/",
     "https://www.maroma.com/product-category/roll-on-perfumes/",
@@ -48,6 +50,7 @@ for category in CATEGORIES:
 
     while True:
 
+        # Handling pagination correctly
         url = f"{category}page/{page_number}/"
         print("Scanning:", url)
 
@@ -87,13 +90,18 @@ for category in CATEGORIES:
 
                 description, price = scrape_product_page(link)
 
+                # Ensure category is correctly assigned based on the source URL
+                cat_name = "Perfume Oil & Roll On"
+                if "aromatherapy" in category:
+                    cat_name = "Aromatherapy"
+
                 products.append({
                     "name": name,
                     "url": link,
                     "image": image,
                     "description": description,
                     "price": price,
-                    "category": "Aromatherapy" if "aromatherapy" in category else "Perfume Oil & Roll On"
+                    "category": cat_name
                 })
 
                 time.sleep(1)

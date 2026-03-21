@@ -101,7 +101,7 @@
     "url": "https://www.maroma.com/product-category/aromatherapy/",
     "image": "https://picsum.photos/seed/maroma-aroma-803/600/800",
     "category": "Aromatherapy",
-    "warmth": 40, "freshness": 90, "sweetness": 30, "earthiness": 20,
+    "warmth: 40, "freshness": 90, "sweetness": 30, "earthiness": 20,
     "ingredients": ["Grapefruit", "Lemon", "Bergamot"],
     "noteFamilies": ["Citrus", "Fresh"]
   }
