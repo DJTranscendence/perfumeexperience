@@ -9,7 +9,8 @@ CATEGORIES = [
     "https://www.maroma.com/product-category/perfumes/",
     "https://www.maroma.com/product-category/roll-on-perfumes/",
     "https://www.maroma.com/product-category/eau-de-parfum/",
-    "https://www.maroma.com/product-category/fragrance-oils/"
+    "https://www.maroma.com/product-category/fragrance-oils/",
+    "https://www.maroma.com/product-category/perfumes-2/aromatherapy/"
 ]
 
 HEADERS = {
@@ -50,50 +51,56 @@ for category in CATEGORIES:
         url = f"{category}page/{page_number}/"
         print("Scanning:", url)
 
-        r = requests.get(url, headers=HEADERS)
-        soup = BeautifulSoup(r.text, "html.parser")
+        try:
+            r = requests.get(url, headers=HEADERS)
+            if r.status_code != 200:
+                break
+                
+            soup = BeautifulSoup(r.text, "html.parser")
+            items = soup.select("li.product")
 
-        items = soup.select("li.product")
+            if not items:
+                break
 
-        if not items:
+            for item in items:
+
+                name_tag = item.select_one("h2")
+                link_tag = item.select_one("a")
+                img_tag = item.select_one("img")
+
+                if not name_tag or not link_tag:
+                    continue
+
+                name = name_tag.text.strip()
+                link = link_tag["href"]
+
+                if link in seen_urls:
+                    continue
+
+                seen_urls.add(link)
+
+                image = ""
+                if img_tag:
+                    image = img_tag.get("src", "")
+
+                print("Scraping:", name)
+
+                description, price = scrape_product_page(link)
+
+                products.append({
+                    "name": name,
+                    "url": link,
+                    "image": image,
+                    "description": description,
+                    "price": price,
+                    "category": "Aromatherapy" if "aromatherapy" in category else "Perfume Oil & Roll On"
+                })
+
+                time.sleep(1)
+
+            page_number += 1
+        except:
             break
-
-        for item in items:
-
-            name_tag = item.select_one("h2")
-            link_tag = item.select_one("a")
-            img_tag = item.select_one("img")
-
-            if not name_tag or not link_tag:
-                continue
-
-            name = name_tag.text.strip()
-            link = link_tag["href"]
-
-            if link in seen_urls:
-                continue
-
-            seen_urls.add(link)
-
-            image = ""
-            if img_tag:
-                image = img_tag.get("src", "")
-
-            print("Scraping:", name)
-
-            description, price = scrape_product_page(link)
-
-            products.append({
-                "name": name,
-                "url": link,
-                "image": image,
-                "description": description,
-                "price": price
-            })
-
-            time.sleep(1)
-
-        page_number += 1
 
 
 with open("maroma_perfumes.json", "w") as f:

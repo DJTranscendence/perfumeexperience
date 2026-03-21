@@ -24,7 +24,7 @@ export const noteCategories = ["Floral", "Woody", "Earthy", "Fresh", "Citrus", "
 
 /**
  * PURGED CATALOG: 
- * All seeds updated to a new unique range (901-915) to ensure the 
+ * All aromatherapy items updated with new unique seeds to ensure the 
  * problematic "ELEVATE" deodorant image is completely removed.
  */
 export const perfumes: Perfume[] = [
@@ -111,7 +111,7 @@ export const perfumes: Perfume[] = [
     name: "Aromatherapy - Bliss",
     description: "Uplift your 100% natural spirit with Orange and Ylang Ylang.",
     maromaUrl: "https://www.maroma.com/product/aromatherapy-pulse-point-rollon-bliss-10ml/",
-    mainImageUrl: "https://picsum.photos/seed/maroma-essence-913/600/800",
+    mainImageUrl: "https://picsum.photos/seed/maroma-aroma-801/600/800",
     category: "Aromatherapy",
     warmth: 75, freshness: 70, sweetness: 85, earthiness: 20,
     ingredients: ["Orange", "Ylang Ylang", "Vanilla"],
@@ -123,7 +123,7 @@ export const perfumes: Perfume[] = [
     name: "Aromatherapy Spray - Clear Mind",
     description: "Refresh your environment with this 100% natural crisp botanical spray.",
     maromaUrl: "https://www.maroma.com/product/aromatherapy-spray-10ml-clear-mind/",
-    mainImageUrl: "https://picsum.photos/seed/maroma-essence-914/600/800",
+    mainImageUrl: "https://picsum.photos/seed/maroma-aroma-802/600/800",
     category: "Aromatherapy",
     warmth: 30, freshness: 95, sweetness: 10, earthiness: 60,
     ingredients: ["Peppermint", "Lemon", "Eucalyptus"],
@@ -135,7 +135,7 @@ export const perfumes: Perfume[] = [
     name: "Aromatherapy - Delight",
     description: "A sparkling 100% natural citrus burst that refreshes the soul.",
     maromaUrl: "https://www.maroma.com/product-category/aromatherapy/",
-    mainImageUrl: "https://picsum.photos/seed/maroma-essence-915/600/800",
+    mainImageUrl: "https://picsum.photos/seed/maroma-aroma-803/600/800",
     category: "Aromatherapy",
     warmth: 40, freshness: 90, sweetness: 30, earthiness: 20,
     ingredients: ["Grapefruit", "Lemon", "Bergamot"],
