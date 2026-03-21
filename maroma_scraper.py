@@ -6,7 +6,7 @@ import time
 
 BASE = "https://www.maroma.com"
 
-# Added the specific Aromatherapy URL provided for targeted scraping
+# Targeted categories including the specific Aromatherapy URL
 CATEGORIES = [
     "https://www.maroma.com/product-category/perfumes/",
     "https://www.maroma.com/product-category/roll-on-perfumes/",
@@ -45,12 +45,8 @@ def scrape_product_page(url):
 
 
 for category in CATEGORIES:
-
     page_number = 1
-
     while True:
-
-        # Handling pagination correctly
         url = f"{category}page/{page_number}/"
         print("Scanning:", url)
 
@@ -66,7 +62,6 @@ for category in CATEGORIES:
                 break
 
             for item in items:
-
                 name_tag = item.select_one("h2")
                 link_tag = item.select_one("a")
                 img_tag = item.select_one("img")
@@ -87,10 +82,8 @@ for category in CATEGORIES:
                     image = img_tag.get("src", "")
 
                 print("Scraping:", name)
-
                 description, price = scrape_product_page(link)
 
-                # Ensure category is correctly assigned based on the source URL
                 cat_name = "Perfume Oil & Roll On"
                 if "aromatherapy" in category:
                     cat_name = "Aromatherapy"
@@ -109,7 +102,6 @@ for category in CATEGORIES:
             page_number += 1
         except:
             break
-
 
 with open("maroma_perfumes.json", "w") as f:
     json.dump(products, f, indent=2)
